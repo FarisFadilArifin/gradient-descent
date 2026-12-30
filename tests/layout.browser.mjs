@@ -255,6 +255,33 @@ for (const width of [390, 1440]) {
   })
 }
 
+test('A slow Python download does not consume the code execution limit on mobile', async (t) => {
+  const page = await browser.newPage({
+    viewport: { width: 390, height: 844 },
+    isMobile: true,
+    hasTouch: true,
+    reducedMotion: 'reduce',
+  })
+  t.after(() => page.close())
+  await page.clock.install()
+  await page.goto(origin + '#activations')
+  await page.getByRole('button', { name: 'Trace code', exact: true }).click()
+  const resume = await pauseRequest(page, '**/chapter-python.js')
+  const starting = page.waitForRequest('**/chapter-python.js')
+  await page.tap('.cwRun')
+  await starting
+  const output = page.locator('.cwOutput')
+  const running = await position(page, '.cwRun')
+  try {
+    await page.clock.fastForward(32000)
+    assert.match(await output.innerText(), /Running/)
+  } finally {
+    resume()
+  }
+  await output.filter({ hasText: 'True' }).waitFor()
+  assert.deepEqual(await position(page, '.cwRun'), running)
+})
+
 async function pauseRequest(page, pattern) {
   const { promise, resolve } = Promise.withResolvers()
   await page.route(pattern, async (route) => {

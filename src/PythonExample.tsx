@@ -59,14 +59,23 @@ export function usePythonRunner(source: string, onOutput?: EditorProps['onOutput
     setResult({})
     try {
       const thread = (worker.current ??= new Worker('/chapter-python.js', { type: 'module' }))
+      // The first run also downloads the interpreter. Give it a separate deadline
+      // so a slow connection never consumes the time allowed for the example.
       timer.current = window.setTimeout(
-        () => cancel('Run timed out. Check your loops and try again.'),
-        30000,
+        () => cancel('Python took too long to load. Check your connection and try again.'),
+        120000,
       )
       thread.onerror = () =>
         cancel('Couldn’t start Python. Retry or download the example to run locally.')
       thread.onmessage = ({ data }) => {
         window.clearTimeout(timer.current)
+        if (data.phase === 'running') {
+          timer.current = window.setTimeout(
+            () => cancel('Run timed out. Check your loops and try again.'),
+            30000,
+          )
+          return
+        }
         setResult(data)
         if (typeof data.output === 'string') onOutput?.(data.output, source)
         setBusy(false)
