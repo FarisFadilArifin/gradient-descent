@@ -1,0 +1,108 @@
+.guideFrame {
+  container-type: inline-size;
+}
+.guideFrame .spatialView {
+  display: grid;
+  align-items: center;
+  grid-template-rows: calc(var(--scene-ratio) * 100cqi) auto;
+}
+.guideTabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0 20px;
+  border-bottom: 1px solid var(--border);
+}
+.app .guideTabs button {
+  font: 570 15px/1.45 var(--display);
+  color: var(--muted);
+  padding: 16px 2px 11px;
+  background: transparent;
+  border-radius: 0;
+  border: none;
+  border-bottom: 2px solid transparent;
+}
+.app .guideTabs button[aria-pressed='true'] {
+  color: var(--deep);
+  border-color: var(--deep);
+}
+.guideQuestion {
+  font: 625 20px/1.42 var(--display);
+  text-align: center;
+  margin: 22px 15px 5px;
+  letter-spacing: -0.025em;
+}
+.guideDetail {
+  padding: 10px 22px 17px;
+}
+.app .guideDetail p {
+  font: 430 17px/1.55 var(--display);
+  color: var(--ink);
+  margin: 10px 0 17px;
+}
+.guideDetail label {
+  font: 540 15px/1.4 var(--display);
+  display: block;
+}
+.guideDetail label b {
+  float: right;
+  color: var(--deep);
+}
+.guideDetail details {
+  margin: 17px 0;
+}
+.guideDetail summary {
+  font: 530 15px/1.5 var(--display);
+  color: var(--deep);
+  cursor: pointer;
+}
+.guideNav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+.app .guideNav button,
+.app .gruRecall > button {
+  display: inline-flex;
+  gap: 9px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--deep);
+  font: 560 15px/1.45 var(--display);
+  padding: 9px;
+}
+.app .guideNav button:last-child {
+  background: var(--deep);
+  color: var(--bg);
+  border-color: transparent;
+  padding-inline: 16px;
+}
+.app .gruRecall .gruButtons button,
+.app .guideDetail .gruButtons button {
+  min-height: 38px;
+  font-weight: 530;
+}
+@media (max-width: 540px) {
+  .guideTabs {
+    margin: 0 6px;
+  }
+  .app .guideTabs button {
+    font-size: 13px;
+  }
+  .guideQuestion {
+    font-size: 17px;
+  }
+  .guideDetail {
+    padding: 8px 13px 14px;
+  }
+  .app .guideDetail p {
+    font-size: 16px;
+  }
+  .app .gruButtons button {
+    font-size: 13px;
+  }
+}

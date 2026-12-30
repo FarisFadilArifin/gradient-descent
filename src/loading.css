@@ -1,0 +1,157 @@
+/* The startup placeholder is visible before the React modules arrive. */
+.boot {
+  --side: #efefeb;
+  --border: #d7d8d1;
+  --bg: #f8f8f5;
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  overflow: hidden;
+}
+.boot.dark {
+  --side: #272825;
+  --border: #40413d;
+  --bg: #171816;
+}
+.bootBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(90%, 1220px);
+  height: 74px;
+  margin-inline: auto;
+}
+.bootBar i {
+  height: 34px;
+  width: 212px;
+}
+.bootBar i + i {
+  width: min(34%, 210px);
+}
+.bootBody {
+  width: min(90%, 1220px);
+  margin: 5vw auto;
+  display: grid;
+  grid-template-columns: 41fr 56fr;
+  align-items: center;
+  gap: 4%;
+}
+.bootBody .skeletonDiagram {
+  aspect-ratio: 1.28;
+}
+@media (min-width: 941px) and (max-width: 1300px) {
+  .bootBar {
+    width: 94%;
+  }
+}
+@media (max-width: 520px) {
+  .bootBar i:first-child {
+    width: 105px;
+  }
+}
+@media (max-width: 940px) {
+  .bootBar {
+    height: 64px;
+  }
+  .bootBody {
+    max-width: 700px;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    margin-block: 32px;
+  }
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+.skeleton {
+  min-width: 0;
+}
+.skeleton-reader {
+  max-width: 832px;
+  padding-top: clamp(16px, 2.2vw, 30px);
+  margin-inline: auto;
+}
+.skeletonCopy,
+.skeletonChoices {
+  display: grid;
+  gap: 14px;
+  padding-block: 6px 30px;
+}
+.skeleton i,
+.skeletonDiagram,
+.skeleton-signal .signalStage {
+  display: block;
+  background: color-mix(in srgb, var(--border) 62%, var(--side));
+  border-radius: 8px;
+}
+.skeletonCopy i {
+  height: 16px;
+}
+.skeletonCopy i:first-child {
+  width: 26%;
+}
+.skeletonCopy i:nth-child(2) {
+  height: clamp(32px, 3.6vw, 48px);
+  width: 66%;
+  margin-block: 14px 6px;
+}
+.skeletonCopy i:last-child {
+  width: 73%;
+}
+.skeletonDiagram {
+  border-radius: 18px;
+  background: var(--side);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.skeletonDiagram::before {
+  content: '';
+  display: block;
+  height: 50px;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--border) 32%, var(--side));
+}
+.skeleton-reader .skeletonDiagram,
+.skeleton-panel .skeletonDiagram,
+.skeleton-page .skeletonDiagram {
+  height: clamp(300px, 55vh, 540px);
+}
+.skeleton-figure,
+.skeleton-figure .skeletonDiagram {
+  height: 100%;
+}
+.skeleton-figure {
+  padding-inline: 14px;
+}
+.skeleton-hint .skeletonDiagram {
+  aspect-ratio: 1.65;
+}
+.skeletonChoices i {
+  height: 52px;
+}
+.skeletonChoices i:first-child {
+  height: 22px;
+  width: 76%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .skeleton :is(i, .skeletonDiagram, .signalStage) {
+    animation: skeletonPulse 1.6s ease-in-out infinite alternate;
+  }
+  @keyframes skeletonPulse {
+    to {
+      opacity: 0.55;
+    }
+  }
+}
+.loadError {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-height: 160px;
+  gap: 12px;
+}

@@ -1,0 +1,445 @@
+.app .spatialView canvas[data-orbit] {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  outline-offset: -4px;
+}
+.app .spatialView canvas[data-orbit]:active {
+  cursor: grabbing;
+}
+.app .spatialStage [hidden] {
+  display: none;
+}
+.app .spatialView:has(canvas:focus-visible) {
+  outline: 2px solid var(--deep);
+}
+.app.bookMode .chapterPage details:is(.advancedPath, .chapterExtensions) {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
+  box-shadow: none;
+}
+.app .readingGrid:has(.modelReader) {
+  display: block;
+  width: min(100%, 770px);
+  margin: 0 auto;
+  padding-top: 16px;
+}
+.app .readingGrid .modelReader {
+  width: 100%;
+  max-width: none;
+  padding: 0 0 70px;
+}
+.app .modelReader .chapterHead {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+.app .chapterPage .modelViewer .spatialStage {
+  margin: 0;
+}
+.app .chapterPage .modelViewer .modelControl button {
+  position: static;
+}
+.app .chapterPage .modelViewer .modelSettings {
+  font-family: var(--display);
+}
+
+.app .chapterPage .advancedPath > summary.moreStudy,
+.app .chapterPage .chapterExtensions > summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  list-style: none;
+  border: 0;
+  padding: 20px 0;
+  margin: 0;
+  font: 620 18px var(--display);
+  letter-spacing: -0.025em;
+  text-transform: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+.app .chapterPage .advancedPath > summary.moreStudy span {
+  display: inline;
+  color: var(--muted);
+  border: none;
+  padding: 0;
+  background: none;
+  font: 450 14px var(--display);
+  letter-spacing: 0;
+}
+.app .chapterPage .advancedPath > summary:after,
+.app .chapterPage .advancedPath > summary:before {
+  display: none;
+}
+.app .chapterPage :is(.advancedPath, .chapterExtensions) > summary svg {
+  margin-left: auto;
+  color: var(--deep);
+}
+.app .chapterPage :is(.advancedPath, .chapterExtensions)[open] > summary svg {
+  transform: rotate(180deg);
+}
+.app .chapterPage .chapterLinks {
+  margin-top: 0;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: space-between;
+  padding: 18px 0;
+}
+.app .chapterPage .chapterLinks > a {
+  border: none;
+  background: none;
+  padding: 0;
+  font-size: 14px;
+  text-decoration: none;
+}
+.app .chapterPage .chapterLinks a small {
+  font-size: 12px;
+}
+.app .chapterPage .modelTrail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 19px;
+  border-top: 1px solid var(--border);
+  align-items: center;
+  padding: 17px 0;
+}
+.app .chapterPage .modelTrail a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--deep);
+  font: 550 15px/1.5 var(--display);
+  text-decoration: none;
+}
+.app .chapterPage .modelTrail a:first-child {
+  font-weight: 620;
+  color: var(--ink);
+  margin-right: auto;
+}
+.app .chapterPage .modelTrail a:hover {
+  text-decoration: underline;
+}
+.app .chapterPage .experiment:has(.practiceModel) {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.app .chapterPage .experiment .experimentBar strong {
+  font-size: 20px;
+  line-height: 1.32;
+  letter-spacing: -0.035em;
+}
+.app .chapterPage .experiment:has(.practiceModel) > .experimentBar + p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin-top: 5px;
+}
+.app .chapterPage #experiment {
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+  color: var(--deep);
+  font: 620 14px/1.4 var(--display);
+  letter-spacing: 0;
+  margin-bottom: 10px;
+}
+.app .chapterPage .readQuiz {
+  display: grid;
+  gap: 6px;
+  border: 0;
+  background: transparent;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
+}
+.app .chapterPage .readQuiz > button {
+  margin: 0;
+  min-height: 50px;
+}
+.app .chapterPage .readQuiz p {
+  margin-bottom: 7px;
+}
+.app .chapterPage .readQuiz p[role='status'] {
+  margin-top: 9px;
+}
+.app .chapterPage #progress,
+.app .chapterPage #visual-check {
+  font-size: 23px;
+  margin-top: 44px;
+}
+.app .chapterPage .nextLesson {
+  margin: 26px 0 34px;
+}
+.app .chapterPage .practiceModel {
+  margin-top: 16px;
+}
+.app .chapterPage .experiment .labReading {
+  font-size: 16px;
+  line-height: 1.65;
+}
+.app .chapterPage .experiment .labReading strong {
+  color: var(--ink);
+}
+.app .modelInvitation {
+  display: flex;
+  gap: 18px;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--soft);
+  padding: 23px 26px;
+  border-radius: 16px;
+  margin: 20px 0;
+  color: var(--deep);
+  text-decoration: none;
+}
+.modelInvitation strong,
+.modelInvitation span {
+  display: block;
+}
+.modelInvitation strong {
+  font: 640 20px/1.4 var(--display);
+  letter-spacing: -0.035em;
+}
+.modelInvitation span {
+  font-size: 15px;
+  margin-top: 6px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.modelInvitation svg,
+.modelPick svg {
+  flex-shrink: 0;
+}
+.architectures {
+  padding: 32px 0 100px;
+}
+.architectures h1 {
+  font: 655 clamp(36px, 4vw, 56px)/1.1 var(--display);
+  letter-spacing: -0.055em;
+  margin: 28px 0 10px;
+}
+.architectures p {
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 7px 0 0;
+}
+.architectures .familyPicker {
+  margin: 28px 0 21px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.architectures .familyPicker button {
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 32px;
+  font: 540 14px var(--display);
+  color: var(--muted);
+}
+.architectures .familyPicker button[aria-pressed='true'] {
+  border-color: transparent;
+  background: #1756f6;
+  color: white;
+}
+.modelFinder {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(420px, 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 0;
+  color: var(--muted);
+}
+.modelFinder input {
+  font: inherit;
+  color: var(--ink);
+  width: 100%;
+  min-width: 0;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+.modelShelf {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: clamp(22px, 5vw, 72px);
+  margin-top: 32px;
+}
+.shelfFocus {
+  position: sticky;
+  top: 110px;
+  min-width: 0;
+}
+.shelfFocus .spatialStage {
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  margin-bottom: 20px;
+}
+.modelPick,
+.shelfFocus > a,
+.modelReader .modelNext,
+.modelReader .modelPaper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  text-decoration: none;
+  color: var(--ink);
+}
+.modelShelf strong {
+  font: 630 22px var(--display);
+  letter-spacing: -0.04em;
+}
+.modelPick {
+  padding: 19px 0;
+  border-bottom: 1px solid var(--border);
+}
+.modelPick:first-child {
+  padding-top: 0;
+}
+.modelPick:hover,
+.shelfFocus a:hover,
+.modelPick svg,
+.shelfFocus svg {
+  color: var(--deep);
+}
+.modelReader .back {
+  font-size: 14px;
+  margin: 18px 0;
+}
+.modelReader .modelViewer {
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  margin: 18px 0 32px;
+}
+.modelReader .modelSettings {
+  padding: 20px 26px;
+  border-top: 1px solid var(--border);
+}
+.app .modelReader .modelSettings p {
+  font-size: 16px;
+  line-height: 1.55;
+  margin: 0;
+}
+.modelControl {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin: 22px 0;
+}
+.modelControl label {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 6px;
+  font-size: 15px;
+  font-weight: 550;
+}
+.modelControl input {
+  display: block;
+  grid-column: 1 / -1;
+  width: 100%;
+  accent-color: #165bff;
+  cursor: pointer;
+  margin: 12px 0 0;
+}
+.modelControl strong {
+  min-width: 6ch;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--deep);
+}
+.modelControl button {
+  color: var(--deep);
+  border: 1px solid var(--border);
+  padding: 9px;
+  border-radius: 10px;
+  display: grid;
+}
+.modelNumbers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  background: var(--side);
+  border-radius: 12px;
+  padding: 16px;
+  margin: 0 0 16px;
+}
+.modelNumbers div {
+  display: grid;
+  gap: 3px;
+  align-content: space-between;
+}
+.modelNumbers span {
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.modelNumbers b {
+  font: 640 clamp(19px, 3vw, 28px) var(--display);
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.modelNumbers div + div {
+  border-left: 1px solid var(--border);
+  padding-left: 17px;
+}
+.modelReader .modelPaper,
+.modelReader .modelNext {
+  color: var(--deep);
+  margin: 22px 0;
+  font: 550 16px/1.5 var(--display);
+}
+.modelReader .modelNext {
+  padding: 18px;
+  background: var(--soft);
+  border-radius: 12px;
+}
+@media (max-width: 790px) {
+  .modelShelf {
+    display: block;
+  }
+  .shelfFocus {
+    position: static;
+    margin-bottom: 25px;
+  }
+  .modelPick:first-child {
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+  .architectures .familyPicker {
+    gap: 7px;
+  }
+  .architectures .familyPicker button {
+    font-size: 13px;
+    padding: 8px 10px;
+  }
+  .modelReader .modelSettings {
+    padding: 16px;
+  }
+  .app .chapterPage .advancedPath > summary.moreStudy span {
+    font-size: 12px;
+  }
+  .app .modelInvitation {
+    padding: 18px;
+  }
+  .app .chapterPage .modelTrail a:first-child {
+    width: 100%;
+  }
+}

@@ -1,0 +1,371 @@
+.trPanel,
+.trShift,
+.trProbe {
+  font: 480 15px/1.48 var(--display);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.trPanel {
+  container-type: inline-size;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--paper);
+  overflow: hidden;
+}
+.trSentence,
+.trSentence button,
+.trToolbar,
+.trToolbar button,
+.trGroup,
+.trLink,
+.trResponse,
+.trResponse button,
+.trRate,
+.trProbe > div,
+.trProbe label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.trSentence {
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 18px 12px;
+  font-size: clamp(17px, 3.3cqi, 24px);
+  font-weight: 520;
+  letter-spacing: -0.03em;
+  border-bottom: 1px solid var(--border);
+}
+.trSentence button {
+  font: inherit;
+  letter-spacing: inherit;
+  border-radius: 8px;
+  color: var(--deep);
+  background: var(--soft);
+  padding: 3px 9px;
+  border: 1px solid color-mix(in srgb, var(--deep) 25%, transparent);
+}
+.trSentence button:hover,
+.trLink:hover {
+  text-decoration: underline;
+}
+.trSentence strong {
+  color: var(--deep);
+  font-weight: 690;
+}
+.trToolbar,
+.trProbe > div {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.trToolbar button,
+.trResponse button,
+.trResponse input {
+  font: 550 14px/1.45 var(--display);
+  padding: 6px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+}
+.trGroup {
+  gap: 2px;
+  padding: 3px;
+  background: var(--side);
+  border-radius: 9px;
+}
+.trGroup button {
+  background: transparent;
+  color: var(--muted);
+  border-color: transparent;
+}
+.trGroup [aria-pressed='true'] {
+  color: var(--deep);
+  border-color: var(--border);
+  background: var(--paper);
+}
+.trToolbar button:hover,
+.trChoices button:hover,
+.trResponse button:hover {
+  border-color: var(--deep);
+}
+.trLoss > div > div {
+  height: 7px;
+  grid-column: 1/-1;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--border);
+}
+.trLoss i {
+  display: block;
+  height: 100%;
+  background: var(--muted);
+  border-radius: 8px;
+  transition: width 0.38s;
+}
+.trLoss i {
+  background: var(--deep);
+}
+.trPanel,
+.trShift {
+  margin: 22px 0 26px;
+}
+.trPanel {
+  padding: clamp(12px, 2.3vw, 24px);
+}
+.trChoices {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.trChoices button,
+.trEmbedding > div {
+  flex: 1;
+  min-width: max-content;
+  padding: 9px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  color: var(--ink);
+  background: var(--paper);
+}
+.trChoices button[aria-pressed='true'] {
+  color: var(--deep);
+  background: var(--soft);
+  border-color: var(--deep);
+}
+.trPanel small,
+.trEmbedding small {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 480;
+}
+.trEmbedding {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  margin: 20px 0 15px;
+}
+.trEmbedding > b {
+  min-width: 20%;
+  text-align: left;
+}
+.trEmbedding strong {
+  font-size: 19px;
+}
+.trEmbedding small {
+  color: var(--readingInk);
+}
+.chapterPage .trLink {
+  display: inline;
+  color: var(--deep);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, var(--deep) 40%, transparent);
+}
+.trLink svg {
+  display: inline;
+  vertical-align: middle;
+}
+.trProbe {
+  background: var(--side);
+  padding: 15px;
+  border-radius: 9px;
+  margin: 16px 0;
+}
+.trProbe > div {
+  padding-top: 12px;
+}
+.trProbe b {
+  color: var(--deep);
+}
+.trProbe label {
+  cursor: pointer;
+}
+.trProbe input {
+  accent-color: var(--deep);
+  width: 17px;
+  height: 17px;
+}
+.trShift {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+}
+.trShift > div {
+  background: var(--side);
+  border-radius: 8px;
+  padding: 9px 1px;
+  display: grid;
+  text-align: center;
+  gap: 5px;
+}
+.trShift span + span {
+  color: var(--deep);
+}
+.trShift > div:last-of-type {
+  background: var(--soft);
+  color: var(--deep);
+}
+.trShift figcaption {
+  grid-column: 1/-1;
+}
+.trGrad {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: right;
+  margin: 10px 0 18px;
+  font: inherit;
+}
+.trGrad :is(th, td) {
+  padding: 10px 3px;
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+}
+.trGrad th:first-child {
+  text-align: left;
+}
+.trGrad thead {
+  color: var(--muted);
+  font-size: 14px;
+}
+.trGrad th {
+  font-weight: 560;
+}
+.trGrad .trRight {
+  color: var(--deep);
+  font-weight: 640;
+}
+.trRate {
+  font-size: 14px;
+}
+.trRate input {
+  min-width: 0;
+  flex: 1;
+  accent-color: var(--deep);
+}
+.trRate b {
+  width: 2em;
+  color: var(--deep);
+}
+.trLoss {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5%;
+  margin: 18px 0;
+}
+.trLoss span {
+  font-size: 14px;
+  color: var(--muted);
+}
+.trLoss strong {
+  display: block;
+  font-size: clamp(15px, 3cqi, 20px);
+  margin: 4px 0 10px;
+}
+.trLoss > div:last-child i {
+  background: var(--muted);
+}
+.trResponse {
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.trResponse input {
+  min-width: 95px;
+  width: 30%;
+  flex: 1;
+  cursor: text;
+}
+.trResponse button[type='submit'] {
+  color: var(--primary-text);
+  background: var(--deep);
+  border-color: var(--deep);
+}
+.trResponse + div p {
+  color: var(--readingInk);
+  margin: 10px 0;
+}
+@container (max-width:600px) {
+  .trSentence {
+    gap: 5px;
+    padding: 13px 6px;
+  }
+  .trToolbar button,
+  .trToolbar select {
+    font-size: 13px;
+  }
+  .trEmbedding {
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 12px;
+  }
+  .trEmbedding > b {
+    width: 100%;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .trEmbedding > div {
+    padding: 6px 3px;
+  }
+  .trEmbedding small,
+  .trPanel small {
+    font-size: 12px;
+  }
+  .trChoices button {
+    min-width: 28%;
+    padding: 6px 1px;
+  }
+  .trGrad,
+  .trGrad thead {
+    font-size: clamp(12px, 3.45cqi, 14px);
+  }
+  .trGrad :is(th, td) {
+    padding: 9px 1px;
+  }
+  .trLoss span {
+    font-size: 12px;
+  }
+}
+@container (max-width:385px) {
+  .trSentence {
+    font-size: 16px;
+  }
+  .trToolbar button,
+  .trResponse button,
+  .trResponse input {
+    padding: 6px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 630px) {
+  .trShift {
+    grid-template-columns: repeat(3, 1fr);
+    font-size: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trLoss i {
+    transition: none;
+  }
+}
+
+.trRate input[type='range'] {
+  margin: 0;
+}
+.trChoices button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 2px;
+}
+@container (max-width:300px) {
+  .trChoices button {
+    min-width: 40%;
+    font-size: 14px;
+  }
+}

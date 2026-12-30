@@ -1,0 +1,238 @@
+.designChallenges {
+  min-width: 0;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+.designChallenges :is(h2, h3, p) {
+  margin: 0;
+  text-wrap: pretty;
+}
+.designChallenges h2 {
+  display: block;
+  color: var(--ink);
+  font-size: 22px;
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+}
+.designChallenges h3 {
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 620;
+  letter-spacing: -0.025em;
+}
+.designChallenges p {
+  margin-top: 8px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--readingInk);
+}
+.designChallenges :is(button, textarea, input, a):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.designChallenges :is(button, a) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 7px;
+  font-size: 15px;
+  font-weight: 590;
+}
+.designPicker {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 28px 0 20px;
+}
+.designPicker button {
+  justify-content: center;
+  padding: 7px 4px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--readingInk);
+  background: var(--paper);
+  line-height: 1.35;
+}
+.designPicker button svg {
+  visibility: hidden;
+}
+.designPicker button[aria-pressed='true'] svg {
+  visibility: visible;
+}
+.designPicker button:hover {
+  color: var(--deep);
+  border-color: var(--accent);
+  background: var(--soft);
+}
+.designBrief {
+  padding: clamp(18px, 3.5vw, 30px);
+}
+.designBrief h2 {
+  font: 400 clamp(27px, 4vw, 34px)/1.15 var(--serif);
+  letter-spacing: -0.012em;
+}
+.designBrief p + p {
+  margin-top: 18px;
+  background: var(--side);
+  padding: 14px 18px;
+  border-radius: 12px;
+}
+.designBrief strong {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--deep);
+  font-size: 14px;
+  font-weight: 630;
+}
+.designDraft,
+.designReference {
+  margin-top: 36px;
+}
+.designFields,
+.designPair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 24px;
+}
+.designFields > div {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.designFields label {
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 620;
+}
+.designFields p {
+  flex-grow: 1;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.45;
+  margin: 3px 0 10px;
+}
+.designFields textarea {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-height: 100px;
+  scroll-margin-top: 200px;
+  resize: vertical;
+  padding: 12px 14px;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid color-mix(in srgb, var(--muted) 35%, var(--border));
+  border-radius: 10px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.designActions {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  color: var(--muted);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.designCompare {
+  justify-content: center;
+  width: min(100%, 205px);
+  padding: 9px 12px;
+  border-radius: 10px;
+  color: var(--primary-text);
+  background: var(--deep);
+}
+.designCompare:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--deep) 86%, var(--ink));
+}
+.designCompare:disabled {
+  opacity: 1;
+  background: var(--side);
+  color: var(--muted);
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+.designRow {
+  margin-top: 22px;
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+}
+.designPair {
+  margin-top: 12px;
+}
+.designPair strong {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 610;
+}
+.designPair > div:last-child strong {
+  color: var(--deep);
+}
+.designPair p {
+  white-space: pre-wrap;
+  margin-top: 4px;
+}
+.designRevise,
+.designProject {
+  color: var(--deep);
+}
+.designRevise:hover,
+.designProject:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.designRubric label {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 14px 16px;
+  background: var(--side);
+  border-radius: 10px;
+  font-size: 15px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.designRubric input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  flex-shrink: 0;
+  accent-color: var(--deep);
+}
+.designRubric label:has(:checked) {
+  color: var(--deep);
+  background: var(--soft);
+}
+.designChallenges .designStatus {
+  margin-top: 24px;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 740px) {
+  .designPicker {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .designFields,
+  .designPair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+}
+@media (max-width: 440px) {
+  .designPicker button {
+    font-size: 14px;
+    gap: 4px;
+  }
+  .designActions {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+  .designCompare {
+    width: 100%;
+  }
+}

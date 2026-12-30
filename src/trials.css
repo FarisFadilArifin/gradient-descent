@@ -1,0 +1,221 @@
+.app .trainedLab {
+  margin: 18px 0 12px;
+  min-width: 0;
+}
+.app .trainedLab [hidden] {
+  display: none !important;
+}
+.app .trainedLab p {
+  font: 430 16px/1.56 var(--display);
+  color: var(--readingInk, var(--ink));
+  margin: 14px 0;
+}
+.trialTabs,
+.trialLabel,
+.trialLinks,
+.trialAxis,
+.prediction {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.trialTabs {
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 18px;
+}
+.app .trialTabs button {
+  background: none;
+  color: var(--muted);
+  font: 550 15px/1.45 var(--display);
+  border-radius: 0;
+  padding: 8px 0;
+  border: none;
+  border-bottom: 2px solid transparent;
+}
+.app .trialTabs button[aria-pressed='true'] {
+  color: var(--deep);
+  border-color: var(--deep);
+}
+.trialLabel,
+.trialAxis {
+  justify-content: space-between;
+  font-size: 15px;
+}
+.trialLabel select {
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  font-size: 14px;
+}
+.trialPanel,
+.liveGru {
+  background: var(--side);
+  padding: 18px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+}
+.trialPanel label,
+.liveGru > strong {
+  font: 570 16px/1.5 var(--display);
+}
+.trialPanel label b {
+  float: right;
+  color: var(--deep);
+  font-variant-numeric: tabular-nums;
+}
+.trialMetrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.trialMetrics > div {
+  color: var(--deep);
+  display: flex;
+  flex-direction: column;
+}
+.trialMetrics > div + div {
+  color: var(--secondDot, #008b80);
+}
+.trialMetrics span,
+.prediction > div {
+  color: var(--ink);
+  font: 490 15px/1.4 var(--display);
+  flex: 1;
+}
+.trialMetrics b,
+.prediction b {
+  font: 620 26px/1.5 var(--display);
+  letter-spacing: -0.03em;
+  display: block;
+  font-variant-numeric: tabular-nums;
+}
+.trialMetrics svg {
+  width: 100%;
+  cursor: crosshair;
+  display: block;
+}
+.trialAxis,
+.trialMetrics small {
+  color: var(--muted);
+  font: 440 13px/1.4 var(--display);
+  gap: 4px;
+  margin-top: 4px;
+}
+.app .trialDetails {
+  margin: 12px 0;
+  border-top: 1px solid var(--border);
+  padding: 10px 0 0;
+}
+.app .trialDetails summary,
+.app .trialLinks a {
+  font: 540 15px/1.5 var(--display);
+  color: var(--deep);
+  cursor: pointer;
+}
+.app .trialDetails table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font: 470 14px/1.45 var(--display);
+  font-variant-numeric: tabular-nums;
+  margin: 14px 0;
+}
+.trialDetails caption {
+  text-align: left;
+  margin-bottom: 8px;
+}
+.trialDetails :is(th, td) {
+  padding: 8px 3px;
+  text-align: right;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--border);
+}
+.trialDetails :is(th, td):first-child {
+  text-align: left;
+}
+.trialLinks a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.prediction {
+  gap: 20px;
+  margin-top: 14px;
+}
+.prediction svg {
+  width: 88px;
+  background: #061938;
+  border-radius: 8px;
+}
+.prediction > div {
+  flex: 1;
+}
+.prediction > div:last-child b {
+  color: var(--deep);
+}
+.stateMap {
+  display: grid;
+  grid-template-columns: repeat(16, 1fr);
+  gap: 2px;
+  max-width: 420px;
+  margin: 18px auto;
+}
+.app .stateMap > button {
+  padding: 0;
+  min-width: 0;
+  min-height: 0;
+  border: 0;
+  width: 100%;
+  display: block;
+  cursor: pointer;
+  aspect-ratio: 1;
+  border-radius: 2px;
+}
+.app .stateMap > button:is([aria-pressed='true'], :focus-visible, :hover) {
+  outline: 2px solid var(--ink);
+  outline-offset: 0;
+  z-index: 1;
+}
+.unitTrace {
+  font: 480 15px/1.75 var(--display);
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 520px) {
+  .trialMetrics {
+    gap: 14px;
+  }
+  .trialPanel,
+  .liveGru {
+    padding: 12px;
+  }
+  .trialMetrics span,
+  .prediction > div {
+    font-size: 13px;
+  }
+  .trialMetrics b,
+  .prediction b {
+    font-size: 21px;
+  }
+  .prediction {
+    gap: 8px;
+  }
+  .prediction svg {
+    width: 54px;
+  }
+  .app .trialTabs button {
+    font-size: 14px;
+  }
+  .trialTabs {
+    gap: 12px;
+  }
+  .app .trialDetails table,
+  .trialMetrics small {
+    font-size: 12px;
+  }
+}

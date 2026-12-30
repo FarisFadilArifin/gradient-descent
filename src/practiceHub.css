@@ -1,0 +1,189 @@
+.app .practiceHub {
+  max-width: 860px;
+  margin: 0 auto 80px;
+  font: 425 16px/1.6 var(--display);
+  color: var(--readingInk);
+  overflow-wrap: anywhere;
+}
+.app .practiceHub h1 {
+  font: 400 clamp(38px, 6.5vw, 66px)/1.04 var(--serif);
+  color: var(--ink);
+  margin: clamp(26px, 4vw, 44px) 0 20px;
+  letter-spacing: -0.027em;
+  text-wrap: balance;
+}
+.app .practiceHub h1 em {
+  color: var(--deep);
+  margin-left: 0.05em;
+}
+.app .practiceHub :is(.placement, .debugPlayground) > p {
+  max-width: 72ch;
+  text-wrap: pretty;
+}
+.app .practiceHub :is(.pTest, .dgLab, .debugInspection, .designBrief) {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--paper);
+  box-shadow: none;
+}
+.app .practiceHub :is(.dgTopics, .designPicker, .debugCases) button[aria-pressed='true'] {
+  color: var(--primary-text);
+  background: var(--deep);
+  border-color: var(--deep);
+}
+.app .placement p {
+  font: inherit;
+  margin: 0 0 16px;
+  color: var(--readingInk);
+}
+.app .placement h2,
+.app .placement h3 {
+  color: var(--ink);
+  font: 620 clamp(20px, 2.6vw, 25px)/1.35 var(--display);
+  letter-spacing: -0.025em;
+  margin: 18px 0;
+  scroll-margin-top: 100px;
+}
+.app .placement .pTest {
+  padding: clamp(16px, 3.6vw, 34px);
+  margin-top: 26px;
+}
+.app .placement .pTest h2 {
+  font-weight: 550;
+  margin: 22px 0;
+}
+.app .placement .pTrack,
+.app .placement .pSteps,
+.app .placement button,
+.app .placement a,
+.app .placement a span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.app .placement .pTrack {
+  color: var(--accent);
+  font: 650 13px/1.5 var(--display);
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+  gap: 20px;
+}
+.app .placement progress {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--signal);
+  height: 6px;
+  background: var(--side);
+  border-radius: 8px;
+  overflow: hidden;
+  border: none;
+}
+.app .placement progress::-webkit-progress-bar {
+  background: var(--side);
+}
+.app .placement progress::-webkit-progress-value {
+  background: var(--signal);
+}
+.app .placement .pChoices {
+  display: grid;
+  gap: 10px;
+}
+.app .placement button {
+  font: 510 16px/1.45 var(--display);
+  border: 1px solid var(--border);
+  background: var(--paper);
+  color: var(--ink);
+  padding: 11px 14px;
+  min-height: 46px;
+  border-radius: 10px;
+  text-align: left;
+  transition: none;
+  transform: none;
+  cursor: pointer;
+}
+.app .placement .pChoices button > span:first-child {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  background: var(--side);
+  border-radius: 8px;
+  color: var(--deep);
+  font: 620 14px var(--display);
+}
+.app .placement button[aria-pressed='true'] {
+  background: var(--soft);
+  border-color: var(--deep);
+}
+.app .placement button[aria-pressed='true'] > span:first-child {
+  background: var(--deep);
+  color: var(--primary-text);
+}
+.app .placement button:enabled:hover {
+  border-color: var(--deep);
+}
+.app .placement .pSteps {
+  margin-top: 22px;
+  justify-content: space-between;
+}
+.app .placement .pSteps button:last-child {
+  color: var(--primary-text);
+  background: var(--deep);
+  border-color: var(--deep);
+}
+.app .placement button:disabled {
+  opacity: 0.52;
+  cursor: default;
+}
+.app .placement a {
+  color: var(--deep);
+  font-weight: 560;
+  padding: 12px 0;
+  justify-content: space-between;
+}
+.app .placement a:hover {
+  text-decoration: underline;
+}
+.app .placement a span {
+  font-size: 14px;
+  gap: 5px;
+  color: var(--muted);
+}
+.app .placement ol {
+  padding: 6px 24px 6px 42px;
+  background: var(--soft);
+  border-radius: 14px;
+  color: var(--deep);
+}
+.app .placement li:not(:last-child),
+.app .placement details,
+.app .placement .pPath a {
+  border-bottom: 1px solid var(--border);
+}
+.app .placement summary {
+  cursor: pointer;
+  padding: 14px 0;
+  color: var(--ink);
+  font-weight: 560;
+}
+.app .placement details[open] summary {
+  color: var(--deep);
+}
+.app .placement.pPlan h3 {
+  margin-top: 32px;
+}
+.app .placement .pRetake {
+  margin-top: 20px;
+}
+.app .practiceHub :is(button, a, summary, textarea, select):focus-visible {
+  outline: 2px solid var(--deep);
+  outline-offset: 3px;
+}
+@media (max-width: 410px) {
+  .app .placement .pSteps button {
+    padding: 10px;
+    font-size: 14px;
+    gap: 6px;
+  }
+}

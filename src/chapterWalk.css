@@ -1,0 +1,93 @@
+.app.bookMode .readingGrid:has(.walkIntro) {
+  width: min(100%, 832px);
+  padding-top: 0;
+}
+.app.bookMode .readingGrid[data-guided] .chapterPage[data-lesson] {
+  max-width: 832px;
+}
+.app .readingGrid .modelReader.walkIntro {
+  padding: 0;
+  margin: 0;
+}
+.app.bookMode .walkLinks {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin: 12px 0 0;
+}
+.app.bookMode .walkLinks .clipChoices {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: center;
+  margin: 0;
+  gap: 4px;
+  font: 540 14px/1.5 var(--display);
+}
+.app.bookMode .walkLinks .clipChoices a {
+  color: var(--muted);
+  text-decoration: none;
+  border-radius: 8px;
+  padding: 6px 11px;
+}
+.app.bookMode .walkLinks .clipChoices a[aria-current],
+.app.bookMode .walkLinks .clipChoices a:hover {
+  background: var(--soft);
+  color: var(--deep);
+}
+.app .chapterPage[data-lesson] .walkIntro .gruRecall {
+  margin-bottom: 26px;
+}
+.app .chapterPage[data-lesson] .walkIntro .guideDetail p {
+  font-family: var(--display);
+}
+.app .chapterPage[data-lesson] .walkIntro .guideDetail input[type='range'] {
+  height: 22px;
+}
+.app.bookMode .chapterPage[data-lesson] .chapterHead {
+  margin-bottom: 16px;
+}
+.app.bookMode .chapterPage[data-lesson] .studyLayer > .workedSheet {
+  margin: 20px 0;
+}
+.app.bookMode .chapterPage[data-lesson] .walkIntro .guideQuestion {
+  font-family: var(--display);
+}
+.app.bookMode .chapterPage[data-lesson] .studyLayer > h2 {
+  scroll-margin-top: 90px;
+}
+.app.bookMode .chapterPage[data-lesson] .studyLayer > .experiment {
+  margin-bottom: 0;
+}
+@media (min-width: 601px) {
+  .app.bookMode .chapterPage[data-lesson] > .studyLayer > summary {
+    grid-template-columns: 112px minmax(0, 1fr) auto;
+  }
+}
+@media (max-width: 620px) {
+  .app.bookMode .walkLinks .clipChoices {
+    font-size: 13px;
+  }
+  .app.bookMode .walkLinks .clipChoices a {
+    padding: 5px 8px;
+  }
+  .app.bookMode .walkLinks {
+    margin-top: 8px;
+  }
+  .app.bookMode .chapterPage[data-lesson] .chapterHead {
+    margin-bottom: 12px;
+  }
+}
+.app.bookMode .chapterPage .walkIntro .gruRecall > .walkPractice {
+  background: var(--deep);
+  color: var(--bg);
+  margin: 4px 0 4px 9px;
+}
+.app.bookMode .chapterPage[data-lesson] .studyLayer:is(#progress, #visual-check) .readQuiz {
+  margin: 10px 0;
+}
+.app.bookMode .chapterPage[data-lesson] .nextLesson span {
+  flex-shrink: 0;
+}

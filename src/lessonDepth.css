@@ -1,0 +1,534 @@
+.bookMode .bookRight nav {
+  max-height: calc(100dvh - 70px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding-bottom: 26px;
+}
+.bookMode .chapterGuide {
+  display: none;
+}
+.bookMode .learningGoals {
+  list-style: none;
+  display: grid;
+  gap: 7px;
+  padding: 0;
+  margin: 0 0 26px;
+}
+.learningGoals li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font: 490 15px/1.45 var(--display);
+  color: var(--readingInk);
+}
+.learningGoals svg {
+  width: 16px;
+  height: 16px;
+  color: var(--deep);
+  align-self: flex-start;
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+.bookMode .reasoningStep {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  margin: 18px 0;
+}
+.reasoningStep > span {
+  flex: 0 0 27px;
+  border-radius: 50%;
+  background: var(--soft);
+  color: var(--deep);
+  text-align: center;
+  font: 600 14px/27px var(--display);
+}
+.bookMode .reasoningStep p,
+.bookMode .transferTask p {
+  font: 415 17.5px/1.7 var(--display);
+  letter-spacing: -0.011em;
+  color: var(--readingInk);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.bookMode .chapterPage .paperFormula {
+  font-size: 16px;
+  white-space: pre-line;
+  text-wrap: pretty;
+}
+.bookMode .experiment,
+.bookMode .codeStudy,
+.bookMode .transferTask {
+  border-radius: 12px;
+  margin: 22px 0 25px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  font: 430 15px/1.52 var(--display);
+  color: var(--readingInk);
+  min-width: 0;
+  overflow: hidden;
+}
+.bookMode .experiment,
+.bookMode .transferTask {
+  padding: 22px 24px;
+}
+.bookMode .experiment p {
+  margin: 10px 0 16px;
+  font: inherit;
+  color: inherit;
+}
+.bookMode
+  :is(
+    .experimentBar,
+    .codeStudyBar,
+    .liveOptions,
+    .maskOption,
+    .codeStudyBar button,
+    .codeStudyBar a,
+    .experimentBar button
+  ) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.bookMode :is(.experiment, .codeStudy) button,
+.bookMode .codeStudyBar a {
+  font: 540 14px/1.35 var(--display);
+  color: var(--ink);
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--bg);
+  cursor: pointer;
+  text-decoration: none;
+}
+.bookMode .experimentBar button {
+  padding: 7px;
+  background: transparent;
+}
+.bookMode .experimentBar strong,
+.bookMode .codeStudyBar b {
+  margin-right: auto;
+  font: 630 18px/1.28 var(--display);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.bookMode :is(.experiment, .codeStudy, .chapterGuide, .transferTask) svg:not(.livePlot svg) {
+  height: 16px;
+  width: 16px;
+  flex: none;
+}
+.bookMode :is(.experiment, .codeStudy) button:hover,
+.bookMode .codeStudyBar a:hover {
+  color: var(--deep);
+  background: var(--soft);
+}
+.bookMode .liveOptions button[aria-pressed='true'],
+.bookMode .codeStudyBar .runCode {
+  background: var(--deep);
+  color: var(--primary-text);
+  border-color: var(--deep);
+}
+.bookMode .liveLegend {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.liveLegend > div {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.liveLegend span {
+  font-size: 14px;
+  line-height: 1.3;
+}
+.liveLegend span:before {
+  display: inline-block;
+  content: '';
+  vertical-align: middle;
+  margin-right: 6px;
+  width: 17px;
+  border-top: 3px solid var(--deep);
+}
+.liveLegend div + div span:before {
+  border-color: var(--secondDot);
+  border-top-style: dashed;
+}
+.liveLegend b {
+  font: 620 25px/1.4 var(--display);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.bookMode .livePlot {
+  position: relative;
+  height: clamp(142px, 19vw, 210px);
+  margin: 25px 17px 44px 50px;
+  cursor: crosshair;
+  touch-action: pan-y;
+  user-select: none;
+  color: var(--muted);
+  font: 12px/1.25 var(--mono);
+}
+.bookMode .livePlot svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  width: 100%;
+  height: 100%;
+}
+.plotTick {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px solid var(--border);
+}
+.plotTick span {
+  position: absolute;
+  right: calc(100% + 8px);
+  transform: translateY(-50%);
+}
+.livePlot > i {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  transform: translate(-50%, -50%);
+  border: 2px solid var(--bg);
+  border-radius: 50%;
+}
+.livePlot > i + i {
+  border-radius: 2px;
+}
+.livePlot > span {
+  position: absolute;
+  bottom: -24px;
+  transform: translateX(-50%);
+}
+.bookMode .liveDial {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+  margin: 15px 0 0;
+  font: 530 15px/1.4 var(--display);
+  color: var(--ink);
+}
+.liveDial b {
+  font-variant-numeric: tabular-nums;
+  color: var(--deep);
+}
+.bookMode .liveDial input {
+  grid-column: 1/-1;
+  width: 100%;
+  margin: 0;
+  cursor: pointer;
+  accent-color: var(--deep);
+  height: 24px;
+}
+.bookMode .labReading {
+  margin-top: 15px;
+  padding: 15px 17px;
+  background: var(--soft);
+  border-radius: 8px;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+}
+.labReading strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 16px;
+  color: var(--ink);
+}
+.liveOptions {
+  flex-wrap: wrap;
+  margin-block: 16px;
+}
+.kernelFlow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6%;
+  margin: 24px 0;
+}
+.kernelFlow > div {
+  position: relative;
+  text-align: center;
+  font-size: 14px;
+}
+.kernelFlow > div + div:before {
+  position: absolute;
+  left: -11%;
+  top: 55%;
+  transform: translate(-50%, -50%);
+  content: '×';
+  font: 560 22px var(--display);
+}
+.kernelFlow > div:last-child:before {
+  content: '=';
+}
+.kernelGrid {
+  margin: 6px auto 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3px;
+  max-width: 160px;
+}
+.bookMode .kernelGrid :is(button, span) {
+  border: none;
+  border-radius: 4px;
+  padding: 0;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  font: 550 16px var(--mono);
+}
+.bookMode .kernelGrid button:hover {
+  outline: 2px solid var(--deep);
+}
+.kernelGrid .pos {
+  color: var(--deep);
+  background: var(--soft);
+}
+.kernelGrid .neg {
+  color: var(--warning);
+  background: var(--notepaper);
+}
+.kernelGrid .zero {
+  color: var(--muted);
+  background: var(--side);
+}
+.tokenMatrix {
+  display: grid;
+  grid-template-columns: 1.2fr repeat(3, 1fr);
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  font: 14px/1.55 var(--mono);
+  margin: 20px 0;
+}
+.tokenMatrix b {
+  text-align: left;
+  font-family: var(--display);
+  font-weight: 520;
+}
+.tokenMatrix strong {
+  color: var(--deep);
+}
+.tokenMatrix span {
+  padding: 5px 0;
+}
+.tokenBar {
+  color: var(--ink);
+  background: linear-gradient(var(--soft), var(--soft)) no-repeat;
+  box-shadow: inset 0 0 0 1px var(--border);
+  border-radius: 5px;
+}
+.bookMode .maskOption input {
+  accent-color: var(--deep);
+  width: 18px;
+  height: 18px;
+}
+.bookMode .codeStudyBar {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+}
+.bookMode .codeStudyBar b {
+  font-size: 15px;
+}
+.bookMode .codeStudy textarea {
+  display: block;
+  border: none;
+  border-radius: 0;
+  resize: vertical;
+  min-height: 115px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  background: var(--side);
+  caret-color: var(--deep);
+  color: var(--ink);
+  font: 14px/1.65 var(--mono);
+  padding: 16px;
+  tab-size: 4;
+  white-space: pre;
+  overflow: auto;
+}
+.bookMode .codeStudy textarea:focus {
+  outline: 2px solid var(--deep);
+  outline-offset: -2px;
+}
+.bookMode .codeStudy .codeResult,
+.bookMode .codeStudy details {
+  border-top: 1px solid var(--border);
+  font-size: 14px;
+  padding: 13px 16px;
+}
+.bookMode .codeStudy pre {
+  font: 14px/1.6 var(--mono);
+  margin: 6px 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: none;
+  color: var(--ink);
+  padding: 0;
+}
+.bookMode .codeStudy pre.err {
+  color: var(--warning);
+}
+.bookMode .transferTask {
+  background: var(--side);
+}
+.bookMode .transferTask > strong {
+  display: block;
+  color: var(--ink);
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+.bookMode .transferTask summary {
+  margin: 14px 0 10px;
+}
+.bookMode :is(.codeStudy, .transferTask, .chapterGuide) summary {
+  cursor: pointer;
+  color: var(--deep);
+  font-weight: 550;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  list-style: none;
+}
+.bookMode :is(.codeStudy, .transferTask, .chapterGuide) details[open] summary svg,
+.chapterGuide[open] summary svg {
+  transform: rotate(180deg);
+}
+@media (max-width: 1180px) {
+  .bookMode .chapterGuide {
+    display: block;
+    margin: 15px 0 0;
+    font-size: 14px;
+  }
+  .chapterGuide > div {
+    display: grid;
+    margin-top: 9px;
+  }
+  .bookMode .chapterGuide button {
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    padding: 9px 0;
+    font: 480 14px/1.4 var(--display);
+    color: var(--ink);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: transparent;
+    text-align: left;
+  }
+}
+@media (max-width: 600px) {
+  .bookMode .experiment,
+  .bookMode .transferTask {
+    padding: 15px;
+  }
+  .bookMode .reasoningStep p,
+  .bookMode .transferTask p {
+    font-size: 16px;
+  }
+  .bookMode .reasoningStep {
+    gap: 10px;
+  }
+  .bookMode .codeStudyBar {
+    gap: 5px;
+    padding: 9px;
+  }
+  .bookMode :is(.experiment, .codeStudy) button,
+  .bookMode .codeStudyBar a {
+    font-size: 13px;
+    padding: 7px;
+    gap: 4px;
+  }
+  .bookMode .codeStudyBar :is(button, a) svg {
+    display: none;
+  }
+  .bookMode .codeStudy textarea {
+    font-size: 13px;
+    padding: 12px;
+  }
+  .bookMode .kernelGrid :is(button, span) {
+    font-size: 13px;
+    padding: 0;
+  }
+  .kernelGrid {
+    gap: 2px;
+  }
+  .kernelFlow > div {
+    font-size: 12px;
+  }
+  .kernelFlow > div + div:before {
+    font-size: 15px;
+  }
+  .tokenMatrix {
+    font-size: 12px;
+    gap: 3px;
+  }
+  .bookMode .liveOptions {
+    gap: 5px;
+  }
+  .bookMode .liveLegend b {
+    font-size: 21px;
+  }
+  .bookMode .liveLegend span {
+    font-size: 13px;
+  }
+  .bookMode .livePlot {
+    margin-inline: 40px 13px;
+    font-size: 10px;
+  }
+  .bookMode .labReading {
+    padding: 12px;
+  }
+}
+
+.bookMode .codeStudy details,
+.bookMode .transferTask details,
+.bookMode .chapterGuide {
+  border-inline: none;
+  border-bottom: 0;
+  border-radius: 0;
+  background: none;
+}
+.bookMode .transferTask details,
+.bookMode .chapterGuide {
+  padding: 0;
+  border: 0;
+}
+.bookMode .chapterPage .experiment .maskOption {
+  cursor: pointer;
+}
+@media (max-width: 600px) {
+  .bookMode .codeStudy textarea {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    field-sizing: content;
+    max-height: 50vh;
+  }
+}
+
+.furtherReading {
+  display: grid;
+  gap: 6px;
+  font: 460 15px/1.5 var(--display);
+  margin: 34px 0 22px;
+}
+.furtherReading a {
+  color: var(--deep);
+  text-decoration: none;
+}
+.furtherReading a:hover {
+  text-decoration: underline;
+}
+.furtherReading svg {
+  vertical-align: middle;
+  width: 16px;
+  height: 16px;
+}

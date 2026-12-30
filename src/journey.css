@@ -1,0 +1,473 @@
+.studio .showcase {
+  display: grid;
+  grid-template-columns: 41fr 56fr;
+  align-items: center;
+  gap: 3%;
+  padding: clamp(32px, 2.9vw, 43px) 0;
+}
+.showCopy,
+.showScience {
+  min-width: 0;
+}
+.studio .showCopy .axLabel {
+  color: var(--muted);
+  font-family: var(--mono);
+  letter-spacing: 0.085em;
+}
+.studio .showCopy .axLabel svg,
+.studio .showCopy h1 em span {
+  color: var(--signal);
+}
+.studio .showCopy h1 {
+  margin: 20px 0 22px;
+  font: 575 clamp(70px, 6.6vw, 96px)/0.99 var(--display);
+  letter-spacing: -0.056em;
+  color: var(--ink);
+}
+.studio .showCopy h1 em {
+  font: italic 400 1.22em/0.93 var(--serif);
+  letter-spacing: -0.025em;
+  word-spacing: 0.055em;
+  color: inherit;
+}
+.studio .showCopy p {
+  color: var(--readingInk);
+  max-width: 410px;
+  font: 420 clamp(16px, 1.34vw, 18px)/1.57 var(--display);
+  letter-spacing: -0.012em;
+  text-wrap: pretty;
+}
+.showActions,
+.showOutline,
+.showSwitch,
+.showSwitch button,
+.showFoot,
+.showFoot a,
+.showStats,
+.showStats a {
+  display: flex;
+  align-items: center;
+}
+.showActions {
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 27px;
+}
+.studio .showActions :is(.axButton, .showOutline) {
+  height: 51px;
+  padding: 0 21px;
+  gap: 16px;
+  border-radius: 6px;
+  font: 570 15px var(--display);
+  margin: 0;
+  transition:
+    background-color 0.16s,
+    border-color 0.16s;
+}
+.studio .showActions .axButton {
+  background: var(--deep);
+  color: var(--primary-text);
+  box-shadow: none;
+}
+.studio .showActions .axButton:hover {
+  background: color-mix(in srgb, var(--deep) 80%, var(--bg));
+}
+.showActions .showOutline {
+  border: 1px solid color-mix(in srgb, var(--border) 82%, var(--ink));
+  color: var(--ink);
+  background: transparent;
+}
+.showActions .showOutline:hover {
+  border-color: var(--deep);
+  background: var(--paper);
+}
+.showActions svg.lucide {
+  width: 18px;
+  height: 18px;
+}
+.studio .showStats,
+.showLast {
+  margin-top: 25px;
+  color: var(--muted);
+  font: 470 13px/1.4 var(--display);
+}
+.showLast {
+  display: block;
+}
+.studio .showStats {
+  flex-wrap: wrap;
+  gap: 10px 21px;
+  padding: 0;
+}
+.showStats a {
+  gap: 7px;
+  white-space: nowrap;
+}
+.showStats a:hover,
+.showLast:hover {
+  color: var(--deep);
+}
+.showLast strong {
+  font-weight: 570;
+}
+.showScience {
+  position: relative;
+  container-type: inline-size;
+  isolation: isolate;
+}
+.showSwitch {
+  gap: 2px;
+  padding: 5px 0 4px;
+  border-bottom: 1px solid var(--border);
+  width: fit-content;
+  margin-inline: auto;
+}
+.showSwitch button {
+  padding: 0 17px;
+  height: 36px;
+  gap: 7px;
+  position: relative;
+  border-radius: 0;
+  font: 550 14px/1.2 var(--display);
+  color: var(--muted);
+}
+.showSwitch button:hover {
+  color: var(--deep);
+}
+.showSwitch button[aria-pressed='true'] {
+  color: var(--ink);
+}
+.showSwitch button[aria-pressed='true'] svg {
+  color: var(--accent);
+}
+.showSwitch button[aria-pressed='true']::after {
+  position: absolute;
+  content: '';
+  inset: auto 0 -5px;
+  height: 2px;
+  background: var(--signal);
+}
+.showArt {
+  position: relative;
+  height: calc(60cqi + 43px);
+  margin-top: 5px;
+}
+.showArt :is(.introSketch, .plotSheet, .spatialStage, .spatialView) {
+  height: 100%;
+  min-height: 0;
+}
+.showArt .spatialView {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+.studio .showArt .spatialView canvas {
+  place-self: center;
+  width: auto;
+  max-width: 100%;
+  max-height: 100%;
+}
+.showArt .spatialStage,
+.showArt .spatialView {
+  background: transparent;
+  --tone: var(--muted);
+  --glass: var(--paper);
+}
+.showArt .spatialView:before {
+  display: none;
+}
+.studio .showArt .plotSheet {
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+}
+.showArt figcaption {
+  display: none;
+}
+.showArt .plotControls {
+  padding: 4px 6px;
+  border: 0;
+  gap: 6px 14px;
+}
+.app .showArt .cameraStrip {
+  padding: 0;
+  height: 43px;
+}
+.studio .showArt button.showPlayback {
+  position: absolute;
+  bottom: 5px;
+  left: calc(50% + 105px);
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--border);
+  color: var(--deep);
+  background: var(--paper);
+  border-radius: 50%;
+}
+.studio .showArt button.showPlayback:hover {
+  background: var(--soft);
+}
+.app .showArt .cameraStrip > span {
+  display: none;
+}
+.showCaptions {
+  display: grid;
+  margin-top: 10px;
+}
+.showFoot {
+  grid-area: 1/1;
+  gap: 6px 14px;
+  color: var(--muted);
+  justify-content: center;
+  flex-wrap: wrap;
+  font: 440 14px/1.5 var(--display);
+  text-align: center;
+}
+.showFoot[aria-hidden='true'] {
+  visibility: hidden;
+}
+.showFoot p {
+  font: inherit;
+  margin: 0;
+  color: inherit;
+}
+.showFoot a {
+  color: var(--accent);
+  font-weight: 560;
+  gap: 4px;
+}
+.showFoot a:hover {
+  text-decoration: underline;
+}
+@container (max-width:425px) {
+  .showArt .plotControls button {
+    padding: 7px 5px;
+    font-size: 12px;
+  }
+  .showArt .plotControls svg {
+    display: none;
+  }
+  .showArt .plotControls output {
+    font-size: 12px;
+    padding: 3px;
+  }
+  .showSwitch {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .showSwitch button {
+    gap: 5px;
+    padding: 0 8px;
+    font-size: 13px;
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+  .showFoot {
+    font-size: 13px;
+    gap: 3px 9px;
+  }
+}
+@container (max-width:345px) {
+  .showSwitch button svg {
+    display: none;
+  }
+  .showArt .plotControls {
+    gap: 3px;
+  }
+}
+@media (max-width: 940px) {
+  .studio .showcase {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 40px 0;
+    max-width: 650px;
+    margin: auto;
+  }
+  .studio .showCopy h1 br {
+    display: none;
+  }
+  .studio .showCopy h1 em {
+    margin-left: 0.19em;
+  }
+  .studio .showCopy h1 {
+    font-size: clamp(42px, 9.25vw, 72px);
+    margin-block: 16px;
+  }
+  .studio .showCopy p {
+    max-width: 540px;
+  }
+  .showActions {
+    margin-top: 20px;
+  }
+  .studio .showStats,
+  .showLast {
+    margin-top: 19px;
+  }
+}
+@media (max-width: 580px) {
+  .studio .showcase {
+    gap: 27px;
+    padding: 32px 0 26px;
+  }
+  .studio .showCopy h1 {
+    font-size: 10.2vw;
+  }
+  .studio .showCopy p {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .studio .showActions :is(.axButton, .showOutline) {
+    height: 46px;
+    font-size: 14px;
+    gap: 8px;
+    padding: 0 14px;
+  }
+  .showActions {
+    gap: 9px;
+  }
+  .studio .showStats,
+  .showLast {
+    font-size: 12px;
+  }
+  .studio .showStats {
+    gap: 7px 14px;
+  }
+  .showStats a {
+    gap: 5px;
+  }
+  .showStats svg.lucide {
+    width: 14px;
+    height: 14px;
+  }
+  .showArt {
+    height: max(260px, calc(60cqi + 43px));
+  }
+  .showFoot {
+    flex-direction: column;
+  }
+}
+@media (max-width: 379px) {
+  .studio .showActions :is(.axButton, .showOutline) {
+    font-size: 13px;
+    gap: 6px;
+    padding: 0 11px;
+  }
+  .showActions svg.lucide {
+    width: 15px;
+  }
+  .studio .showStats {
+    gap: 12px;
+  }
+  .showStats svg.lucide {
+    display: none;
+  }
+}
+.studio .moduleRoutes {
+  display: flex;
+  align-items: center;
+  gap: 14px 22px;
+  flex-wrap: wrap;
+  margin-top: 21px;
+}
+.studio .moduleRoutes a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 550;
+  margin: 0;
+}
+.studio .moduleRoutes a:not(.primary) {
+  color: var(--deep);
+}
+.studio .moduleRoutes a:hover:not(.primary) {
+  text-decoration: underline;
+}
+.studio .mobileDestinations > :is(a, button) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  color: var(--ink);
+  padding: 13px 5px;
+  margin: 0;
+  font-size: 15px;
+  border-bottom: 1px solid var(--border);
+}
+.studio .mobileDestinations svg {
+  width: 16px;
+  height: 16px;
+  color: var(--deep);
+}
+.studio .courseSearch .search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--side);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  margin: 0;
+}
+.studio .courseSearch .search:focus-within {
+  border-color: var(--deep);
+}
+.courseSearch input {
+  font-size: 16px;
+}
+.searchStatus {
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  margin: 16px 0 8px;
+}
+.searchList {
+  height: min(48dvh, 320px);
+  overflow: auto;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+}
+.searchList :is(a, button) {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  font: 510 14px/1.4 var(--display);
+  gap: 12px;
+  min-height: 45px;
+  padding: 10px;
+  border-radius: 8px;
+}
+.searchList small {
+  font-size: 12px;
+  color: var(--muted);
+  margin-left: auto;
+  white-space: nowrap;
+}
+.searchList svg {
+  flex-shrink: 0;
+  color: var(--muted);
+}
+.searchList [data-highlight='true'],
+.searchList :is(a, button):hover {
+  background: var(--soft);
+  color: var(--deep);
+}
+@media (max-width: 520px) {
+  .searchList svg,
+  .searchStatus span {
+    display: none;
+  }
+}
+@media (min-width: 941px) and (max-width: 1080px) {
+  .showActions {
+    gap: 16px;
+  }
+  .studio .showActions .axButton {
+    padding: 0 14px;
+    gap: 9px;
+  }
+}

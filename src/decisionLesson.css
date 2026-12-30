@@ -1,0 +1,201 @@
+.app .decisionLesson {
+  scroll-margin-top: 94px;
+  padding: 28px 0 18px;
+  margin: 34px 0 24px;
+  border-top: 1px solid var(--border);
+  font: 440 16px/1.55 var(--display);
+  color: var(--readingInk);
+  overflow-wrap: anywhere;
+  container-type: inline-size;
+}
+.app .decisionLesson .dlLabel,
+.app .decisionLesson nav,
+.app .dlProgress {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-size: 14px;
+  font-weight: 580;
+  color: var(--deep);
+}
+.app .decisionLesson .dlLabel {
+  gap: 7px;
+}
+.app .chapterPage .decisionLesson :is(h2, h3) {
+  margin: 6px 0 10px;
+  font: 640 clamp(22px, 3.65cqi, 28px)/1.2 var(--display);
+  color: var(--ink);
+  letter-spacing: -0.034em;
+  text-wrap: balance;
+}
+.app .chapterPage .decisionLesson h3 {
+  font-size: 22px;
+}
+.app .chapterPage .decisionLesson :is(p, dd) {
+  font: inherit;
+  line-height: 1.58;
+  margin: 0;
+  color: var(--readingInk);
+  max-width: none;
+}
+.app .decisionLesson .dlCompare {
+  display: grid;
+  gap: 12px;
+  margin: 18px 0 24px;
+}
+.app .decisionLesson .dlCompare > div {
+  display: grid;
+  grid-template-columns: 142px 1fr;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+  gap: 10px;
+}
+.app .decisionLesson :is(dt, strong) {
+  font-weight: 640;
+  color: var(--ink);
+}
+.app .decisionLesson .dlCase {
+  scroll-margin-top: 92px;
+  padding: clamp(15px, 3.5cqi, 26px);
+  background: var(--side);
+  border-radius: 16px;
+}
+.app .dlChoices,
+.app .dlDraft {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0 0;
+}
+.app .dlChoices button,
+.app .decisionLesson .dlAction,
+.app .chapterPage .dlJump {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font: 550 15px/1.45 var(--display);
+  margin: 0;
+  padding: 12px 14px;
+  color: var(--ink);
+  background: var(--bg);
+  min-height: 44px;
+  text-align: left;
+  transition: none;
+  transform: none;
+}
+.app .dlChoices button {
+  align-items: baseline;
+}
+.app .dlChoices button b {
+  color: var(--deep);
+  font-weight: 650;
+}
+.app .dlChoices button[aria-pressed='true'],
+.app .dlChoices button:hover {
+  border-color: var(--deep);
+  background: var(--soft);
+}
+.app .chapterPage .dlFeedback p {
+  margin-top: 13px;
+}
+.app .chapterPage .dlFeedback p strong {
+  display: block;
+  font-size: 15px;
+}
+.app .decisionLesson .dlTransfer {
+  margin-top: 26px;
+}
+.app .dlDraft label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 570;
+  min-width: 0;
+}
+.app .dlDraft textarea {
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid color-mix(in srgb, var(--muted) 50%, var(--bg));
+  border-radius: 10px;
+  font: 440 16px/1.5 var(--display);
+  padding: 12px;
+  width: 100%;
+  resize: vertical;
+  margin-top: auto;
+}
+.app .decisionLesson small {
+  display: block;
+  color: var(--muted);
+  margin: 10px 0;
+  font-size: 14px;
+}
+.app .decisionLesson .dlAction {
+  background: var(--deep);
+  color: var(--primary-text);
+  border: none;
+}
+.app .decisionLesson .dlAction:disabled {
+  background: var(--side);
+  color: var(--muted);
+  cursor: default;
+}
+.app .chapterPage .dlJump {
+  color: var(--deep);
+  border: 0;
+  padding: 6px 0;
+  background: transparent;
+}
+.app .decisionLesson .dlAnswer {
+  border-left: 3px solid var(--deep);
+  padding-left: 16px;
+  margin-top: 20px;
+}
+.app .chapterPage .dlAnswer p {
+  margin: 8px 0 14px;
+}
+.app .dlProgress {
+  margin-top: 22px;
+  border-block: 1px solid var(--border);
+  padding: 10px 0;
+  color: var(--muted);
+}
+.app .decisionLesson nav {
+  gap: 2px 20px;
+  margin: 8px 0 0;
+}
+.app .decisionLesson nav a {
+  color: var(--deep);
+  padding: 9px 0;
+  font-weight: 550;
+}
+.app .decisionLesson nav a:hover,
+.app .chapterPage .dlJump:hover {
+  text-decoration: underline;
+}
+.app .decisionLesson :is(button, a, textarea):focus-visible,
+.app .chapterPage .dlJump:focus-visible {
+  outline: 2px solid var(--deep);
+  outline-offset: 3px;
+}
+@container (max-width:580px) {
+  .app .decisionLesson .dlCompare > div,
+  .app .decisionLesson .dlDraft,
+  .app .decisionLesson .dlChoices {
+    grid-template-columns: 1fr;
+  }
+  .app .decisionLesson .dlCompare > div {
+    gap: 3px;
+  }
+  .app .dlProgress strong {
+    flex-basis: 100%;
+  }
+  .app .dlChoices button {
+    padding: 12px;
+  }
+}

@@ -1,0 +1,100 @@
+.ftScene {
+  --ftGreen: color-mix(in srgb, var(--secondDot) 72%, var(--ink));
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+  background: var(--side);
+  color: var(--ink);
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--display);
+  font-variant-numeric: tabular-nums;
+}
+.ftScene > svg {
+  width: 100%;
+  display: block;
+  max-width: 405px;
+  justify-self: center;
+  overflow: visible;
+}
+.ftScene svg text {
+  font: 500 14px var(--display);
+  letter-spacing: -0.015em;
+  fill: var(--muted);
+}
+.ftScene svg text.ftStrong {
+  font-weight: 630;
+  fill: var(--ink);
+}
+.ftRead {
+  font: 475 14px/1.5 var(--display);
+  color: var(--readingInk);
+  min-width: 0;
+}
+.ftRead > strong {
+  display: block;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  margin: 0 0 10px;
+  color: var(--ink);
+  font-size: 16px;
+}
+.ftRead > div {
+  display: grid;
+  grid-template-columns: 8px auto max-content;
+  align-items: center;
+  gap: 7px;
+  margin: 4px 0;
+}
+.ftRead i {
+  height: 8px;
+  width: 8px;
+  display: block;
+  border-radius: 50%;
+}
+.ftRead b {
+  color: var(--ink);
+  font-weight: 620;
+}
+.chapterPage .ftRead > p {
+  font: 430 14px/1.48 var(--display);
+  color: var(--muted);
+  margin: 9px 0 0;
+  text-wrap: pretty;
+}
+.ftSceneHost {
+  container-type: inline-size;
+}
+@container (max-width:560px) {
+  .ftScene {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    padding: 12px;
+  }
+  .ftRead > strong {
+    font-size: 15px;
+    margin-bottom: 6px;
+  }
+  .ftRead > div {
+    margin: 2px 0;
+  }
+  .chapterPage .ftRead > p {
+    margin-top: 6px;
+  }
+}
+@container (max-width:370px) {
+  .ftScene svg text {
+    font-size: 15px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ftScene .ftDash {
+    animation: ftTrace 1.9s linear infinite;
+  }
+}
+@keyframes ftTrace {
+  to {
+    stroke-dashoffset: -16;
+  }
+}

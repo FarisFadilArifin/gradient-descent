@@ -1,0 +1,417 @@
+/* Keep the lesson in one reading column. The examples get extra room for their labels. */
+.bookMode .readingGrid[data-guided] {
+  display: block;
+  max-width: 920px;
+}
+.bookMode .readingGrid[data-guided] .chapterPage {
+  padding-top: clamp(16px, 2.2vw, 30px);
+  max-width: 770px;
+}
+.readerTrail,
+.readerTrail .showChapters,
+.guideMoves,
+.guideMoves button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.bookMode .readerTrail {
+  color: var(--muted);
+  font: 520 13px/1.4 var(--display);
+  gap: 14px;
+  margin: 0 0 20px;
+}
+.bookMode .readerTrail .showChapters {
+  margin: 0;
+  font-size: inherit;
+}
+.trailChapter {
+  border-left: 1px solid var(--border);
+  padding-left: 14px;
+}
+.trailChapter span {
+  margin-left: 5px;
+}
+.bookMode [data-guided] .chapterHead {
+  border: none;
+  margin: 0 0 22px;
+  padding: 0;
+}
+.bookMode [data-guided] .chapterPage .chapterHead h1 {
+  font-size: clamp(32px, 3.6vw, 48px);
+  margin: 0 0 12px;
+}
+.bookMode [data-guided] .chapterHead p.chapterIdea {
+  margin: 0;
+  font: 430 clamp(16px, 1.35vw, 19px)/1.52 var(--display);
+  color: var(--readingInk);
+  letter-spacing: -0.012em;
+}
+.bookMode [data-guided] .workedSheet {
+  margin: 0 auto 24px;
+}
+.bookMode [data-guided] .workedSheet .cinema {
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  box-shadow: 0 10px 36px #13396309;
+}
+
+.cinema[data-guided='true'] .frameNav {
+  padding: 12px 16px 6px;
+  border: 0;
+}
+.cinema[data-guided='true'] .frameLabels {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 4px;
+  gap: 3px;
+  border-radius: 12px;
+  background: var(--side);
+}
+.cinema[data-guided='true'] .frameLabels button {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  min-height: 39px;
+  border-radius: 8px;
+  padding: 6px 2px;
+  font: 560 13px/1.25 var(--display);
+  color: var(--muted);
+  box-shadow: none;
+  overflow-wrap: normal;
+}
+.cinema[data-guided='true'] .frameLabels button span {
+  font: 520 11px var(--mono);
+  opacity: 0.76;
+}
+.cinema[data-guided='true'] .frameLabels button:hover {
+  color: var(--deep);
+}
+.cinema[data-guided='true'] .frameLabels button[aria-current] {
+  background: var(--bg);
+  color: var(--deep);
+  box-shadow: 0 1px 5px #15356618;
+}
+.cinema[data-guided='true'] .sceneExplain.sceneFocus {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: flex-start;
+  gap: 9px;
+  min-height: 0;
+  padding: 13px 20px;
+  margin: 0;
+  border-top: 1px solid var(--border);
+}
+.cinema[data-guided='true'] .sceneReading {
+  color: var(--readingInk);
+  font: 500 16px/1.45 var(--display);
+  text-align: center;
+  padding: 2px 18px 14px;
+  text-wrap: balance;
+}
+.cinema[data-guided='true'] .sceneFocus .frameMath {
+  grid-area: 1 / 1 / 2 / -1;
+  min-width: 0;
+  padding: 0;
+}
+.cinema[data-guided='true'] .sceneFocus .guideMoves {
+  grid-area: 1 / 2;
+  position: relative;
+}
+.cinema[data-guided='true'] .sceneFocus .frameMath summary {
+  width: fit-content;
+  max-width: calc(100% - 12em);
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  line-height: 1.5;
+}
+.cinema[data-guided='true'] .sceneFocus .frameMath p {
+  margin: 6px 0 10px;
+}
+.cinema[data-guided='true'] .spatialTools {
+  padding: 6px 10px 10px;
+  gap: 12px;
+}
+.cinema[data-guided='true'] .spatialTools :is(button, label) {
+  min-height: 32px;
+}
+.cinema[data-guided='true'] .spatialTools > div {
+  padding: 1px;
+  background: var(--side);
+  box-shadow: none;
+}
+.cinema[data-guided='true'] .spatialTools button[aria-pressed='true'] {
+  color: var(--deep);
+  background: var(--bg);
+  box-shadow: 0 1px 5px #1a406521;
+}
+.cinema[data-guided='true'] .spatialTools > button {
+  box-shadow: none;
+}
+.cinema[data-guided='true'] .spatialTools input[type='range'] {
+  width: clamp(72px, 11vw, 117px);
+}
+.guideMoves {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.guideMoves button {
+  justify-content: center;
+  min-height: 40px;
+  font: 570 14px/1.2 var(--display);
+  border-radius: 10px;
+  padding: 0 12px;
+  color: var(--ink);
+}
+.guideMoves .stepAdvance {
+  background: #1555f7;
+  color: white;
+  padding: 0 20px;
+}
+.guideMoves .stepAdvance:hover {
+  background: #003fda;
+}
+.guideMoves svg {
+  width: 17px;
+  height: 17px;
+}
+#experiment {
+  scroll-margin-top: 90px;
+}
+@media (max-width: 650px) {
+  .bookMode .readerTrail {
+    gap: 9px;
+    margin-bottom: 14px;
+  }
+  .trailChapter {
+    padding-left: 9px;
+  }
+  .trailChapter span {
+    display: none;
+  }
+  .cinema[data-guided='true'] .frameNav {
+    gap: 7px;
+    padding: 6px 10px 0;
+  }
+
+  .cinema[data-guided='true'] .frameLabels button {
+    width: auto;
+    font-size: 12px;
+    min-height: 38px;
+    white-space: normal;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  .cinema[data-guided='true'] .frameLabels button span {
+    display: none;
+  }
+  .cinema[data-guided='true'] .sceneReading {
+    font-size: 14px;
+    padding: 4px 10px 10px;
+  }
+  .cinema[data-guided='true'] .sceneExplain.sceneFocus {
+    padding: 10px;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .cinema[data-guided='true'] .sceneExplain .frameMath summary {
+    font-size: 12px;
+  }
+  .cinema[data-guided='true'] .spatialTools {
+    gap: 4px;
+    padding-inline: 5px;
+    flex-wrap: wrap;
+  }
+  .cinema[data-guided='true'] .spatialTools input[type='range'] {
+    width: 64px;
+  }
+  .cinema[data-guided='true'] .spatialTools[data-sequence='true'] label {
+    flex: 0 1 auto;
+  }
+  .guideMoves {
+    gap: 2px;
+  }
+  .guideMoves .stepAdvance {
+    padding: 0 12px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 385px) {
+  .trailChapter {
+    display: none;
+  }
+}
+
+/* The inspection controls stay available without obscuring the lesson. */
+.cinema[data-guided='true'] .spatialStage:has(.sceneReading):not(:fullscreen) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+}
+.cinema[data-guided='true'] .spatialStage :is(.spatialView, .spatialTools, .flatView, .spatialHint) {
+  grid-column: 1/-1;
+}
+.cinema[data-guided='true'] .sceneReading {
+  text-align: left;
+  padding: 12px 22px 16px;
+  color: var(--ink);
+  letter-spacing: -0.012em;
+}
+.viewSettings {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--tone);
+  font: 550 13px var(--display);
+  margin: 0 16px 4px 0;
+  border-radius: 8px;
+  padding: 9px;
+}
+.viewSettings svg {
+  width: 16px;
+  height: 16px;
+}
+.viewSettings:hover,
+.viewSettings[aria-expanded='true'] {
+  background: var(--side);
+  color: var(--deep);
+}
+.cinema[data-guided='true'] .spatialTools {
+  flex-wrap: wrap;
+  font: 500 12px var(--display);
+}
+.cinema[data-guided='true'] .spatialTools[data-sequence='true'] label {
+  max-width: none;
+  flex: none;
+}
+@media (max-width: 560px) {
+  .cinema[data-guided='true'] .sceneReading {
+    padding: 8px 8px 12px 13px;
+  }
+  .viewSettings {
+    margin-right: 5px;
+  }
+  .cinema[data-guided='true'] .spatialTools[data-sequence='true'] label {
+    padding-inline: 5px;
+  }
+  .cinema[data-guided='true'] .spatialTools[data-sequence='true'] input[type='range'] {
+    width: 82px;
+  }
+}
+
+/* Keep the example selector in the same spot as the subject changes. */
+.bookMode .workedSheet .lessonOpening .clipChoices {
+  justify-content: flex-start;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: nowrap;
+  margin: 0 0 12px;
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+}
+.bookMode .workedSheet .clipChoices button {
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  white-space: nowrap;
+  color: var(--muted);
+  background: none;
+  padding: 9px 2px 11px;
+  font: 540 14px/1.35 var(--display);
+}
+.bookMode .workedSheet .clipChoices button[aria-pressed='true'] {
+  color: var(--deep);
+  border-color: currentColor;
+}
+.bookMode .workedSheet .clipChoices button:hover {
+  color: var(--deep);
+}
+.cinema[data-guided='true'] .spatialStage {
+  background: radial-gradient(ellipse at 50% 43%, var(--sky), transparent 77%), var(--bg);
+}
+.cinema[data-guided='true'] .spatialView:before {
+  background-size: 15px 15px;
+  mask-image: radial-gradient(ellipse at center, black 33%, transparent 78%);
+}
+.cinema[data-guided='true'] .spatialStage .spatialHint {
+  font: 500 12px/1.4 var(--display);
+  padding: 0 10px 6px;
+  color: var(--tone);
+}
+.cinema[data-guided='true'] .sceneReading {
+  font-weight: 450;
+  text-wrap: pretty;
+}
+.cinema[data-guided='true'] .inlineAdjust {
+  border-top: 1px solid var(--border);
+  padding-block: 13px;
+  background: var(--bg);
+}
+
+.scanHint {
+  color: var(--muted);
+  font-size: 13px;
+}
+.wingScanner .scanInspect {
+  margin-inline: -22px;
+  padding: 0 22px;
+  border-top: 1px solid var(--border);
+}
+.wingScanner .scanInspect > summary {
+  padding: 16px 0;
+  color: var(--deep);
+  font: 550 14px/1.45 var(--display);
+  cursor: pointer;
+}
+.wingScanner .scanNext {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0 0 10px auto;
+  font-size: 13px;
+  color: var(--deep);
+}
+.wingScanner .scanInspect .sceneExplain {
+  padding-bottom: 18px;
+}
+@media (max-width: 650px) {
+  .scanHint {
+    display: none;
+  }
+  .wingScanner .scanInspect {
+    margin-inline: -10px;
+    padding-inline: 10px;
+  }
+  .bookMode .workedSheet .lessonOpening .clipChoices {
+    gap: 14px;
+  }
+  .bookMode .workedSheet .clipChoices button {
+    font-size: 13px;
+    padding-inline: 1px;
+  }
+}
+
+.spatialStage:not(:has(.sceneReading)) .viewSettings {
+  margin: 0 auto 4px;
+}
+.wingScanner .scanInspect {
+  border-radius: 0;
+  border-width: 1px 0 0;
+}
+.scanRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: 500 13px var(--display);
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.wingScanner .scanRow .scanNext {
+  margin: 0;
+  padding: 4px 0;
+}

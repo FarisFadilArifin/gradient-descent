@@ -1,0 +1,687 @@
+.studio.studying .topbar {
+  height: 66px;
+  gap: 22px;
+  flex-wrap: nowrap;
+}
+.studying .wordmark {
+  font-size: 20px;
+}
+.studying.studio.journal .wordmark img {
+  width: 30px;
+  height: 30px;
+}
+.courseCrumb,
+.openTools,
+.lessonTools,
+.workNav,
+.focusBar,
+.lessonModes {
+  display: flex;
+  align-items: center;
+}
+.courseCrumb {
+  gap: 12px;
+  min-width: 0;
+  border-left: 1px solid var(--border);
+  padding-left: 20px;
+  font-weight: 560;
+  font-size: 15px;
+  letter-spacing: -0.02em;
+}
+.courseCrumb a,
+.openTools,
+.workNav button {
+  color: var(--muted);
+}
+.courseCrumb a {
+  height: 30px;
+}
+.courseCrumb a:hover,
+.openTools:hover,
+.workNav button:hover {
+  color: var(--ink);
+}
+.studying .tools {
+  flex-shrink: 0;
+}
+.courseCrumb > div {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.openTools {
+  padding: 7px 10px;
+  font-size: 13px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.lessonTools {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  margin: 16px 0;
+}
+.lessonTools button {
+  border: 1px solid var(--border);
+  padding: 12px;
+  text-align: left;
+  border-radius: 9px;
+}
+.lessonTools button:hover,
+.lessonTools button[aria-pressed='true'],
+.lessonModes button[aria-pressed='true'] {
+  background: var(--soft);
+  color: var(--deep);
+}
+.adjacentLessons {
+  padding-bottom: 20px;
+}
+.workNav,
+.focusBar {
+  justify-content: space-between;
+  margin: 0 0 18px;
+  gap: 12px;
+}
+.focusBar {
+  padding-top: 20px;
+}
+.studio .focusBar h1 {
+  font-size: 19px;
+}
+.lessonModes {
+  gap: 5px;
+}
+.lessonModes button,
+.workNav > button {
+  padding: 8px 13px;
+  border-radius: 9px;
+  font-size: 13px;
+}
+.guideTrail {
+  display: flex;
+  align-items: center;
+  margin: 30px auto 27px;
+  width: min(690px, 100%);
+}
+.guideTrail button {
+  font-size: 14px;
+  letter-spacing: -0.018em;
+  color: var(--muted);
+  gap: 9px;
+  min-height: 38px;
+  font-weight: 550;
+}
+.guideTrail button:not(:last-child) {
+  flex: 1;
+}
+.guideTrail button:not(:last-child):after {
+  content: '';
+  height: 1px;
+  background: var(--border);
+  flex: 1;
+  margin-inline: 9px 18px;
+}
+.guideTrail button.past:after {
+  background: var(--accent);
+}
+.guideTrail button span {
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 550;
+  border-radius: 50%;
+  width: 27px;
+  height: 27px;
+  border: 1px solid var(--border);
+  background: var(--paper);
+}
+.guideTrail button.past span {
+  color: var(--deep);
+  background: var(--soft);
+  border-color: transparent;
+}
+.guideTrail button.past svg {
+  width: 15px;
+  stroke-width: 2.5;
+}
+.guideTrail button:hover,
+.guideTrail button[aria-current] {
+  color: var(--ink);
+}
+.guideTrail button[aria-current] span {
+  background: var(--accent);
+  color: var(--primary-text);
+  border-color: transparent;
+  box-shadow: 0 0 0 5px var(--soft);
+}
+.flowPage {
+  width: 100%;
+  margin-inline: auto;
+}
+.flowHeading {
+  margin: 0 auto 24px;
+  text-align: center;
+}
+.studio .flowHeading h1 {
+  font-size: clamp(29px, 3vw, 41px);
+  line-height: 1.15;
+  font-weight: 610;
+  letter-spacing: -0.047em;
+  outline: none;
+}
+.flowHeading p {
+  font-size: clamp(15px, 1.25vw, 17px);
+  line-height: 1.5;
+  margin: 11px auto 0;
+  max-width: 60ch;
+  text-wrap: balance;
+}
+.choiceDeck {
+  background: #151726;
+  border-top: 1px solid #303247;
+  padding: 18px clamp(16px, 3.5vw, 44px);
+  color: #fbfaff;
+  font-size: 15px;
+}
+.twoChoices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  max-width: 610px;
+  margin: auto;
+}
+.twoChoices button {
+  justify-content: center;
+  border-radius: 12px;
+  padding: 13px 14px;
+  font-size: 16px;
+  background: #1c2033;
+  min-height: 58px;
+  border: 1px solid #464963;
+  font-weight: 550;
+  gap: 12px;
+  line-height: 1.35;
+}
+.twoChoices button span {
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  color: #c8baff;
+  background: #322c53;
+  width: 25px;
+  height: 25px;
+  flex-shrink: 0;
+  border-radius: 7px;
+}
+.twoChoices button:hover,
+.twoChoices button:focus-visible {
+  border-color: #b09eff;
+  background: #2a2846;
+}
+.groupShape {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: currentColor;
+  color: #bda2ff;
+  box-shadow: 0 0 15px #bda2ff80;
+}
+.group1 {
+  color: #61f1d1;
+  border-radius: 2px;
+  transform: rotate(45deg);
+  box-shadow: 0 0 15px #61f1d17a;
+}
+.twoChoices button:has(.group0) {
+  background: #28223f;
+  border-color: #70599d;
+}
+.twoChoices button:has(.group1) {
+  background: #122e32;
+  border-color: #34756f;
+}
+.twoChoices button:has(.group0):hover {
+  background: #403463;
+  border-color: #bc9eff;
+}
+.twoChoices button:has(.group1):hover {
+  background: #1a4746;
+  border-color: #61f1d1;
+}
+.choiceActions,
+.revealChoice,
+.revealChoice > div {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+.revealChoice {
+  justify-content: space-between;
+  line-height: 1.5;
+  gap: 22px;
+}
+.revealChoice [role='status'] {
+  color: #ced0e2;
+}
+.revealChoice strong {
+  color: white;
+  font-weight: 600;
+  display: block;
+}
+.revealChoice [role='status'] > svg.lucide {
+  color: #ffe0a0;
+  background: #3d3131;
+  padding: 7px;
+  width: 33px;
+  height: 33px;
+  border-radius: 50%;
+}
+.gotIt [role='status'] > svg.lucide {
+  color: #73efcf;
+  background: #193b39;
+}
+.choiceActions {
+  flex-shrink: 0;
+}
+.choiceActions .icon {
+  color: #bdbed4;
+}
+.flowPage .primary {
+  min-height: 45px;
+  padding: 10px 18px;
+  justify-content: center;
+}
+.flowHint {
+  margin: 17px auto 0;
+  min-height: 36px;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 14px;
+  gap: 7px;
+}
+.flowHint:hover,
+.flowHint[aria-pressed='true'] {
+  color: var(--deep);
+}
+@media (max-width: 840px) {
+  .studying .wordmark {
+    font-size: 0;
+    gap: 0;
+  }
+  .studying .courseProgress {
+    display: none;
+  }
+  .studio.studying .topbar {
+    height: 59px;
+    gap: 13px;
+  }
+  .courseCrumb {
+    padding-left: 13px;
+    gap: 9px;
+    font-size: 14px;
+  }
+  .studying .openTools span {
+    display: none;
+  }
+  .openTools {
+    border: 0;
+    padding: 6px;
+  }
+  .studio.studying .tools {
+    gap: 5px;
+  }
+  .revealChoice {
+    font-size: 14px;
+    gap: 13px;
+  }
+  .flowHeading p {
+    font-size: 15px;
+  }
+  .guideTrail {
+    margin: 19px auto 22px;
+  }
+  .guideTrail button {
+    font-size: 13px;
+  }
+}
+@media (max-width: 620px) {
+  .studio.studying .shell {
+    width: 92%;
+  }
+  .studying .courseCrumb {
+    padding-left: 0;
+    border: none;
+  }
+  .studying .courseCrumb div {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .studio.studying .wordmark img {
+    width: 26px;
+    height: 26px;
+  }
+  .studying .wordmark {
+    display: none;
+  }
+  .studying .tools .icon {
+    width: 28px;
+  }
+  .studio.studying .tools {
+    gap: 2px;
+  }
+  .guideTrail {
+    margin: 19px auto 24px;
+    justify-content: space-between;
+  }
+  .guideTrail button {
+    font-size: 12px;
+    flex-direction: column;
+    gap: 7px;
+    position: relative;
+    flex: 1;
+  }
+  .guideTrail button:not(:last-child):after {
+    position: absolute;
+    top: 12px;
+    left: calc(50% + 21px);
+    width: calc(100% - 42px);
+    margin: 0;
+  }
+  .guideTrail button span {
+    width: 25px;
+    height: 25px;
+  }
+  .studio .flowHeading h1 {
+    font-size: clamp(25px, 6.8vw, 31px);
+    line-height: 1.16;
+  }
+  .flowHeading {
+    margin-bottom: 18px;
+  }
+  .flowHeading p {
+    font-size: 14px;
+    margin-top: 9px;
+  }
+  .twoChoices {
+    gap: 10px;
+  }
+  .choiceDeck {
+    padding: 15px 13px;
+  }
+  .twoChoices button {
+    font-size: 14px;
+    min-height: 50px;
+    padding: 10px 8px;
+    gap: 8px;
+  }
+  .twoChoices:has(span) {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .twoChoices button:has(span) {
+    justify-content: start;
+    text-align: left;
+    padding: 10px 12px;
+    gap: 12px;
+  }
+  .revealChoice {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .revealChoice .choiceActions {
+    justify-content: flex-end;
+  }
+  .revealChoice .primary {
+    flex: 1;
+  }
+  .lessonModes {
+    gap: 3px;
+  }
+  .lessonModes button,
+  .workNav > button {
+    font-size: 12px;
+    padding: 8px 6px;
+  }
+  .workNav {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .workNav > button {
+    gap: 4px;
+  }
+}
+@media (max-width: 370px) {
+  .guideTrail button {
+    font-size: 11px;
+  }
+  .courseCrumb {
+    font-size: 13px;
+  }
+  .workNav > button {
+    font-size: 0;
+  }
+  .lessonTools button {
+    font-size: 12px;
+    padding: 11px 8px;
+  }
+}
+@media (min-width: 900px) and (max-height: 800px) {
+  .guideTrail {
+    margin: 17px auto 16px;
+  }
+  .flowHeading {
+    margin-bottom: 18px;
+  }
+  .studio .flowHeading h1 {
+    font-size: 34px;
+  }
+  .mysterySky {
+    max-height: 39vh;
+  }
+  .fl-plot {
+    width: 56vh;
+  }
+}
+
+.examplePage {
+  max-width: 840px;
+}
+.examplePage .sceneImage {
+  margin-block: 17px;
+  height: clamp(260px, 36vh, 358px);
+}
+.examplePage .sceneExplain p {
+  font-size: 16px;
+  line-height: 1.5;
+}
+.sceneExplain strong span {
+  font: 13px var(--mono);
+  color: #c6baff;
+  margin-right: 12px;
+}
+.calculation {
+  font-size: 13px;
+  color: #c6baff;
+  margin-top: 10px;
+}
+.calculation summary,
+.exampleExtras summary {
+  cursor: pointer;
+}
+.exampleExtras {
+  max-width: 670px;
+  margin: 19px auto;
+}
+.exampleExtras > summary {
+  font-size: 14px;
+  color: var(--muted);
+  text-align: center;
+  padding: 8px;
+}
+.exampleExtras > summary:hover {
+  color: var(--ink);
+}
+.exampleExtras .filmNotes h2 {
+  margin: 12px 0;
+}
+.exampleExtras .filmNotes > .link {
+  margin: 6px 20px 14px 0;
+}
+.lessonOpening .clipChoices {
+  justify-content: center;
+}
+.sceneTransport button.primary {
+  border-radius: 11px;
+  color: var(--primary-text);
+  margin-left: 12px;
+  background: var(--accent);
+}
+.sceneTransport button.primary:hover {
+  filter: brightness(1.1);
+}
+.sceneTransport button:disabled {
+  opacity: 0.35;
+}
+.demoToggle {
+  color: var(--deep);
+  gap: 5px;
+  font-size: 13px;
+  padding: 6px 3px;
+}
+.demoToggle svg.lucide {
+  width: 14px;
+}
+@media (max-width: 620px) {
+  .examplePage .sceneImage {
+    height: clamp(184px, 55vw, 305px);
+    margin-block: 12px;
+  }
+  .examplePage .sceneImage:has(canvas) {
+    height: clamp(210px, 62vw, 300px);
+  }
+  .examplePage .sceneExplain p {
+    font-size: 14px;
+  }
+  .sceneTransport {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  .examplePage .sceneTransport .sceneTrack {
+    order: -1;
+    flex-basis: 100%;
+  }
+  .sceneTrack button {
+    height: 19px;
+  }
+  .sceneTransport button.primary {
+    font-size: 13px;
+    padding: 8px 13px;
+    margin-left: 2px;
+  }
+  .sceneTransport button.primary svg {
+    display: none;
+  }
+  .sceneExplain strong span {
+    font-size: 11px;
+    margin-right: 7px;
+  }
+}
+
+.studying .work.quickQuiz {
+  display: block;
+  width: min(100%, 690px);
+  margin: clamp(24px, 6vh, 70px) auto;
+}
+.quickQuiz .panel {
+  padding: 0;
+  border: 0;
+  background: none;
+  gap: 23px;
+}
+.studio .quickQuiz h1 {
+  font-size: clamp(24px, 2.6vw, 33px);
+  line-height: 1.22;
+  font-weight: 600;
+  text-align: center;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+  margin: 0 0 8px;
+}
+.studying .quickQuiz .answers {
+  gap: 12px;
+}
+.studying .quickQuiz .answers button {
+  min-height: 62px;
+  background: var(--paper);
+  font-weight: 490;
+  font-size: 16px;
+  border-radius: 13px;
+  gap: 16px;
+  line-height: 1.4;
+}
+.studying .quickQuiz .answers button:hover,
+.studying .quickQuiz .answers button[aria-pressed='true'] {
+  background: var(--soft);
+  border-color: var(--deep);
+}
+.studying .quickQuiz .answers button.right {
+  background: var(--softgreen);
+  border-color: var(--green);
+}
+.quickQuiz .answers button span {
+  font: 14px var(--mono);
+  padding: 7px 9px;
+  border-radius: 7px;
+  background: var(--soft);
+  color: var(--deep);
+}
+.studying .quickQuiz .panel p {
+  font-size: 16px;
+  line-height: 1.6;
+}
+.quickQuiz .panel > .flowHint {
+  margin: 0 auto;
+}
+.studying .calculation,
+.studying .exampleExtras,
+.studying .termBank {
+  border: 0;
+  background: none;
+  padding: 0;
+}
+.studying .calculation summary {
+  font-size: 13px;
+  color: #c6baff;
+  padding: 4px 0;
+}
+.studying .exampleExtras > summary {
+  font-size: 14px;
+  color: var(--muted);
+  padding-block: 8px;
+}
+.studying .termBank {
+  margin: 16px 0;
+}
+.studying .termBank summary {
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--deep);
+}
+@media (max-width: 620px) {
+  .studying .quickQuiz .answers button {
+    font-size: 15px;
+    gap: 10px;
+    padding: 11px;
+  }
+  .studying .work.quickQuiz {
+    margin-top: 33px;
+  }
+}
+
+.revealChoice [role='status'] {
+  outline: none;
+}
+.cinema:has(.twoChoices) .lessonDiagram .rise {
+  animation: none;
+}

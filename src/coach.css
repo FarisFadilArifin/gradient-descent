@@ -1,0 +1,152 @@
+.bookMode .chapterPage .experiment:has(.practiceModel) {
+  padding: clamp(14px, 3vw, 24px);
+  --measure: #1656eb;
+  --kept: #007a72;
+}
+.dark .bookMode .chapterPage .experiment:has(.practiceModel),
+.dark.bookMode .chapterPage .experiment:has(.practiceModel) {
+  --measure: #89adff;
+  --kept: #5bddc4;
+}
+.practiceModel {
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--side);
+  margin: 12px 0 16px;
+  border: 1px solid var(--border);
+}
+.practiceModel .spatialStage {
+  background: radial-gradient(ellipse at 50% 72%, var(--sky), var(--side) 88%);
+}
+.readPair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  text-align: center;
+  gap: 0;
+  padding: 8px 0 15px;
+}
+.readPair div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1px;
+  padding: 0 8px;
+}
+.readPair div + div {
+  border-left: 1px solid var(--border);
+}
+.readPair span {
+  font: 510 14px/1.4 var(--display);
+  color: var(--readingInk);
+}
+.readPair strong {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font: 640 clamp(21px, 3vw, 28px)/1.25 var(--display);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.025em;
+}
+.bookMode .chapterPage .experiment .practiceModel + .readingChoices {
+  margin-bottom: 4px;
+}
+.bookMode .chapterPage .experiment .practiceModel + .readingChoices button {
+  justify-content: center;
+  text-align: center;
+  display: flex;
+  align-items: center;
+}
+.bookMode .chapterPage .experiment .practiceModel ~ .liveDial {
+  margin: 12px 0 0;
+  gap: 4px;
+}
+.bookMode .chapterPage .experiment .practiceModel ~ .labReading {
+  background: transparent;
+  margin: 10px 0 0;
+  border-radius: 0;
+  border-top: 1px solid var(--border);
+  padding: 16px 0 0;
+}
+.bookMode .chapterPage .experiment .practiceModel ~ .labReading strong {
+  color: var(--deep);
+}
+.bookMode .chapterPage .nextLesson {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 20px;
+  color: var(--deep);
+  background: var(--soft);
+  border: 1px solid transparent;
+  border-radius: 12px;
+  text-decoration: none;
+  font: 590 16px/1.4 var(--display);
+  margin: 18px 0 40px;
+}
+.bookMode .chapterPage .nextLesson:hover {
+  border-color: var(--deep);
+}
+.nextLesson span {
+  font-size: 14px;
+  color: var(--muted);
+  margin-right: auto;
+}
+.nextLesson svg {
+  flex-shrink: 0;
+}
+.stretch {
+  font: 520 13px/1.4 var(--display);
+  color: var(--muted);
+  letter-spacing: 0;
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 7px;
+}
+.bookMode .chapterPage .anotherProblem > .experiment {
+  margin: 10px 0 14px;
+}
+.bookMode .chapterPage .learningMap {
+  padding-left: 18px;
+  border-left: 3px solid var(--deep);
+}
+.bookMode .chapterPage .readQuiz button {
+  min-height: 46px;
+}
+.bookMode .chapterPage .readQuiz p[role='status'] {
+  font-size: 16px;
+  line-height: 1.55;
+}
+.bookMode .readQuiz .revisitModel {
+  display: block;
+  width: fit-content;
+  margin-top: 8px;
+  color: var(--deep);
+  font-weight: 560;
+}
+#visual-check,
+#norm-practice {
+  scroll-margin-top: 88px;
+}
+@media (max-width: 520px) {
+  .bookMode .chapterPage .nextLesson {
+    font-size: 15px;
+    padding: 14px 12px;
+    gap: 8px;
+  }
+  .nextLesson span {
+    font-size: 12px;
+  }
+  .readPair span {
+    font-size: 13px;
+  }
+  .readPair {
+    padding: 6px 0 12px;
+  }
+  .bookMode .chapterPage .practiceModel + .readingChoices button {
+    overflow-wrap: anywhere;
+  }
+  .bookMode .chapterPage .experiment .practiceModel ~ .labReading {
+    font-size: 15px;
+  }
+}

@@ -1,0 +1,412 @@
+.studio .startSeries {
+  margin: 0 0 36px;
+  border-top: 1px solid var(--border);
+  padding-top: 29px;
+}
+.studio .seriesHeading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 19px;
+}
+.studio .seriesHeading h2 {
+  font: 630 26px/1.2 var(--display);
+  letter-spacing: -0.043em;
+  margin: 0;
+}
+.studio .seriesHeading small {
+  font: 500 13px/1.4 var(--display);
+  color: var(--muted);
+}
+.seriesPath {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 13px;
+}
+.seriesPath a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 19px 14px;
+  min-width: 0;
+  gap: 12px;
+  background: var(--paper);
+  border-radius: 15px;
+  border: 1px solid var(--border);
+  transition: border-color 0.2s;
+}
+.seriesPath a:hover {
+  border-color: var(--deep);
+}
+.seriesPath a[data-next='true'] {
+  background: linear-gradient(115deg, var(--soft), var(--paper));
+  border-color: color-mix(in srgb, var(--deep) 34%, var(--border));
+}
+.seriesPath a:hover b,
+.seriesPath a[data-next='true'] b {
+  color: var(--deep);
+}
+.seriesIcon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: var(--soft);
+  color: var(--deep);
+}
+.seriesPath a[data-next='true'] .seriesIcon {
+  color: white;
+  background: #1857f3;
+  box-shadow: 0 4px 12px #1255ff25;
+}
+.seriesPath b {
+  display: block;
+  font: 610 15px/1.45 var(--display);
+  letter-spacing: -0.02em;
+}
+.seriesPath small {
+  display: block;
+  color: var(--muted);
+  font: 440 12px/1.4 var(--display);
+  margin-top: 2px;
+}
+.seriesPath a > svg {
+  flex: none;
+  color: var(--muted);
+  margin-left: auto;
+}
+.studio .courseMap .startSeries {
+  margin: 28px 0 18px;
+  padding-top: 23px;
+}
+.studio .courseMap .seriesHeading h2 {
+  font-size: 21px;
+}
+.studio .courseMap .seriesHeading {
+  margin-bottom: 14px;
+}
+.studio .courseMap .seriesPath a {
+  padding-block: 14px;
+}
+.studio .studyShelf .progressStarter {
+  display: flex;
+  gap: 9px;
+  font-weight: 520;
+  align-items: center;
+  color: var(--ink);
+  padding: 11px 9px;
+}
+.progressStarter .passed {
+  margin-left: auto;
+}
+.bookMode .chapterPage .nextLesson[hidden] {
+  display: none;
+}
+@media (max-width: 620px) {
+  .app.bookMode .chapterPage .walkLinks .studyShortcuts:has(button:nth-child(5)) svg {
+    display: none;
+  }
+}
+.bookMode .chapterPage .challengeStatus {
+  font-size: 13px;
+  color: var(--deep);
+  margin-top: 6px;
+}
+.app.bookMode .chapterPage details.chapterTerms {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  margin: 14px 0 18px;
+}
+.app.bookMode .chapterPage details.chapterTerms summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+  font: 550 14px var(--display);
+  padding: 8px 0;
+  color: var(--deep);
+}
+.chapterTerms summary::-webkit-details-marker {
+  display: none;
+}
+.app.bookMode .chapterPage details.chapterTerms p {
+  font-size: 16px;
+  margin: 8px 0;
+  padding: 10px 16px;
+  background: var(--side);
+  border-radius: 9px;
+}
+.chapterTerms[open] summary svg:last-child {
+  transform: rotate(180deg);
+}
+.studio .studyShelf .progressStarter:hover {
+  color: var(--deep);
+  background: var(--side);
+}
+.bookMode .miniSteps {
+  margin-left: auto;
+  display: flex;
+  gap: 3px;
+}
+.miniSteps a {
+  width: 24px;
+  display: grid;
+  place-items: center;
+  height: 32px;
+}
+.miniSteps a:before {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--border);
+}
+.miniSteps a[aria-current]:before,
+.miniSteps a:hover:before {
+  background: var(--deep);
+}
+.studio .chapterPage .challengeLab {
+  margin: 18px 0;
+  padding: 0;
+  border-radius: 13px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  scroll-margin-top: 86px;
+}
+.studio .challengeLab > summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  list-style: none;
+  padding: 17px 19px;
+  color: var(--deep);
+  background: linear-gradient(115deg, var(--soft), var(--paper));
+}
+.challengeLab > summary::-webkit-details-marker {
+  display: none;
+}
+.challengeLab > summary > svg {
+  flex: none;
+}
+.challengeLab > summary > svg:last-child {
+  margin-left: auto;
+}
+.challengeLab[open] > summary > svg:last-child {
+  transform: rotate(180deg);
+}
+.challengeLab > summary small {
+  display: block;
+  font: 580 12px/1.4 var(--display);
+  margin: 0 0 3px;
+}
+.studio .challengeLab > summary strong {
+  font: 610 17px/1.42 var(--display);
+  letter-spacing: -0.024em;
+  color: var(--ink);
+}
+.challengeBody {
+  padding: 0 21px 20px;
+}
+.challengeBody #test-prediction {
+  scroll-margin-top: 88px;
+}
+.bookMode .chapterPage .predictCase h3,
+.bookMode .chapterPage #test-prediction h3 {
+  font: 600 18px/1.5 var(--display);
+  margin: 20px 0 13px;
+  letter-spacing: -0.02em;
+}
+.predictCase [role='group'] {
+  display: grid;
+  gap: 9px;
+}
+.predictCase button {
+  display: flex;
+  gap: 13px;
+  padding: 14px;
+  text-align: left;
+  font: 500 15px/1.5 var(--display);
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  align-items: baseline;
+}
+.predictCase button:hover {
+  color: var(--deep);
+  border-color: var(--deep);
+}
+.predictCase button span {
+  font: 570 13px var(--display);
+  color: var(--muted);
+}
+.predictCase [data-result='correct'] {
+  background: var(--softgreen);
+  border-color: var(--green);
+}
+.predictCase [data-result='retry'] {
+  border-color: #d97c32;
+}
+.bookMode .chapterPage .applyResult,
+.bookMode .chapterPage .predictCase p {
+  border-radius: 10px;
+  background: var(--side);
+  padding: 16px;
+  font: 440 16px/1.55 var(--display);
+  margin: 14px 0 4px;
+}
+.applyResult strong {
+  display: block;
+  margin-bottom: 4px;
+}
+.verifyExample {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: #1452ed;
+  color: white;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-weight: 550;
+  margin-top: 16px;
+}
+.studio .challengeBody > p:first-child {
+  margin: 17px 0;
+  font-size: 16px;
+}
+.app.bookMode .chapterPage .gruRecall > .walkPractice {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #1552ed;
+  color: white;
+  border-radius: 9px;
+  padding: 11px 15px;
+  font: 550 14px var(--display);
+  margin-right: 14px;
+}
+.app.bookMode .chapterPage .gruRecall > .repeatRecall {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-size: 13px;
+}
+.app.bookMode .chapterPage .gruRecall > .repeatRecall svg {
+  display: none;
+}
+.bookMode .modelUtility {
+  flex-wrap: wrap;
+}
+@media (max-width: 1150px) {
+  .seriesPath a > svg {
+    display: none;
+  }
+  .seriesPath a {
+    padding: 14px 11px;
+    gap: 9px;
+  }
+}
+@media (max-width: 975px) {
+  .seriesPath {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .seriesPath a > svg {
+    display: block;
+  }
+}
+@media (max-width: 620px) {
+  .seriesPath {
+    gap: 9px;
+  }
+  .seriesPath a > svg {
+    display: none;
+  }
+  .seriesPath a {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+    padding: 13px;
+  }
+  .seriesPath small {
+    font-size: 12px;
+  }
+  .seriesPath b {
+    font-size: 14px;
+  }
+  .seriesIcon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+  }
+  .seriesIcon svg {
+    width: 18px;
+    height: 18px;
+  }
+  .studio .seriesHeading h2 {
+    font-size: 21px;
+  }
+  .studio .seriesHeading small {
+    font-size: 12px;
+  }
+  .studio .seriesHeading {
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .studio .startSeries {
+    padding-top: 21px;
+    margin-bottom: 24px;
+  }
+  .miniSteps a {
+    width: 17px;
+  }
+  .challengeBody {
+    padding-inline: 14px;
+  }
+  .studio .challengeLab > summary {
+    padding: 14px;
+    gap: 10px;
+  }
+  .bookMode .chapterPage .modelUtility .studyShortcuts {
+    gap: 16px;
+    margin: 0;
+  }
+  .app.bookMode .chapterPage .walkLinks .studyShortcuts {
+    flex-wrap: wrap;
+    gap: 4px 14px;
+  }
+  .app.bookMode .chapterPage .modelReader .guideTabs,
+  .app.bookMode .chapterPage.modelReader .guideTabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding: 0 4px;
+  }
+  .app.bookMode .chapterPage .guideTabs button span {
+    display: none;
+  }
+  .app.bookMode .chapterPage .guideTabs button[aria-pressed] b {
+    display: block;
+    overflow-wrap: anywhere;
+    white-space: normal;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.25;
+  }
+  .app.bookMode .chapterPage .guideTabs button[aria-pressed] {
+    min-width: 0;
+    padding: 9px 2px;
+    min-height: 44px;
+  }
+  .app.bookMode .chapterPage .guideTabs:has(button:nth-child(5)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-flow: row;
+  }
+  .app.bookMode .chapterPage .guideTabs:has(button:nth-child(5)) button {
+    min-height: 36px;
+  }
+}

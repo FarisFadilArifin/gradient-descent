@@ -1,0 +1,1793 @@
+.app.journal {
+  --bg: #faf9f4;
+  --paper: #fffef9;
+  --side: #f1f0e9;
+  --ink: #20211f;
+  --muted: #5c5d57;
+  --border: #d6d5cc;
+  --grid: #e6e5dc;
+  --accent: #cf4c20;
+  --deep: #ab3915;
+  --soft: #fae8db;
+  --green: #28664e;
+  --blue: #365f99;
+  --display: 'Instrument Serif', Georgia, serif;
+  --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  --plate: var(--bg);
+}
+.app.journal.dark {
+  --bg: #191b1a;
+  --paper: #212423;
+  --side: #2b2f2c;
+  --ink: #f5f1e9;
+  --muted: #c2c0b6;
+  --border: #444943;
+  --grid: #363a37;
+  --accent: #ff9364;
+  --deep: #ffab7e;
+  --soft: #482f21;
+  --blue: #98c2ff;
+  --plate: #f0eee5;
+}
+.journal .shell {
+  width: min(1180px, 88%);
+}
+.journal .topbar {
+  height: 78px;
+  gap: clamp(32px, 5.3vw, 90px);
+}
+.journal .wordmark {
+  font: 400 34px/1 var(--display);
+  letter-spacing: -0.035em;
+  gap: 10px;
+}
+.journal .wordmark img {
+  width: 37px;
+  height: 37px;
+}
+.journal.dark .wordmark img {
+  filter: invert(1);
+}
+.journal .navigation {
+  gap: clamp(17px, 2.25vw, 36px);
+}
+.journal .navigation > * {
+  font-weight: 490;
+  color: var(--muted);
+}
+.journal .navigation .active,
+.journal .navigation > *:hover {
+  color: var(--ink);
+}
+.journal .navigation .active:after {
+  height: 2px;
+  background: var(--accent);
+}
+.journal .tools {
+  gap: 17px;
+}
+.journal .quickfind {
+  background: transparent;
+  border: 0;
+  gap: 8px;
+  padding: 7px 0;
+}
+.journal .quickfind kbd {
+  background: none;
+  margin-left: 2px;
+  font: 11px var(--mono);
+  padding: 4px 6px;
+}
+.journal .tools .icon,
+.journal .quickfind,
+.journal .courseProgress {
+  color: var(--ink);
+}
+.journal .tools button:hover {
+  color: var(--deep);
+}
+.journal .courseProgress {
+  font: 13px var(--mono);
+  padding-left: 20px;
+  gap: 7px;
+}
+.journal .courseProgress svg {
+  width: 23px;
+}
+.journal .track {
+  stroke: var(--border);
+}
+.journal h1,
+.journal .curated h2,
+.journal .gridTitle h2,
+.journal .routeFoot h2,
+.journal .study h3,
+.journal .cardText h3,
+.journal .lessonList h3,
+.journal .question h2,
+.journal .readStep h2 {
+  font: 400 clamp(42px, 4.5vw, 64px)/1.04 var(--display);
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+.journal .primary {
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 530;
+  border-radius: 8px;
+  padding-inline: 19px;
+  min-height: 44px;
+  line-height: 1.4;
+}
+.journal .primary:hover:not(:disabled) {
+  background: var(--deep);
+  color: var(--bg);
+}
+.journal .micro,
+.journal .kicker,
+.journal:not(.dark) .kicker {
+  font: 500 12px/1.5 var(--mono);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--deep);
+}
+.micro span {
+  color: var(--muted);
+  font-weight: 400;
+  opacity: 0.65;
+}
+.micro i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.cover {
+  display: grid;
+  grid-template-columns: 46% 52%;
+  gap: 2%;
+  align-items: center;
+  padding: clamp(48px, 4.75vw, 77px) 0 clamp(37px, 3.4vw, 54px);
+}
+.intro {
+  padding-bottom: 17px;
+}
+.journal .intro h1 {
+  font-size: clamp(56px, 6.12vw, 84px);
+  margin: 22px 0 24px;
+  line-height: 1.015;
+  letter-spacing: -0.035em;
+}
+.intro h1 em {
+  color: var(--accent);
+  position: relative;
+  font-weight: 400;
+}
+.intro h1 em svg {
+  position: absolute;
+  bottom: -1%;
+  left: -5%;
+  width: 114%;
+  height: 12%;
+  fill: currentColor;
+  transform: rotate(-2deg);
+}
+.intro p {
+  max-width: min(420px, 96%);
+  font-size: clamp(16px, 1.22vw, 18px);
+  line-height: 1.65;
+  letter-spacing: -0.012em;
+}
+.intro .entry {
+  margin-top: 30px;
+  gap: 23px;
+}
+.journal .entry .primary {
+  font-size: 15px;
+  min-height: 50px;
+  padding: 0 22px;
+  gap: 21px;
+  border-radius: 50px;
+}
+.journal .entry .primary svg {
+  width: 19px;
+  height: 19px;
+}
+.entry span {
+  color: var(--muted);
+  gap: 7px;
+  font-size: 14px;
+}
+.entry span svg.lucide {
+  width: 16px;
+}
+.returnLink {
+  width: fit-content;
+  font-size: 13px;
+  color: var(--deep);
+  margin-top: 20px;
+}
+.returnLink:hover,
+.curated a:hover {
+  color: var(--deep);
+}
+.wingFig {
+  margin: 0;
+  min-width: 0;
+  color: var(--ink);
+  position: relative;
+}
+.plateFrame {
+  position: relative;
+  isolation: isolate;
+  background: var(--plate);
+  color: #383833;
+  padding: 5.9% 9.4% 6.7%;
+}
+.plateFrame:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(to right, #43453610 1px, transparent 1px),
+    linear-gradient(to bottom, #43453610 1px, transparent 1px);
+  background-position: center;
+  background-size:
+    calc(100% / 20) auto,
+    auto 7.69%;
+  mask-image: radial-gradient(ellipse 75% 80% at center, #000 58%, #0005);
+}
+.plateFrame > i {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  color: #7e7d73;
+  background:
+    linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat;
+}
+.plateFrame > i:nth-child(1) {
+  top: 0;
+  left: 0;
+}
+.plateFrame > i:nth-child(2) {
+  top: 0;
+  right: 0;
+}
+.plateFrame > i:nth-child(3) {
+  bottom: 0;
+  left: 0;
+}
+.plateFrame > i:nth-child(4) {
+  bottom: 0;
+  right: 0;
+}
+.wingSurface {
+  position: relative;
+  aspect-ratio: 1.5;
+  isolation: auto;
+}
+.wingSurface img,
+.mapClip,
+.mapClip canvas,
+.wingSurface .sampler,
+.journal .wingSurface input[type='range'] {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  user-select: none;
+}
+.wingSurface img,
+.mapClip {
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+.mapClip {
+  clip-path: inset(0 0 0 var(--split));
+  background: white;
+}
+.wingSurface img {
+  clip-path: inset(0 calc(100% - var(--split)) 0 0);
+}
+.wingSurface .sampler {
+  touch-action: none;
+  cursor: crosshair;
+}
+.journal .wingSurface input[type='range'] {
+  opacity: 0;
+  touch-action: pan-y;
+  cursor: ew-resize;
+  width: calc(100% + 16px);
+  left: -8px;
+}
+.wingSurface:has(input:focus-visible) .divider span {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+.divider {
+  position: absolute;
+  top: -8%;
+  height: 116%;
+  left: var(--split);
+  width: 1px;
+  background: #292923;
+  box-shadow: 0 0 0 0.6px #fff8;
+  pointer-events: none;
+}
+.divider span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 39px;
+  height: 39px;
+  border-radius: 100%;
+  background: #fffef9;
+  color: #1c1a16;
+  border: 1px solid #3d3b32;
+  box-shadow: 0 2px 7px #2f221f36;
+  transition: scale 0.2s;
+  transform-origin: 0 0;
+}
+.wingSurface:active .divider span {
+  scale: 1.1;
+}
+.divider svg.lucide {
+  width: 15px;
+  margin: -2px;
+  stroke-width: 2;
+}
+.annotations {
+  pointer-events: none;
+  position: absolute;
+  bottom: 5%;
+  left: 5%;
+  right: 5%;
+  display: flex;
+  justify-content: space-between;
+  font: 11px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #64635b;
+}
+.wingFig figcaption {
+  margin: 14px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.wingFig figcaption > span {
+  font:
+    14px Georgia,
+    serif;
+  color: var(--muted);
+}
+.wingFig figcaption b {
+  font: 12px var(--mono);
+  color: var(--ink);
+  margin-right: 7px;
+}
+.mapActions {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.mapActions button {
+  font-size: 12px;
+  padding: 6px 12px;
+  height: 30px;
+  border-radius: 20px;
+  font-weight: 520;
+  color: var(--muted);
+}
+.mapActions button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--bg);
+}
+.mapActions .run {
+  padding: 0;
+  width: 30px;
+  justify-content: center;
+  border: 1px solid var(--border);
+  margin-right: 6px;
+  color: var(--ink);
+}
+.mapActions .run svg.lucide {
+  width: 12px;
+  fill: currentColor;
+}
+.mapActions button:hover:not([aria-pressed='true']) {
+  background: var(--grid);
+}
+.curated,
+.routeFoot {
+  border-top: 1px solid var(--border);
+  padding-top: 28px;
+}
+.journal .curated h2,
+.journal .gridTitle h2,
+.journal .routeFoot h2 {
+  font-size: clamp(32px, 2.8vw, 40px);
+}
+.curated .between > a {
+  font-size: 14px;
+  gap: 12px;
+}
+.studyRow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px;
+  margin: 22px 0 46px;
+}
+.study {
+  display: block;
+}
+.journal .study .micro {
+  color: var(--muted);
+  margin: 20px 0 8px;
+  font-size: 11px;
+}
+.journal .study h3,
+.journal .cardText h3 {
+  font-size: clamp(26px, 2.22vw, 32px);
+}
+.study h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.study p {
+  font-weight: 410;
+  margin-top: 8px;
+  max-width: 42ch;
+  font-size: 14px;
+}
+.routeFoot {
+  gap: 25px;
+  flex-wrap: wrap;
+}
+.routeFoot p {
+  margin-top: 10px;
+}
+.print {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 2.12;
+  border-radius: 8px;
+  background: var(--wash);
+  color: var(--pen);
+}
+.print0 {
+  --wash: #f2e4d5;
+  --pen: #b75b39;
+}
+.print1 {
+  --wash: #e4eadd;
+  --pen: #41674a;
+}
+.print2 {
+  --wash: #dfe9ef;
+  --pen: #335b80;
+}
+.print svg {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  opacity: 0.8;
+  transition: transform 0.6s;
+}
+.print .specimen {
+  position: absolute;
+  top: 9%;
+  height: 82%;
+  aspect-ratio: 2;
+  left: 50%;
+  transform: translateX(-50%);
+  background: url('/studies.png') center 0 / 100% auto no-repeat;
+  mix-blend-mode: multiply;
+  transition: transform 0.5s ease;
+}
+.print1 .specimen {
+  background-position: center 50%;
+  height: 88%;
+  top: 6%;
+}
+.print2 .specimen {
+  background-position: center 100%;
+  height: 81%;
+}
+.print1 .patchGrid {
+  position: absolute;
+  background-image:
+    linear-gradient(#fffc 1px, transparent 1px), linear-gradient(to right, #fffc 1px, transparent 1px);
+  background-size: 14px 14px;
+  left: 50%;
+  top: 20%;
+  height: 60%;
+  width: 21%;
+  mix-blend-mode: overlay;
+}
+a:hover > .print .specimen {
+  transform: translateX(-50%) scale(1.05);
+}
+a:hover > .print svg {
+  transform: scale(1.08);
+}
+/* A single investigation with a large instrument and a narrower reading column. */
+.fieldStudy {
+  padding-top: 24px;
+}
+.fieldStudy .back {
+  margin-top: 0;
+}
+.fieldStudy .micro {
+  margin: 35px 0 10px;
+}
+.fieldStudy h1 {
+  display: grid;
+  font-size: clamp(40px, 4.4vw, 62px);
+}
+.fieldStudy h1 > span {
+  grid-area: 1 / 1;
+}
+.fieldStudy h1 > span[aria-hidden='true'] {
+  visibility: hidden;
+}
+.stepLine {
+  display: flex;
+  gap: 6px;
+  margin: 16px 0 28px;
+}
+.stepLine button {
+  height: 20px;
+  flex: 1;
+  background: linear-gradient(var(--border), var(--border)) center / 100% 3px no-repeat;
+}
+.stepLine button:hover,
+.stepLine .filled {
+  background-image: linear-gradient(var(--accent), var(--accent));
+}
+.inquiry {
+  display: grid;
+  grid-template-columns: 1.45fr minmax(355px, 1fr);
+  gap: clamp(28px, 5vw, 78px);
+}
+.inquiry > div {
+  min-width: 0;
+}
+.question {
+  align-self: start;
+}
+.journal .question h2,
+.journal .panel .readStep h2 {
+  font: 400 34px/1.15 var(--display);
+  letter-spacing: -0.015em;
+}
+.question p,
+.readStep p {
+  font-size: 16px;
+  line-height: 1.65;
+  margin-top: 15px;
+}
+.question .answers,
+.question .mapActions,
+.question .row,
+.question .link,
+.question details {
+  margin-top: 20px;
+}
+.question .answers button {
+  min-height: 48px;
+  font-size: 15px;
+  background-color: var(--paper);
+}
+.question .answers button:hover {
+  border-color: var(--ink);
+}
+.journal .answers .right {
+  background: var(--softgreen);
+  color: var(--green);
+  border-color: var(--green);
+}
+.journal .answers .wrong {
+  background: var(--soft);
+  color: var(--deep);
+  border-color: var(--accent);
+}
+.question .mapActions {
+  gap: 4px;
+}
+.question .mapActions button {
+  font-size: 14px;
+  height: 36px;
+  padding: 5px 15px;
+  border: 1px solid var(--border);
+}
+.question code {
+  font: 15px/1.6 var(--mono);
+  padding: 12px 16px;
+  background: var(--side);
+  display: block;
+  margin: 15px 0 0;
+  border-left: 2px solid var(--accent);
+}
+.sampleBox {
+  width: 5%;
+  height: 7.5%;
+  position: absolute;
+  outline: 2px solid #cb4012;
+  box-shadow:
+    0 0 0 4px white,
+    0 0 16px 3px #271f2277;
+  background: #ee611538;
+  pointer-events: none;
+}
+.matrices {
+  display: flex;
+  align-items: center;
+  gap: clamp(7px, 1vw, 14px);
+  margin: 20px 0;
+}
+.matrixBlock {
+  text-align: center;
+}
+.matrixBlock small {
+  display: block;
+  margin-top: 5px;
+}
+.pixelGrid {
+  width: clamp(93px, 9vw, 124px);
+  aspect-ratio: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+.pixelGrid span {
+  display: grid;
+  place-items: center;
+  background: var(--side);
+  font: 14px var(--mono);
+}
+.profile {
+  margin-top: 24px;
+}
+.profile svg {
+  display: block;
+  width: 100%;
+}
+.profile .between {
+  margin-top: 10px;
+}
+.profile button {
+  white-space: nowrap;
+}
+.journal .caseIntro {
+  padding: 42px 0;
+}
+.journal .caseIntro .primary {
+  width: fit-content;
+  margin-top: 20px;
+}
+.caseIntro .print {
+  max-width: 355px;
+}
+.journal .catalog {
+  gap: 32px 26px;
+}
+.journal .moduleCard {
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+}
+.journal .moduleCard:hover h3,
+.journal .lessonList a:hover h3 {
+  color: var(--deep);
+}
+.journal .moduleCard .artwork,
+.journal .moduleCard .print {
+  margin: 0 0 18px;
+  aspect-ratio: 2.12;
+  height: auto;
+  order: -1;
+}
+.journal .moduleCard .artwork {
+  background: color-mix(in srgb, var(--tint) 9%, var(--bg));
+  border-radius: 8px;
+  filter: none;
+  padding: 11px;
+}
+.journal .artwork {
+  filter: none;
+}
+.journal .cardHead .kicker {
+  color: var(--muted);
+  font-size: 11px;
+}
+.journal .cardText h3 {
+  margin-top: 6px;
+}
+.journal .cardText p {
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+.journal .catalog.asList {
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+.journal .asList .moduleCard {
+  padding: 20px 0;
+  border-top: 1px solid var(--border);
+  grid-template-columns: 200px 1fr;
+}
+.journal .asList :is(.artwork, .print) {
+  margin: 0;
+  grid-area: 1/1/3/2;
+}
+.journal .lessonList {
+  gap: 0;
+}
+.journal .lessonList a,
+.journal .guide details {
+  background: none;
+  border-radius: 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+  padding: 22px 0;
+}
+.journal .lessonList .stepNo {
+  background: none;
+  font: 16px var(--mono);
+}
+.journal .lessonList h3 {
+  font-size: 28px;
+  letter-spacing: -0.015em;
+}
+.journal .guide details[open] {
+  padding-bottom: 24px;
+}
+.journal .guide summary {
+  font: 400 29px/1.25 var(--display);
+  letter-spacing: -0.012em;
+}
+.journal .guide p,
+.journal .notebook p,
+.journal .reader p,
+.journal .brief p {
+  font-size: 15px;
+  line-height: 1.75;
+}
+.journal .paper,
+.journal details {
+  border-radius: 10px;
+  box-shadow: none;
+}
+.journal .reading,
+.journal .notebook {
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+  padding-inline: 0;
+}
+.journal .reading h2,
+.journal .notebook h2,
+.journal .brief h2 {
+  font: 400 31px/1.12 var(--display);
+  letter-spacing: -0.01em;
+}
+.journal .dialog-content > div:first-of-type h2 {
+  font: 400 32px/1.1 var(--display);
+}
+.journal .hero,
+.journal .bodycontent:has(.chapterStrip) .hero {
+  padding: 18px 0;
+  min-height: 0;
+}
+.journal .hero > div {
+  max-width: 100%;
+}
+.journal .hero p {
+  max-width: 80ch;
+  margin-top: 8px;
+  font-size: 16px;
+}
+.journal .hero h1,
+.journal .bodycontent:has(.chapterStrip) .hero h1 {
+  font-size: clamp(38px, 3.5vw, 53px);
+}
+.journal .lessonNav {
+  gap: 14px;
+}
+.lessonNav > .row {
+  margin-left: auto;
+}
+.focusToggle {
+  order: 3;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 7px 13px;
+  gap: 7px;
+  font-size: 13px;
+}
+.focusToggle:hover,
+.focusToggle[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--bg);
+}
+.focusToggle svg.lucide {
+  width: 16px;
+  height: 16px;
+}
+.journal .chapterStrip {
+  margin: 4px 0 7px;
+  border: 0;
+  background: none;
+  border-radius: 0;
+  padding: 0;
+  gap: 12px 20px;
+}
+.journal .chapterStrip span {
+  height: 21px;
+  width: 21px;
+  font: 11px var(--mono);
+}
+.journal .tabs {
+  gap: clamp(24px, 3vw, 52px);
+  margin-bottom: 18px;
+}
+.journal .tabs button {
+  font-weight: 510;
+}
+.journal .tabs button:after {
+  height: 2px;
+}
+.journal .panel {
+  background: transparent;
+  padding: 14px 0 0;
+  border: none;
+  gap: 19px;
+  min-height: 0;
+  scroll-margin: 16px;
+}
+.journal .panel .advance {
+  align-self: end;
+}
+.journal .panel .controls {
+  gap: 18px;
+  justify-content: flex-start;
+}
+.journal .panel p {
+  font-size: 15px;
+}
+.journal .panel .readStep p {
+  font-size: 16px;
+}
+.journal .panel .bottom {
+  margin-top: 10px;
+}
+.journal .panel .transport {
+  margin-top: 0;
+  border-top: none;
+  padding: 0 0 17px;
+  border-bottom: 1px solid var(--border);
+}
+.journal .work {
+  column-gap: clamp(28px, 3vw, 49px);
+}
+.journal .figure {
+  min-height: 385px;
+  background: var(--paper);
+  overflow: clip;
+}
+.journal .figure-head h2,
+.journal .panel .between h2 {
+  letter-spacing: -0.025em;
+  font-weight: 600;
+}
+.journal .task {
+  border: 0;
+  padding: 0;
+  gap: 10px;
+  margin: 0 0 18px;
+  background: none;
+}
+.journal .task > div {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.journal .task p {
+  font-size: 14px;
+  margin: 0;
+}
+.journal .task b {
+  color: var(--deep);
+  white-space: nowrap;
+}
+.journal .task > span {
+  padding: 6px;
+}
+.journal .task.complete b {
+  color: var(--green);
+}
+.journal .task.complete > span {
+  background: var(--softgreen);
+}
+.journal .task .link {
+  flex-shrink: 0;
+}
+.journal .stats {
+  padding: 13px 0;
+}
+.journal .stats strong {
+  font-size: 20px;
+  font-weight: 560;
+  letter-spacing: -0.025em;
+}
+.readStep {
+  display: grid;
+}
+.readStep > div {
+  grid-area: 1 / 1;
+}
+.readStep > [inert],
+.task .link[inert],
+.stats .was[inert] {
+  visibility: hidden;
+}
+.journal .was {
+  display: block;
+  color: var(--deep);
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+.pinStrip,
+.studyTools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.pinStrip {
+  padding: 3px 0 15px;
+}
+.pinStrip .link,
+.pinStrip small {
+  font-size: 12px;
+}
+.pinStrip .link {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.studyTools {
+  margin-top: 24px;
+  border-block: 1px solid var(--border);
+  padding: 18px 0;
+}
+.studyTools > :last-child:not(svg) {
+  margin-left: auto;
+}
+.studyTools .link svg {
+  transform: rotate(-90deg);
+}
+.studyTools .link[aria-expanded='true'] svg {
+  transform: rotate(90deg);
+}
+.fieldNote {
+  display: grid;
+  gap: 10px;
+  font-size: 15px;
+  margin: 18px 0;
+}
+.fieldNote textarea {
+  width: 100%;
+  min-height: 110px;
+  resize: vertical;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  color: var(--ink);
+  background: var(--paper);
+  padding: 16px;
+  font:
+    15px/1.6 'Inter Variable',
+    sans-serif;
+}
+.concentrating .topline,
+.concentrating .hero p,
+.concentrating .terms,
+.concentrating .lessonNav > :is(a, div) {
+  display: none;
+}
+.journal.concentrating .lessonNav {
+  float: right;
+  width: auto;
+  padding-top: 26px;
+}
+.journal.concentrating .hero {
+  padding: 25px 12px 10px 0;
+}
+.journal.concentrating .hero h1 {
+  font-size: 36px;
+}
+.concentrating .studyTools {
+  border-bottom: 0;
+}
+.journal .board button.blackSq {
+  background: #809f8d;
+}
+.journal .board button.blackSq.chosenSq {
+  background: #ffce70;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .question,
+  .readStep,
+  .journal .panel,
+  .fieldNote,
+  .journal .detail,
+  .mapClip {
+    animation: reveal 0.28s ease-out;
+  }
+  .journal :is(.plot, .caseChart) :is(rect, circle, line, path, .point),
+  .journal .moveArrow,
+  .journal .channelLine span {
+    transition:
+      x 0.15s ease-out,
+      y 0.15s ease-out,
+      cx 0.15s ease-out,
+      cy 0.15s ease-out,
+      r 0.15s ease-out,
+      fill 0.15s,
+      stroke 0.15s,
+      width 0.15s,
+      height 0.15s,
+      d 0.15s ease-out;
+  }
+  .profile rect {
+    transition: fill 0.1s linear;
+  }
+  .journal .intro {
+    animation: reveal 0.45s ease-out;
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0.25;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .journal *,
+  .journal *:before,
+  .journal *:after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+@media (max-width: 1140px) {
+  .journal .shell {
+    width: 91%;
+  }
+  .journal .topbar {
+    gap: 32px;
+  }
+  .journal .navigation {
+    gap: 18px;
+  }
+  .journal .tools {
+    gap: 10px;
+  }
+  .journal .quickfind kbd {
+    display: none;
+  }
+  .journal .intro h1 {
+    font-size: 6.5vw;
+  }
+  .journal .inquiry {
+    gap: 28px;
+  }
+}
+@media (max-width: 960px) {
+  .journal .wordmark {
+    font-size: 30px;
+  }
+  .journal .wordmark img {
+    width: 32px;
+    height: 32px;
+  }
+  .journal .navigation {
+    gap: 15px;
+  }
+  .journal .navigation > * {
+    font-size: 13px;
+  }
+  .journal .topbar {
+    gap: 26px;
+  }
+  .journal .courseProgress {
+    padding-left: 10px;
+  }
+  .journal .quickfind span {
+    display: none;
+  }
+  .intro p {
+    font-size: 15px;
+  }
+  .intro .entry {
+    margin-top: 22px;
+    gap: 16px;
+  }
+  .journal .intro h1 {
+    margin: 15px 0 18px;
+  }
+  .journal .entry .primary {
+    font-size: 14px;
+    min-height: 44px;
+    padding-inline: 17px;
+    gap: 12px;
+  }
+  .studyRow {
+    gap: 17px;
+  }
+  .journal .micro {
+    font-size: 11px;
+    gap: 8px;
+  }
+  .annotations {
+    font-size: 9px;
+    bottom: 4%;
+  }
+  .journal .inquiry {
+    grid-template-columns: 1.2fr minmax(310px, 1fr);
+  }
+  .journal .work {
+    column-gap: 20px;
+  }
+}
+@media (max-width: 820px) {
+  .journal .navigation {
+    gap: 11px;
+  }
+  .journal .tools {
+    gap: 7px;
+  }
+  .journal .topbar {
+    gap: 18px;
+  }
+  .journal .wordmark {
+    font-size: 28px;
+  }
+  .journal .tabs {
+    gap: 20px;
+  }
+  .journal .task > div {
+    display: block;
+  }
+  .journal .task {
+    align-items: start;
+  }
+}
+@media (max-width: 760px) {
+  .journal .topbar {
+    height: 102px;
+    gap: 0;
+  }
+  .journal .navigation {
+    max-width: none;
+    gap: 9px;
+  }
+  .journal .quickfind {
+    padding: 6px;
+  }
+  .journal .courseProgress {
+    padding-left: 13px;
+  }
+  .journal .tools {
+    gap: 9px;
+  }
+  .journal .cover {
+    grid-template-columns: 1fr;
+    padding: 32px 0;
+    gap: 32px;
+  }
+  .journal .intro {
+    padding-bottom: 0;
+  }
+  .journal .intro h1 {
+    font-size: clamp(50px, 12.8vw, 76px);
+    margin: 16px 0;
+  }
+  .journal .intro p {
+    max-width: 470px;
+    font-size: 16px;
+  }
+  .journal .wingFig {
+    width: 100%;
+    max-width: 535px;
+    margin-inline: auto;
+  }
+  .journal .inquiry {
+    grid-template-columns: 100%;
+    gap: 24px;
+  }
+  .question p,
+  .journal .panel p {
+    font-size: 15px;
+  }
+  .stepLine {
+    margin: 8px 0 18px;
+  }
+  .fieldStudy .micro {
+    margin-top: 24px;
+  }
+  .fieldStudy h1 {
+    font-size: 38px;
+  }
+  .studyRow {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-top: 24px;
+  }
+  .study {
+    display: grid;
+    grid-template-columns: 32% 1fr;
+    column-gap: 20px;
+  }
+  .study .print {
+    grid-row: 1/4;
+    align-self: center;
+    aspect-ratio: 1.35;
+  }
+  .journal .study .micro {
+    margin: 0 0 5px;
+  }
+  .study p {
+    font-size: 13px;
+  }
+  .study h3 {
+    font-size: 26px;
+  }
+  .journal .curated h2 {
+    font-size: 30px;
+  }
+  .curated .between > a {
+    font-size: 13px;
+    gap: 6px;
+  }
+  .journal .catalog {
+    gap: 24px 16px;
+  }
+  .journal .asList .moduleCard {
+    grid-template-columns: 120px 1fr;
+  }
+  .caseIntro .print {
+    display: none;
+  }
+  .journal .caseIntro {
+    padding: 26px 0;
+  }
+  .journal .lessonList h3 {
+    font-size: 25px;
+  }
+  .journal .work {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* The inspector below can change height as different steps reveal tools. */
+  .journal .work:has(.guidedFigure) .panel {
+    grid-row: 1;
+  }
+  .journal .panel {
+    padding-top: 0;
+  }
+  .journal .figure {
+    min-height: 0;
+  }
+  .journal .lessonNav {
+    gap: 8px;
+  }
+  .journal .lessonNav .row {
+    gap: 5px;
+  }
+  .journal .tabs {
+    gap: 4px;
+    justify-content: space-between;
+  }
+  .journal .tabs button {
+    height: 43px;
+  }
+  .journal .chapterStrip {
+    gap: 10px 13px;
+    margin-bottom: 10px;
+  }
+  .journal .chapterStrip a {
+    font-size: 12px;
+    margin: 0;
+  }
+  .journal .chapterStrip a:last-child {
+    margin: 0;
+  }
+  .journal .chapterStrip span {
+    display: none;
+  }
+  .journal .back {
+    font-size: 12px;
+  }
+  .journal .focusToggle {
+    font-size: 12px;
+    padding: 7px 9px;
+  }
+  .journal .hero p {
+    font-size: 14px;
+  }
+  .journal .hero h1,
+  .journal .bodycontent:has(.chapterStrip) .hero h1 {
+    font-size: 36px;
+  }
+  .journal.concentrating .hero h1 {
+    font-size: 29px;
+  }
+  .studyTools .link {
+    font-size: 13px;
+  }
+  .journal .task .link {
+    display: none;
+  }
+  .journal .panel .advance {
+    align-self: center;
+    min-height: 34px;
+  }
+}
+@media (max-width: 550px) {
+  .journal .shell {
+    width: 90%;
+  }
+  .journal .navigation > * {
+    font-size: clamp(11px, 3vw, 13px);
+  }
+  .journal .tools {
+    gap: 5px;
+  }
+  .journal .tools .icon svg.lucide {
+    width: 18px;
+  }
+  .journal .wordmark {
+    gap: 7px;
+  }
+  .journal .courseProgress {
+    padding-left: 9px;
+  }
+  .journal .catalog {
+    grid-template-columns: 100%;
+  }
+  .journal .asList .moduleCard :is(.artwork, .print) {
+    display: none;
+  }
+  .journal .catalog .cardText h3 {
+    font-size: 29px;
+  }
+  .journal .entry .primary {
+    min-height: 46px;
+    padding-inline: 19px;
+  }
+  .journal .wingFig figcaption {
+    margin-top: 12px;
+  }
+  .wingFig figcaption > span {
+    font-size: 13px;
+  }
+  .wingFig figcaption b {
+    font-size: 11px;
+    margin-right: 3px;
+  }
+  .mapActions button {
+    font-size: 12px;
+    padding: 5px 9px;
+  }
+  .mapActions .run {
+    margin-right: 2px;
+  }
+  .divider span {
+    width: 34px;
+    height: 34px;
+  }
+  .study {
+    display: block;
+  }
+  .study .print {
+    aspect-ratio: 2.12;
+  }
+  .journal .study .micro {
+    margin: 14px 0 5px;
+  }
+  .journal .study h3 {
+    font-size: 28px;
+  }
+  .study p {
+    font-size: 14px;
+  }
+  .curated,
+  .routeFoot {
+    padding-top: 20px;
+  }
+  .studyRow {
+    margin: 17px 0 32px;
+    gap: 32px;
+  }
+  .journal .curated h2 {
+    font-size: 28px;
+  }
+  .curated .between > a {
+    font-size: 12px;
+  }
+  .journal .figure .stats strong {
+    font-size: 16px;
+  }
+  .journal .tabs button {
+    font-size: clamp(11px, 3.15vw, 14px);
+  }
+  .journal .tabs button svg {
+    display: none;
+  }
+  .journal .panel {
+    gap: 16px;
+  }
+  .journal .pinStrip {
+    gap: 6px;
+  }
+  .journal .pinStrip small {
+    font-size: 11px;
+  }
+  .journal .task p {
+    font-size: 13px;
+  }
+  .journal .task {
+    margin-bottom: 13px;
+  }
+  .journal .bodycontent {
+    padding-bottom: 42px;
+  }
+}
+@media (max-width: 374px) {
+  .journal .navigation {
+    gap: 6px;
+  }
+  .journal .navigation > * {
+    font-size: 10.5px;
+  }
+  .journal .intro h1 {
+    font-size: 12vw;
+  }
+  .journal .micro {
+    font-size: 10px;
+  }
+  .journal .wingFig figcaption > span {
+    font-size: 12px;
+  }
+  .wingFig figcaption b {
+    display: none;
+  }
+  .journal .wordmark {
+    font-size: 25px;
+  }
+  .journal .curated h2 {
+    font-size: 25px;
+  }
+  .journal .lessonNav .square {
+    width: 28px;
+    height: 28px;
+  }
+  .pixelGrid {
+    width: 85px;
+  }
+  .pixelGrid span {
+    font-size: 12px;
+  }
+}
+
+.compactBack {
+  display: none;
+}
+.outlineBtn {
+  font-size: 13px;
+  padding: 6px;
+  color: var(--muted);
+}
+.outlineBtn[aria-expanded='true'],
+.outlineBtn:hover {
+  color: var(--deep);
+}
+.journal .chapterStrip {
+  padding: 15px 0 12px;
+  margin-top: 14px;
+  border-block: 1px solid var(--border);
+}
+.journal .chapterStrip a {
+  font-size: 13px;
+  padding: 6px 0;
+}
+.journal .figure {
+  min-height: 0;
+}
+.journal .figure-head {
+  min-height: 36px;
+}
+.journal .panel .controls {
+  flex: 0;
+}
+.journal .panel .advance {
+  align-self: start;
+}
+.journal .visionStage {
+  gap: 12px;
+}
+.journal .pipeline {
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 2px;
+}
+.journal .pipeline button {
+  background: transparent;
+  border-radius: 0;
+  border-bottom: 2px solid var(--border);
+  font-weight: 500;
+  color: var(--muted);
+}
+.journal .pipeline button[aria-pressed='true'] {
+  color: var(--deep);
+  border-color: var(--accent);
+  background: var(--soft);
+}
+.journal .pipeline button:hover {
+  box-shadow: none;
+  color: var(--deep);
+  border-color: var(--accent);
+}
+.journal .mapActions button:focus-visible {
+  outline-offset: 0;
+}
+.journal .planes {
+  width: 100%;
+}
+.guidedFigure {
+  display: grid;
+  gap: 18px;
+  align-content: center;
+  flex: 1;
+  padding: 20px 0;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.guidedFigure p {
+  font-size: 15px;
+  max-width: 70ch;
+  line-height: 1.65;
+}
+.guidedFigure .slider {
+  display: grid;
+  grid-template-columns: minmax(130px, 40%) 1fr;
+  gap: 18px;
+  align-items: center;
+}
+.guidedFigure .slider input {
+  margin: 0;
+}
+.journal .guidedFigure .slider output {
+  min-width: 34px;
+}
+.proof {
+  width: 100%;
+  max-height: 290px;
+  font-size: 20px;
+  fill: var(--ink);
+  text-anchor: middle;
+}
+.proof path {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 2;
+}
+.proof path.traced {
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+.proofBoard {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 24px;
+  align-items: center;
+}
+.miniChess {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  background: conic-gradient(#829d90 25%, #e8eadb 0 50%, #829d90 0 75%, #e8eadb 0) 0 0/25% 25%;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.miniChess > div {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+.miniChess .pinFile {
+  background: #e9591a4d;
+}
+.proofBoard p {
+  margin: 15px 0;
+}
+.proofBoard .mapActions {
+  flex-wrap: wrap;
+}
+.proofBoard .mapActions button {
+  border: 1px solid var(--border);
+  font: 14px var(--mono);
+  min-height: 36px;
+}
+.guidedFigure code {
+  display: block;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  background: var(--side);
+  padding: 14px;
+  font: 14px/1.7 var(--mono);
+}
+.journal .piece {
+  pointer-events: none;
+}
+.journal .board button:has(.piece) {
+  overflow: visible;
+}
+.journal .board .piece {
+  position: relative;
+  z-index: 1;
+}
+.journal .board .moveArrow {
+  z-index: 2;
+  pointer-events: none;
+}
+.journal .panel .controls p[aria-live] {
+  border-left: 2px solid var(--accent);
+  padding-left: 15px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .guidedFigure,
+  .plane .pixelMap {
+    animation: reveal 0.25s ease-out;
+  }
+  .pixelMap i {
+    transition:
+      top 0.17s ease-out,
+      left 0.17s ease-out;
+  }
+  .proof path.traced,
+  .treeChart path[stroke='var(--accent)'] {
+    animation: drawLine 0.55s ease-out both;
+  }
+  .journal .moveArrow {
+    animation: reveal 0.35s ease-out;
+  }
+  .journal .pipeline button[aria-pressed='true'] {
+    animation: traceStep 0.35s ease-out;
+  }
+}
+@keyframes drawLine {
+  from {
+    stroke-dasharray: 250;
+    stroke-dashoffset: 250;
+  }
+  to {
+    stroke-dasharray: 250;
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes traceStep {
+  from {
+    box-shadow: inset 0 -4px var(--accent);
+  }
+  to {
+    box-shadow: inset 0 0 var(--accent);
+  }
+}
+@media (max-width: 1100px) {
+  .journal .pipeline {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .proofBoard {
+    grid-template-columns: 1fr;
+  }
+  .miniChess {
+    width: min(290px, 100%);
+    margin: auto;
+  }
+}
+@media (max-width: 760px) {
+  .journal .lessonNav .moduleName,
+  .journal .lessonNav .square {
+    display: none;
+  }
+  .compactBack {
+    display: inline;
+  }
+  .journal .lessonNav {
+    padding-top: 16px;
+  }
+  .journal .outlineBtn {
+    font-size: 12px;
+    gap: 6px;
+    padding: 7px 1px;
+  }
+  .journal .outlineBtn svg {
+    width: 16px;
+  }
+  .journal .chapterStrip {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  .journal .chapterStrip span {
+    display: grid;
+  }
+  .journal .panel .transport {
+    padding: 0 0 12px;
+  }
+  .journal .panel .advance {
+    align-self: center;
+  }
+  .journal .guidedFigure .slider {
+    grid-template-columns: 45% auto;
+    font-size: 12px;
+  }
+  .journal .guidedFigure {
+    gap: 12px;
+  }
+  .journal .guidedFigure .slider output {
+    padding: 4px;
+  }
+  .journal .panel {
+    gap: 14px;
+  }
+  .journal .pinStrip {
+    gap: 7px;
+  }
+  .journal .work {
+    gap: 16px;
+  }
+  .profile .between {
+    gap: 6px;
+  }
+  .profile button {
+    font-size: 12px;
+  }
+}
+@media (max-width: 360px) {
+  .journal .focusToggle svg,
+  .journal .outlineBtn svg {
+    display: none;
+  }
+  .journal .lessonNav {
+    gap: 5px;
+  }
+  .journal .studyTools .link {
+    font-size: 12px;
+  }
+}

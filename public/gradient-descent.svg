@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" color="#f8f8f5">
+  <title>Gradient Descent</title>
+  <rect width="40" height="40" rx="9" fill="#191a18"/>
+  <g id="curve" fill="currentColor">
+    <path d="M8 8C10 22 17 30 32 31" fill="none" stroke="currentColor" stroke-width="3.8"/>
+    <circle cx="8" cy="8" r="4.6"/>
+    <circle cx="15" cy="24" r="4.6"/>
+    <circle cx="31.5" cy="31" r="5.4" fill="var(--signal, #ff602d)"/>
+  </g>
+</svg>

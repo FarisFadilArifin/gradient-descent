@@ -1,0 +1,92 @@
+.chapterPage .decoderDownload {
+  margin: 0 0 18px;
+  width: fit-content;
+}
+
+.chapterPage :is(.decoderTorch, .decoderGuide) code {
+  overflow-wrap: anywhere;
+}
+
+.chapterPage .decoderTorch p a {
+  color: var(--deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.chapterPage .decoderTorch .decoderFloor {
+  margin: 18px 0 0;
+  padding: 16px;
+  border-radius: 8px;
+  background: var(--side);
+  font: 550 15px/1.4 var(--display);
+  font-variant-numeric: tabular-nums;
+}
+
+.decoderFloorHeader,
+.decoderFloorShares {
+  display: flex;
+  justify-content: space-between;
+  gap: 5px 12px;
+  flex-wrap: wrap;
+}
+
+.decoderFloorHeader output,
+.decoderFloorShares span:first-child {
+  color: var(--deep);
+}
+
+.decoderFloorShares {
+  margin-top: 17px;
+  font-size: 14px;
+}
+
+.decoderFloor input {
+  width: 100%;
+  margin: 0;
+  height: 28px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.trTorchWalk {
+  margin: 18px 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.trTorchWalk > div {
+  padding: 14px;
+}
+.trTorchWalk [role='group'] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.trTorchWalk button {
+  font: 550 14px var(--display);
+  border-radius: 6px;
+  padding: 7px 9px;
+  color: var(--readingInk);
+  background: var(--side);
+}
+.trTorchWalk button[aria-pressed='true'] {
+  background: var(--soft);
+  color: var(--deep);
+}
+.trTorchWalk pre {
+  font: 13px/1.65 var(--mono);
+  color: #e1ecff;
+  background: #101b31;
+  margin: 0;
+  padding: 14px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.trTorchWalk b {
+  font: 600 14px var(--display);
+  color: var(--deep);
+}
+.chapterPage .trTorchWalk p {
+  font: 440 15px/1.55 var(--display);
+  margin: 8px 0 0;
+}

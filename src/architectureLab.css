@@ -1,0 +1,669 @@
+.studio.axHome .bodycontent,
+.studio.journal .topline .topbar {
+  width: min(90%, 1190px);
+}
+.studio.journal .topline .topbar {
+  height: 66px;
+}
+.studio.journal .topline {
+  border-bottom: 1px solid var(--border);
+}
+.studio.journal .wordmark {
+  font: 710 26px/1 var(--display);
+  letter-spacing: -0.06em;
+  gap: 7px;
+}
+.studio.journal .topbar .wordmark img {
+  width: 32px;
+  height: 32px;
+}
+.studio.journal .axLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--deep);
+  font: 610 12px/1.5 var(--display);
+  letter-spacing: 0.085em;
+  text-transform: uppercase;
+}
+.axLabel i {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 4px var(--soft);
+  margin: 0 4px;
+}
+.axLabel span {
+  color: var(--muted);
+}
+.studio.axHome .bodycontent {
+  padding-top: 0;
+}
+.experimentCover {
+  display: grid;
+  grid-template-columns: 46% 54%;
+  align-items: center;
+  padding: 54px 0 46px;
+  min-height: 480px;
+}
+.studio .experimentCover h1 {
+  font: 650 clamp(44px, 4.6vw, 68px)/1.06 var(--display);
+  letter-spacing: -0.059em;
+  margin: 19px 0 16px;
+  text-wrap: balance;
+  max-width: 530px;
+}
+.experimentCover em {
+  color: var(--deep);
+  font-style: normal;
+}
+.experimentCover p,
+.axSignal p,
+.axIndex > p {
+  font: 420 18px/1.6 var(--display);
+  max-width: 445px;
+  letter-spacing: -0.012em;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+.studio .axButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 22px;
+  background: var(--deep);
+  color: var(--primary-text);
+  font: 560 15px var(--display);
+  padding: 15px 20px;
+  border-radius: 9px;
+  margin-top: 24px;
+  transition: background-color 0.15s;
+}
+.studio .axButton:hover {
+  background: color-mix(in srgb, var(--deep) 88%, var(--ink));
+}
+.experimentCover .coverFigure,
+.ablation .blockPrint {
+  background: radial-gradient(ellipse at center, #458bff10, transparent 70%);
+}
+.studio.journal .blockPrint {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .skipPulse {
+    animation: traceSkip 2.25s linear infinite;
+  }
+}
+@keyframes traceSkip {
+  to {
+    stroke-dashoffset: -350;
+  }
+}
+.studio .axSelect,
+.studio .axControls,
+.axCourseBand,
+.axSectionHead,
+.axFilters,
+.axScores > div > div:first-child {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.studio .axSelect {
+  justify-content: center;
+  margin: 10px auto 0;
+  gap: 5px;
+  color: var(--muted);
+  font: 530 13px var(--display);
+}
+.axSelect span {
+  margin-right: 8px;
+}
+.studio .axSelect button,
+.studio .axControls button,
+.studio .axControls select,
+.studio .axFilters button {
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  padding: 7px 11px;
+  color: var(--readingInk);
+  background: var(--bg);
+  font: 540 14px/1.35 var(--display);
+}
+.studio .axSelect button[aria-pressed='true'],
+.studio .axFilters button[aria-pressed='true'] {
+  border-color: var(--deep);
+  color: var(--primary-text);
+  background: var(--deep);
+}
+.studio .axSelect button:hover,
+.studio .axFilters button:hover {
+  border-color: var(--deep);
+}
+.axCourseBand {
+  border-block: 1px solid var(--border);
+  padding: 21px 5px;
+  gap: 18px;
+}
+.axCourseBand strong {
+  font: 610 17px var(--display);
+  letter-spacing: -0.02em;
+}
+.axCourseBand p {
+  font-size: 14px;
+}
+.axCourseBand > svg.lucide {
+  color: var(--deep);
+  width: 27px;
+  height: 27px;
+}
+.axCourseBand a,
+.axSectionHead a,
+.studio .axCross,
+.bookMode .axAsideLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font: 570 15px var(--display);
+  color: var(--deep);
+  margin-left: auto;
+}
+.axIndex {
+  padding: 44px 0 62px;
+}
+.axIndex > p {
+  max-width: 665px;
+}
+.studio .axIndex h1 {
+  font: 660 clamp(34px, 5vw, 63px)/1.1 var(--display);
+  letter-spacing: -0.054em;
+  margin: 15px 0;
+}
+.studio .axSectionHead h2,
+.studio .axSignal h2 {
+  font: 645 clamp(27px, 3vw, 38px)/1.2 var(--display);
+  letter-spacing: -0.045em;
+}
+.axFilters {
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 22px 0;
+}
+.studio .axFilters button {
+  border-color: transparent;
+  background: var(--side);
+  padding: 8px 15px;
+}
+.axList {
+  border-top: 1px solid var(--border);
+}
+.studio .axList > a {
+  display: grid;
+  grid-template-columns: 26px minmax(200px, 24%) 1fr 24px;
+  align-items: center;
+  gap: 16px;
+  padding: 22px 10px 22px 4px;
+  border-bottom: 1px solid var(--border);
+  transition: color 0.15s;
+}
+.axList span {
+  color: var(--muted);
+  font: 490 15px var(--display);
+}
+.axList strong {
+  font: 565 clamp(16px, 1.5vw, 20px)/1.36 var(--display);
+  letter-spacing: -0.02em;
+}
+.axList > a > svg:first-child,
+.axList > a:hover,
+.axRelated a:hover,
+.axSide a:hover,
+.axSide a[aria-current] {
+  color: var(--deep);
+}
+.studio .axList > a > svg {
+  width: 21px;
+  height: 21px;
+}
+.axList > a > svg:last-child {
+  color: var(--muted);
+}
+.axSignal {
+  display: grid;
+  grid-template-columns: 38% 53%;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4%;
+  margin: 78px 0 30px;
+}
+.axSignal h2 {
+  margin: 12px 0;
+}
+.studio .axCross {
+  margin: 0 0 30px;
+}
+.bookMode .readingGrid,
+.axCaseWrap {
+  display: grid;
+  grid-template-columns: minmax(0, 745px) 224px;
+  max-width: 1060px;
+  margin: 0 auto;
+  gap: clamp(44px, 6vw, 90px);
+  align-items: start;
+}
+.bookMode .bookLeft {
+  display: none;
+}
+.bookMode .showChapters {
+  display: inline-flex;
+  align-items: center;
+  color: var(--deep);
+  font: 540 14px var(--display);
+  gap: 8px;
+  margin-bottom: 26px;
+}
+.bookMode .showChapters svg {
+  width: 16px;
+}
+.bookMode .readingGrid .chapterPage,
+.bookMode .axCase {
+  padding-top: 38px;
+}
+.bookMode .chapterPage .chapterHead h1 {
+  font-size: clamp(38px, 4vw, 56px);
+  line-height: 1.08;
+  letter-spacing: -0.047em;
+}
+.bookMode .chapterHead {
+  padding: 0 0 23px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+}
+.bookMode .articleInfo {
+  margin-bottom: 0;
+}
+.bookMode .axAsideLink {
+  margin: 24px 0 0;
+  font-size: 14px;
+  line-height: 1.35;
+}
+.bookMode .axSide {
+  position: sticky;
+  top: 112px;
+  display: grid;
+  gap: 12px;
+  font-size: 15px;
+}
+.axSide h3 {
+  font-size: 15px;
+  margin: 0 0 6px;
+}
+.axSide a {
+  color: var(--muted);
+  line-height: 1.5;
+}
+.axSide a[aria-current] {
+  font-weight: 650;
+}
+.axSide a:last-child {
+  margin-top: 12px;
+  color: var(--deep);
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+.axCase .chapterHead {
+  margin-top: 24px;
+}
+.bookMode .axCase .chapterHead p {
+  margin-bottom: 0;
+}
+.bookMode .axGuess,
+.bookMode .axPuzzle,
+.bookMode .axRelated {
+  display: grid;
+  gap: 10px;
+}
+.bookMode .axGuess > strong,
+.bookMode .axPuzzle > strong {
+  font: 590 20px/1.45 var(--display);
+  letter-spacing: -0.02em;
+  margin-bottom: 5px;
+}
+.bookMode .axGuess > button,
+.bookMode .axRelated > a:not(.axLabel) {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  text-align: left;
+  padding: 14px 17px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  font: 490 16px/1.45 var(--display);
+}
+.bookMode .axGuess > button b {
+  color: var(--deep);
+}
+.bookMode .axGuess > button:hover,
+.bookMode .axGuess > button[aria-pressed='true'] {
+  background: var(--side);
+}
+.bookMode .axGuess > button.axCorrect {
+  background: var(--soft);
+  border-color: var(--deep);
+  color: var(--deep);
+}
+.bookMode .axGuess button.axSkip,
+.bookMode .axPuzzle summary,
+.bookMode .ablation summary {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  border: none;
+  color: var(--deep);
+  font: 550 15px/1.45 var(--display);
+  padding: 8px 0;
+  cursor: pointer;
+  list-style: none;
+}
+.bookMode .axGuess p,
+.bookMode .axPuzzle p,
+.bookMode .ablation p {
+  margin: 10px 0 0;
+  font: 425 16px/1.65 var(--display);
+  color: var(--readingInk);
+}
+.bookMode .axPuzzle {
+  border-left: 3px solid var(--deep);
+  padding: 4px 0 4px 22px;
+}
+.bookMode .axPuzzle details,
+.bookMode .ablation details {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: none;
+}
+.bookMode .axRelated {
+  margin: 34px 0;
+}
+.bookMode .axRelated > a:not(.axLabel) {
+  justify-content: space-between;
+  padding: 11px 0;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+}
+.bookMode .axRelated svg {
+  flex-shrink: 0;
+}
+.ablation {
+  border: 1px solid var(--border);
+  padding: 20px;
+  border-radius: 14px;
+  margin: 20px 0;
+}
+.ablation .blockPrint {
+  max-width: 550px;
+  margin: auto;
+}
+.axControls {
+  justify-content: space-between;
+}
+.axControls label {
+  font-size: 14px;
+  font-weight: 520;
+}
+.axControls select {
+  margin-left: 5px;
+}
+.axScores {
+  display: grid;
+  gap: 17px;
+  margin: 25px 0 18px;
+}
+.axScores > div > div:first-child {
+  justify-content: space-between;
+}
+.axScores b {
+  font: 650 21px var(--display);
+  font-variant-numeric: tabular-nums;
+}
+.axScores span {
+  color: var(--muted);
+  font-size: 14px;
+}
+.axTrack {
+  height: 10px;
+  background: var(--side);
+  border-radius: 3px;
+  position: relative;
+  margin: 6px 0;
+}
+.axTrack div {
+  height: 100%;
+  background: var(--muted);
+  border-radius: 3px;
+}
+.axScores > div + div .axTrack div {
+  background: var(--deep);
+}
+.axTrack i {
+  position: absolute;
+  left: 25%;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  background: var(--ink);
+}
+.bookMode .ablation details {
+  border-top: 1px solid var(--border);
+  padding-top: 6px;
+}
+.ablation details a {
+  color: var(--deep);
+  margin-top: 15px;
+  font-size: 15px;
+}
+.bookMode.axReading .chapterPage {
+  padding-bottom: 50px;
+}
+@media (min-width: 921px) {
+  .bookMode .bookRight {
+    display: block;
+  }
+  .bookMode .chapterPage .chapterGuide {
+    display: none;
+  }
+  .bookMode .readerIndex {
+    padding: 0;
+    height: auto;
+    max-height: 65vh;
+  }
+  .bookMode .readingGrid .bookRight nav {
+    padding-top: 45px;
+  }
+}
+@media (max-width: 920px) {
+  .bookMode .readingGrid,
+  .axCaseWrap {
+    display: block;
+  }
+  .bookMode .axSide {
+    display: none;
+  }
+  .experimentCover {
+    min-height: auto;
+    grid-template-columns: 48% 51%;
+    padding: 42px 0;
+  }
+  .experimentCover p {
+    font-size: 16px;
+  }
+  .studio .experimentCover h1 {
+    font-size: 4.9vw;
+  }
+  .axList span {
+    font-size: 14px;
+  }
+  .studio .axList > a {
+    grid-template-columns: 24px 175px 1fr 20px;
+    gap: 10px;
+  }
+  .studio .axSelect {
+    gap: 4px;
+  }
+  .studio .axSelect button {
+    padding: 6px 10px;
+  }
+}
+@media (max-width: 760px) {
+  .studio .experimentCover {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 21px;
+    padding: 34px 0 26px;
+  }
+  .studio .experimentCover h1 {
+    font-size: clamp(35px, 9.5vw, 55px);
+    max-width: 540px;
+    margin: 14px 0;
+    text-wrap: pretty;
+  }
+  .experimentCover p {
+    max-width: 540px;
+    font-size: 16px;
+  }
+  .studio .axButton {
+    margin-top: 16px;
+    padding: 13px 17px;
+    font-size: 14px;
+  }
+  .axCourseBand {
+    padding: 16px 0;
+    gap: 8px;
+  }
+  .axCourseBand p,
+  .axCourseBand > svg.lucide {
+    display: none;
+  }
+  .axCourseBand strong,
+  .axCourseBand a,
+  .axSectionHead a {
+    font-size: 13px;
+  }
+  .axCourseBand a,
+  .axSectionHead a {
+    gap: 4px;
+  }
+  .axCourseBand a {
+    white-space: nowrap;
+  }
+  .axIndex {
+    padding: 32px 0 36px;
+  }
+  .axSectionHead {
+    align-items: baseline;
+    flex-wrap: wrap;
+  }
+  .axFilters {
+    gap: 5px;
+    margin: 16px 0;
+  }
+  .studio .axFilters button {
+    font-size: 13px;
+    padding: 7px 10px;
+  }
+  .studio .axList > a {
+    grid-template-columns: 22px 1fr 20px;
+    gap: 4px 11px;
+    padding: 17px 0;
+  }
+  .axList a > svg:first-child {
+    grid-row: 1/3;
+  }
+  .axList a > svg:last-child {
+    grid-column: 3;
+    grid-row: 1/3;
+  }
+  .axList span,
+  .axList strong {
+    grid-column: 2;
+  }
+  .axList span {
+    font-size: 12px;
+  }
+  .axSignal {
+    display: block;
+    margin: 44px 0 0;
+  }
+  .axSignal .signal {
+    width: 100%;
+    margin: 16px auto;
+  }
+  .bookMode .readingGrid .chapterPage,
+  .bookMode .axCase {
+    padding-top: 23px;
+  }
+  .bookMode .chapterPage .chapterHead h1 {
+    font-size: clamp(32px, 8vw, 43px);
+  }
+  .bookMode .showChapters {
+    margin-bottom: 20px;
+  }
+  .ablation {
+    padding: 13px;
+  }
+  .studio .axControls button,
+  .studio .axControls select,
+  .studio .axControls label {
+    font-size: 12px;
+  }
+  .studio .axSelect button {
+    font-size: 13px;
+    padding: 6px 9px;
+  }
+  .studio .axSelect span {
+    font-size: 12px;
+    margin-right: 4px;
+  }
+  .axScores span {
+    font-size: 13px;
+  }
+  .bookMode .readerNav {
+    gap: 12px;
+  }
+  .bookMode .axCase .axGuess button {
+    font-size: 15px;
+  }
+}
+@media (max-width: 420px) {
+  .studio .axSelect button {
+    padding: 6px 8px;
+  }
+  .bookMode .readerNav > a:last-of-type {
+    display: none;
+  }
+  .studio.journal .wordmark {
+    font-size: 22px;
+  }
+  .studio.journal .wordmark img {
+    width: 29px;
+    height: 29px;
+  }
+}
+
+.bookMode .chapterPage > nav[aria-label='Course chapters'] button.showChapters {
+  display: flex;
+  color: var(--deep);
+  margin: 0 0 23px;
+  font-size: 14px;
+  font-weight: 520;
+  gap: 9px;
+}

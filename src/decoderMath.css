@@ -1,0 +1,253 @@
+.decoderMath {
+  container-type: inline-size;
+  color: var(--ink);
+  font: 480 14px/1.5 var(--display);
+  font-variant-numeric: tabular-nums;
+}
+.dmSheet {
+  --dm-pad: clamp(10px, 3cqi, 22px);
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.dmSheet strong,
+.dmSheet b {
+  font-weight: 640;
+}
+.dmTools,
+.dmQuery,
+.dmQuery label,
+.dmQuery > span,
+.dmSwitch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.dmTools,
+.dmQuery {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding: 13px var(--dm-pad);
+  border-bottom: 1px solid var(--border);
+}
+.dmSwitch {
+  padding: 3px;
+  border-radius: 8px;
+  gap: 2px;
+  background: var(--side);
+}
+.dmSwitch button,
+.dmGrid button,
+.dmQuery select {
+  border: 1px solid transparent;
+  padding: 6px 10px;
+  background: transparent;
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 550;
+  cursor: pointer;
+}
+.dmSwitch button[aria-pressed='true'],
+.dmQuery select {
+  color: var(--ink);
+  background: var(--paper);
+  border-color: var(--border);
+}
+.dmSheet button:hover,
+.dmSwitch button[aria-pressed='true'],
+.dmQuery select {
+  color: var(--deep);
+}
+.dmSheet button:focus-visible {
+  outline: 2px solid var(--deep);
+  outline-offset: -2px;
+}
+.dmQuery > span {
+  gap: 3px;
+  font-size: 13px;
+}
+.dmQuery b {
+  padding: 5px;
+  min-width: 30px;
+  text-align: center;
+  background: var(--side);
+  color: var(--muted);
+  border-radius: 4px;
+}
+.dmQuery b:last-child {
+  margin-right: 4px;
+}
+.dmSources,
+.dmChannels,
+.dmReadout {
+  padding: 12px var(--dm-pad);
+}
+.dmRow {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr 0.7fr 1.6fr 1.45fr;
+  padding: 9px 7px;
+  width: 100%;
+  gap: 8px;
+  text-align: right;
+}
+button.dmRow {
+  font: inherit;
+  background: transparent;
+  color: inherit;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.dmRow > :first-child {
+  text-align: left;
+}
+.dmTitles {
+  color: var(--muted);
+  font-size: 12px;
+}
+.dmMeter {
+  position: relative;
+  padding: 2px 6px;
+  isolation: isolate;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--side);
+}
+.dmMeter i {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: color-mix(in srgb, var(--blueDot) 20%, transparent);
+}
+.dmSheet .dmActive,
+.dmRow[aria-pressed='true'] {
+  color: var(--deep);
+  background: var(--soft);
+}
+.dmSum {
+  border-top: 1px solid var(--border);
+  margin-top: 6px;
+  font-weight: 630;
+}
+.dmSum > :first-child {
+  grid-column: span 2;
+}
+.dmDetail {
+  padding: 15px var(--dm-pad);
+  background: var(--side);
+  border-top: 1px solid var(--border);
+}
+.dmDetail strong {
+  display: block;
+  color: var(--deep);
+  margin-bottom: 7px;
+}
+.dmDetail > div {
+  display: grid;
+  grid-template-columns: 5.6em 1fr;
+  padding: 3px 0;
+}
+.dmDetail > div > span:first-child {
+  color: var(--muted);
+}
+.dmGrid {
+  display: grid;
+  grid-template-columns: 1.25fr repeat(4, 1fr);
+  text-align: center;
+}
+.dmGrid span {
+  padding-block: 8px;
+}
+.dmGrid > :first-child {
+  text-align: left;
+  color: var(--muted);
+}
+.dmGrid.dmTitles > span:not(:first-child) {
+  grid-column: span 2;
+  border-bottom: 1px solid var(--border);
+  margin: 0 3px 5px;
+}
+.dmGrid button {
+  padding: 7px 0;
+  justify-content: center;
+  border-radius: 6px 6px 0 0;
+}
+.dmGrid button[aria-pressed='true'] {
+  color: var(--primary-text);
+  background: var(--deep);
+}
+.dmGrid:last-child {
+  font-weight: 650;
+  border-top: 1px solid var(--border);
+}
+.dmReadout > div {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 0;
+}
+.dmReadout span {
+  color: var(--muted);
+  text-align: center;
+  font-size: 0.93em;
+}
+.dmReadout b {
+  color: var(--deep);
+}
+.dmReadout > div > div {
+  grid-column: 1 / -1;
+  border-radius: 4px;
+  background: var(--side);
+  overflow: hidden;
+}
+.dmReadout i {
+  display: block;
+  height: 8px;
+  background: var(--blueDot);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dmReadout i,
+  .dmMeter i {
+    transition: width 380ms ease-out;
+  }
+}
+@container (max-width: 475px) {
+  .dmSheet {
+    font-size: 13px;
+  }
+  .dmRow {
+    grid-template-columns: 1fr 0.58fr 1fr 1.4fr;
+    gap: 4px;
+    padding: 8px 2px;
+  }
+  .dmMeter {
+    padding: 3px;
+  }
+  .dmGrid button,
+  .dmTitles {
+    font-size: 12px;
+  }
+  .dmSwitch button {
+    padding-inline: 8px;
+  }
+}
+@container (max-width: 360px) {
+  .dmSheet {
+    font-size: 12px;
+  }
+  .dmGrid button,
+  .dmTitles {
+    font-size: 11px;
+  }
+  .dmRow {
+    grid-template-columns: 1fr 0.6fr 1fr 1.4fr;
+    gap: 2px;
+  }
+  .dmDetail > div {
+    grid-template-columns: 5em 1fr;
+  }
+}

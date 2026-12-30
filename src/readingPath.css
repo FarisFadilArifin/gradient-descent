@@ -1,0 +1,185 @@
+.bookMode .studyLayer {
+  padding: 0;
+  background: transparent;
+  margin: 14px 0;
+  scroll-margin-top: 88px;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.bookMode .readingChoices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.bookMode .experiment .readingChoices button {
+  width: auto;
+  height: auto;
+  min-height: 38px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  font: 550 14px/1.4 var(--display);
+  color: var(--ink);
+  padding: 8px 12px;
+  background: var(--bg);
+}
+.bookMode .experiment .readingChoices button[aria-pressed='true'],
+.bookMode .experiment .readingChoices button:hover {
+  color: var(--deep);
+  border-color: var(--deep);
+  background: var(--soft);
+}
+.bookMode .plotMore {
+  margin: 12px 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--deep);
+  font: 510 14px/1.45 var(--display);
+}
+.bookMode .plotMore p {
+  font: 420 15px/1.55 var(--display);
+  color: var(--readingInk);
+  margin-bottom: 0;
+}
+.bookMode .livePlot > span,
+.bookMode .plotTick span {
+  white-space: nowrap;
+}
+.bookMode .livePlot {
+  margin-inline: 54px 22px;
+}
+.bookMode .livePlot > span {
+  line-height: 1.4;
+}
+.bookMode .livePlot > span:last-of-type {
+  transform: translateX(-70%);
+}
+.bookMode .ixRunner {
+  scroll-margin-top: 88px;
+}
+.bookMode .ixRunner > .ixPlot:first-child {
+  border-top: 0;
+}
+.bookMode .ixRunner > .ixMode {
+  border-top: 1px solid var(--border);
+}
+.bookMode .ixRunner .ixPlot .ixScrub {
+  min-width: 0;
+}
+.bookMode .ixRunner .ixPlot .ixScrub label {
+  min-width: 0;
+}
+.bookMode .studyLayer[open] {
+  border-inline-color: transparent;
+  border-radius: 0;
+  padding-bottom: 12px;
+}
+.bookMode .studyLayer > summary {
+  display: grid;
+  grid-template-columns: 92px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 18px;
+  list-style: none;
+  cursor: pointer;
+  text-wrap: pretty;
+  font: 500 16px/1.45 var(--display);
+  color: var(--ink);
+  border-radius: inherit;
+}
+.studyLayer > summary::-webkit-details-marker {
+  display: none;
+}
+.bookMode .studyLayer > summary strong {
+  font-weight: 550;
+}
+.bookMode .studyLayer > summary span,
+.bookMode .studyLayer > summary svg {
+  color: var(--deep);
+  font: 580 14px/1.5 var(--display);
+}
+.bookMode .studyLayer > summary:hover,
+.bookMode .studyLayer[open] > summary {
+  background: var(--side);
+}
+.bookMode .studyLayer[open] > summary svg {
+  transform: rotate(180deg);
+}
+.bookMode .studyLayer[open] > summary {
+  margin-bottom: 22px;
+}
+.bookMode .studyLayer > h2:first-of-type {
+  margin-top: 22px;
+}
+.bookMode .moreStudy {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font: 630 23px/1.4 var(--display);
+  letter-spacing: -0.025em;
+  margin-top: 42px;
+}
+.bookMode .moreStudy span,
+.bookMode .readQuiz small {
+  display: block;
+  color: var(--muted);
+  font: 450 14px/1.5 var(--display);
+  letter-spacing: 0;
+}
+.bookMode .readQuiz small {
+  margin-bottom: 12px;
+}
+.bookMode .studyLayer > h3 {
+  font: 600 19px/1.4 var(--display);
+  margin: 0 0 12px;
+}
+.bookMode .chapterProject {
+  margin: 14px 0 0;
+}
+.bookMode .articleInfo {
+  flex-wrap: wrap;
+}
+.bookMode .articleInfo span:last-child {
+  font-size: 12.5px;
+}
+.bookMode .ixGap {
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+.bookMode .ixGap span {
+  text-wrap: pretty;
+}
+.bookMode .ixGap b {
+  overflow-wrap: anywhere;
+}
+.bookMode .studyLayer .ixTest small {
+  line-height: 1.5;
+}
+.bookMode .workedSheet .calculation p {
+  margin: 10px 0;
+  font: 430 15px/1.55 var(--display);
+  color: var(--readingInk);
+}
+@media (max-width: 600px) {
+  .bookMode .studyLayer > summary {
+    grid-template-columns: 1fr auto;
+    gap: 5px 12px;
+    padding: 14px 15px;
+    font-size: 15px;
+  }
+  .bookMode .studyLayer > summary svg {
+    grid-column: 2;
+    grid-row: 1/3;
+  }
+  .bookMode .studyLayer > summary span {
+    font-size: 13px;
+  }
+  .bookMode .articleInfo span:last-child {
+    width: 100%;
+  }
+  .bookMode .articleInfo i:last-of-type {
+    display: none;
+  }
+}

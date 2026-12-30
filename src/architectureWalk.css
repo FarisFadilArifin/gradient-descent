@@ -1,0 +1,340 @@
+.app .readingGrid:has(.modelReader .modelUtility) {
+  width: min(100%, 832px);
+  padding-top: clamp(12px, 2vw, 28px);
+}
+.modelUtility,
+.shelfHeader,
+.recallHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.app .modelUtility .back,
+.app .modelUtility .studyShortcuts {
+  margin: 0;
+  font: 540 14px/1.5 var(--display);
+}
+.app .modelUtility .back {
+  gap: 6px;
+}
+.modelUtility .back span {
+  color: var(--muted);
+}
+.app .modelReader .chapterHead {
+  margin: 20px 0 22px;
+  padding: 0;
+}
+.app .modelReader .chapterHead h1 {
+  font: 670 clamp(32px, 3.8vw, 48px)/1.1 var(--display);
+  letter-spacing: -0.05em;
+  margin: 0;
+  text-wrap: balance;
+}
+.app .modelReader .chapterHead .chapterIdea {
+  margin: 12px 0 0;
+  font: 425 clamp(17px, 1.36vw, 19px)/1.5 var(--display);
+  letter-spacing: -0.012em;
+  text-wrap: pretty;
+  color: var(--readingInk, var(--ink));
+}
+.app .modelReader > .modelViewer {
+  scroll-margin-top: 74px;
+  box-shadow:
+    0 10px 35px #13346b09,
+    0 1px 4px #13346b04;
+  margin: 0 0 36px;
+}
+.app .modelReader .guideTabs {
+  margin: 0;
+  display: flex;
+  background: var(--side);
+  padding-inline: 12px;
+}
+.app .modelReader .guideTabs button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: 1 1 auto;
+  padding: 14px 5px;
+  font-size: 14px;
+  margin-bottom: -1px;
+  min-height: 54px;
+}
+.guideTabs b {
+  font-weight: inherit;
+}
+.guideTabs button span {
+  border-radius: 50%;
+  font: 590 12px/22px var(--display);
+  flex: 0 0 22px;
+  background: var(--bg);
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+.app .modelReader .guideTabs button[aria-pressed='true'] span {
+  color: white;
+  background: #1858f6;
+  box-shadow: none;
+}
+.app .modelReader .guideTabs button:hover {
+  background: var(--soft);
+  color: var(--deep);
+}
+.app .modelReader .guideQuestion {
+  font-size: clamp(18px, 1.6vw, 22px);
+  margin: 20px 18px 2px;
+  text-wrap: balance;
+}
+.app .modelReader .guideDetail {
+  padding: 0 clamp(16px, 3vw, 28px) 17px;
+}
+/* Size the rows from all the text, but draw only the current 3D scene. */
+.guideQuestion,
+.guideNotes {
+  display: grid;
+}
+.guideQuestion {
+  align-items: center;
+}
+.guideNotes {
+  align-items: start;
+}
+.guideQuestion > span,
+.guideNote {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+.guideQuestion > span[aria-hidden='true'],
+.guideNote[inert] {
+  visibility: hidden;
+}
+.app .modelReader :is(.guideDetail, .guideNote) > label {
+  display: block;
+  margin: 16px 0 12px;
+  color: var(--ink);
+}
+.app .modelReader .guideDetail label input {
+  display: block;
+  width: 100%;
+  margin: 6px 0 0;
+  accent-color: var(--deep);
+}
+.app .modelReader :is(.guideDetail, .guideNote) > p,
+.app .modelReader .gruRecall > p {
+  font: 435 17px/1.55 var(--display);
+  margin: 15px 0 18px;
+  color: var(--readingInk, var(--ink));
+  text-wrap: pretty;
+}
+.app .modelReader .guideNav button:first-child:not(:only-child) {
+  flex-shrink: 0;
+  background: none;
+  border-color: transparent;
+  padding-left: 0;
+  color: var(--muted);
+}
+.app .modelReader .guideNav button:first-child:not(:only-child):hover {
+  color: var(--deep);
+}
+.app .modelReader .guideNav button:last-child {
+  margin-left: auto;
+  min-width: 0;
+  width: min(66%, 230px);
+}
+.app .modelReader .guideNav button:last-child:hover {
+  filter: brightness(0.9);
+}
+.app .modelReader .gruMath {
+  margin-bottom: 20px;
+}
+.app .modelReader .gruRecall {
+  margin: 0 0 36px;
+  scroll-margin-top: 84px;
+}
+.app .modelReader .recallHeading h2 {
+  margin: 0;
+  font: 650 clamp(23px, 2.2vw, 29px)/1.22 var(--display);
+  letter-spacing: -0.04em;
+}
+.recallHeading span {
+  color: var(--muted);
+  font: 540 14px/1.4 var(--display);
+  font-variant-numeric: tabular-nums;
+}
+.app .modelReader .gruRecall .gruButtons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 0;
+}
+.app .modelReader .gruRecall .gruButtons button {
+  font-size: 16px;
+  line-height: 1.4;
+  padding: 13px;
+}
+.app .modelReader .gruRecall .gruButtons button[aria-pressed='false']:hover {
+  background: var(--soft);
+  border-color: var(--deep);
+}
+.app .modelReader .gruRecall .gruButtons button[data-wrong='true'] {
+  color: var(--ink);
+  background: var(--side);
+  border-color: #fa9757;
+}
+.app .architectures {
+  max-width: 1110px;
+  margin: auto;
+  font-family: var(--display);
+}
+.app .shelfHeader {
+  margin: 26px 0 0;
+}
+.app .shelfHeader h1 {
+  margin: 0;
+  font-size: clamp(34px, 4vw, 50px);
+}
+.app .shelfHeader .modelFinder {
+  width: min(32%, 315px);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 15px;
+}
+.app .shelfHeader .modelFinder:focus-within {
+  border-color: var(--deep);
+}
+.app .shelfHeader .modelFinder input:focus {
+  outline: none;
+}
+.app .architectures .familyPicker {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 20px;
+  gap: 8px;
+}
+.app .modelShelf {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 4%;
+}
+.app .modelShelf .modelPick {
+  padding: 16px 18px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  align-items: baseline;
+}
+.app .modelPick strong {
+  font-size: 19px;
+  letter-spacing: -0.025em;
+}
+.app .modelPick p {
+  font-size: 15px;
+  line-height: 1.48;
+  margin: 4px 0 0;
+}
+.app .modelPick[data-preview='true'] {
+  background: var(--side);
+  border-color: var(--border);
+}
+.app .modelPick[data-preview='true'] strong {
+  color: var(--deep);
+}
+@media (max-width: 790px) {
+  .app .shelfHeader {
+    display: grid;
+    gap: 18px;
+  }
+  .app .shelfHeader .modelFinder {
+    width: 100%;
+  }
+  .app .architectures .familyPicker {
+    margin-top: 16px;
+    padding-bottom: 16px;
+  }
+  .app .modelShelf {
+    margin-top: 20px;
+  }
+  .app .shelfFocus > p {
+    display: none;
+  }
+  .app .modelShelf .modelPick {
+    padding: 14px 0;
+    border-radius: 0;
+    border-top-color: var(--border);
+    background: transparent;
+  }
+  .app .modelPick[data-preview='true'] {
+    border-color: transparent;
+    border-top-color: var(--border);
+  }
+  .app .modelReader .guideTabs {
+    padding: 0 6px;
+  }
+  .app .modelReader .guideTabs button {
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 13px;
+    padding: 10px 2px;
+  }
+}
+@media (max-width: 620px) {
+  .modelUtility .back span {
+    display: none;
+  }
+  .app .modelUtility .studyShortcuts {
+    gap: 12px;
+  }
+  .app .modelUtility .back,
+  .app .modelUtility .studyShortcuts button {
+    font-size: 13px;
+  }
+  .app .modelReader .chapterHead {
+    margin: 16px 0;
+  }
+  .app .modelReader .guideTabs button {
+    flex-direction: row;
+    flex: 1 1 0;
+    min-height: 48px;
+  }
+  .app .modelReader .guideTabs button[aria-pressed='true'] {
+    flex: 1 1 auto;
+  }
+  .app .modelReader .guideTabs button[aria-pressed='false'] b {
+    display: none;
+  }
+  .app .modelReader .guideTabs button span {
+    font-size: 13px;
+    line-height: 25px;
+    flex-basis: 25px;
+  }
+  .app .modelReader .gruRecall .gruButtons {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .app .modelReader :is(.guideDetail, .guideNote) > p,
+  .app .modelReader .gruRecall > p {
+    font-size: 16px;
+  }
+  .app .modelReader .guideNav button {
+    font-size: 14px;
+  }
+  .app .modelReader .guideNav button:last-child {
+    padding-inline: 12px;
+    min-height: calc(2lh + 20px);
+  }
+  .app .modelReader .guideQuestion {
+    margin: 15px 12px 6px;
+  }
+  .app .modelReader > .modelViewer {
+    margin: 0 -5px 28px;
+  }
+}
+@media (max-width: 380px) {
+  .app .modelUtility .studyShortcuts svg {
+    display: none;
+  }
+  .app .modelReader .guideTabs button {
+    font-size: 12px;
+    gap: 4px;
+  }
+}

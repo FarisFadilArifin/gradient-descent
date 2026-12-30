@@ -1,0 +1,75 @@
+.studio.axHome .experimentCover:not(.courseWelcome) h2 {
+  display: block;
+  font: 580 clamp(34px, 3.5vw, 52px)/1.08 var(--display);
+  letter-spacing: -0.047em;
+  margin: 16px 0;
+  text-wrap: balance;
+}
+.studio.axHome .experimentCover h2 em {
+  font: italic 400 1.2em/1 var(--serif);
+  letter-spacing: -0.02em;
+  word-spacing: 0.05em;
+}
+.studio.axHome .courseWelcome {
+  gap: 4%;
+  grid-template-columns: 42% 54%;
+  padding: clamp(42px, 5vw, 74px) 0;
+}
+.courseWelcome .introAgain {
+  display: inline-block;
+  margin: 18px 0 0 20px;
+  color: var(--deep);
+  font: 550 14px var(--display);
+}
+.welcomePlot {
+  min-width: 0;
+}
+.welcomePlot figure {
+  margin: 0;
+}
+.welcomePlot .plotSheet {
+  box-shadow:
+    0 18px 52px #16397812,
+    0 3px 8px #173b7509;
+  border-radius: 20px;
+  background: var(--bg);
+}
+.welcomePlot .spatialView canvas,
+.practiceModel .spatialView canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.welcomePlot figcaption {
+  margin: 16px 0 0;
+  text-align: center;
+  color: var(--muted);
+  font: 480 14px/1.5 var(--display);
+}
+.welcomePlot button {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  color: var(--ink);
+}
+.welcomePlot .plotControls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 20px;
+  padding: 12px 5px;
+}
+@media (max-width: 860px) {
+  .studio.axHome .courseWelcome {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 34px 0;
+  }
+  .studio.axHome .courseWelcome h1 {
+    font-size: clamp(40px, 8.5vw, 58px);
+    max-width: 620px;
+  }
+  .welcomePlot .plotControls button {
+    font-size: 13px;
+  }
+}

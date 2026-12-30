@@ -1,0 +1,72 @@
+.app .practiceLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: center;
+  margin: 24px 0;
+  padding: 10px 14px;
+  background: var(--side);
+  border-radius: 7px;
+  font: 550 15px/1.35 var(--display);
+}
+.app .practiceLinks strong {
+  padding: 0 12px 0 8px;
+  font-weight: 640;
+  color: var(--ink);
+}
+.app .practiceLinks a {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 7px 8px;
+  border-radius: 5px;
+  color: var(--deep);
+  text-decoration: none;
+  transform: none;
+  transition: none;
+}
+.app .practiceLinks a svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+.app .practiceLinks a:hover,
+.app .practiceLinks a[aria-current] {
+  background: var(--paper);
+  box-shadow: 0 0 0 1px var(--border);
+}
+.app .practiceLinks a[aria-current] {
+  color: var(--accent);
+}
+@media (max-width: 920px) {
+  .app .practiceLinks {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    padding: 8px;
+    font-size: 14px;
+  }
+  .app .practiceLinks strong {
+    grid-column: 1/-1;
+    padding-top: 4px;
+  }
+  .app .practiceLinks a {
+    justify-content: flex-start;
+    padding: 7px;
+  }
+}
+@media (max-width: 420px) {
+  .app .practiceLinks a {
+    gap: 5px;
+    padding: 6px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 370px) {
+  .app .practiceLinks a svg {
+    display: none;
+  }
+}

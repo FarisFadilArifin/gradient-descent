@@ -1,0 +1,382 @@
+.app .cwPrediction,
+.app .cwPrediction label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font: 530 15px/1.4 var(--display);
+}
+.app .cwPrediction {
+  margin: 0 0 16px;
+  justify-content: space-between;
+}
+.app .cwPrediction > span {
+  color: var(--muted);
+  font-weight: 440;
+  font-size: 14px;
+}
+.app .cwPrediction input {
+  background: var(--bg);
+  border: 1px solid color-mix(in srgb, var(--muted) 50%, var(--bg));
+  border-radius: 8px;
+  padding: 8px 10px;
+  width: 115px;
+  font: 450 16px/1.5 var(--display);
+  color: var(--ink);
+}
+.app .cwPrediction input:focus-visible {
+  outline: 2px solid var(--deep);
+  outline-offset: 2px;
+}
+@container (max-width:560px) {
+  .app .cwPrediction label {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+.codeWalk {
+  --cw-blue: var(--deep);
+  --cw-teal: #00836a;
+  --cw-orange: #c64a13;
+  --cw-grid: #dce5f3;
+  --cw-pale: #dceaff;
+  --cw-on: #fff;
+  margin: 36px auto 32px;
+  scroll-margin-top: 90px;
+  container-type: inline-size;
+  font: 450 16px/1.5 var(--display);
+  color: var(--ink);
+}
+.dark .codeWalk {
+  --cw-teal: #5ce0bf;
+  --cw-orange: #ffa77d;
+  --cw-grid: #344358;
+  --cw-pale: #223966;
+  --cw-on: #0f1a2d;
+}
+.codeWalk .cwKicker,
+.codeWalk .cwSettings,
+.codeWalk .cwSettings > div,
+.codeWalk .cwToolbar,
+.codeWalk .cwOutput,
+.codeWalk .cwControls,
+.codeWalk button,
+.codeWalk .cwToolbar a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.codeWalk .cwKicker {
+  color: var(--deep);
+  font: 600 14px/1.4 var(--display);
+}
+.app .chapterPage .codeWalk h2 {
+  font: 630 clamp(21px, 3.6cqi, 28px)/1.22 var(--display);
+  letter-spacing: -0.035em;
+  margin: 6px 0 18px;
+  text-wrap: balance;
+}
+.codeWalk button,
+.codeWalk .cwToolbar a {
+  justify-content: center;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  color: inherit;
+  font: 560 14px/1.4 var(--display);
+}
+.codeWalk button:focus-visible,
+.codeWalk .cwToolbar a:focus-visible {
+  outline: 2px solid var(--deep);
+  outline-offset: 2px;
+}
+.codeWalk .cwSettings {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+  color: var(--readingInk);
+  font-size: 15px;
+  font-weight: 540;
+}
+.codeWalk .cwSettings > div {
+  background: var(--side);
+  padding: 4px;
+  border-radius: 10px;
+  gap: 2px;
+}
+.codeWalk .cwSettings button {
+  flex: 1;
+  min-width: 80px;
+  white-space: nowrap;
+  transition: none;
+  padding: 7px 14px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.codeWalk .cwSettings button[aria-pressed='true'] {
+  background: var(--bg);
+  box-shadow: 0 1px 4px #0b306d24;
+  color: var(--deep);
+}
+.codeWalk .cwSettings button:hover {
+  color: var(--deep);
+}
+.cwBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px var(--border);
+}
+.cwProgram {
+  container-type: inline-size;
+  background: #101c34;
+  color: #e7efff;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.cwToolbar {
+  padding: 8px 14px 8px 18px;
+  border-bottom: 1px solid #26344d;
+  font-size: 14px;
+  font-weight: 500;
+}
+.app .cwToolbar a {
+  margin-left: auto;
+  width: 36px;
+  height: 36px;
+  color: #d6d7d0;
+}
+.cwToolbar a:hover {
+  background: #444640;
+}
+.codeWalk .cwRun {
+  background: #235bea;
+  color: #fff;
+  min-height: 35px;
+  width: 80px;
+  gap: 6px;
+}
+.codeWalk .cwRun:hover,
+.codeWalk .cwNext:hover {
+  background: #1949c4;
+}
+.cwLines {
+  margin-block: auto;
+  padding: 10px 0;
+}
+.cwLines button {
+  width: 100%;
+  justify-content: flex-start;
+  min-height: 37px;
+  padding: 5px 6px 5px 0;
+  text-align: left;
+  transition: none;
+  border-left: 3px solid transparent;
+  border-radius: 0;
+  gap: 12px;
+}
+.cwLines button:hover {
+  background: #1e2e49;
+}
+.cwLines button[aria-pressed='true'] {
+  background: #203f73;
+  border-left-color: #69beff;
+}
+.codeWalk .cwProgram :is(button, a):focus-visible {
+  outline-color: #ff916b;
+  outline-offset: -3px;
+}
+.cwLines button > span {
+  width: 27px;
+  text-align: right;
+  flex: none;
+  color: #b5b6ad;
+  font: 500 13px var(--mono);
+}
+.cwLines button[aria-pressed='true'] > span {
+  color: white;
+}
+.app .codeWalk .cwLines code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: none;
+  padding: 0;
+  color: #f6f6f0;
+  font: 500 clamp(11px, 3.95cqi, 15px)/1.5 var(--mono);
+  letter-spacing: 0;
+}
+.cwLines [data-token='string'] {
+  color: #84eed3;
+}
+.cwLines [data-token='number'] {
+  color: #ffcb8d;
+}
+.cwLines [data-token='keyword'] {
+  color: #ffa888;
+}
+.cwLines [data-token='function'] {
+  color: #8fdaff;
+}
+.cwOutput {
+  color: #94e9de;
+  background: #0b1529;
+  border-top: 1px solid #26344d;
+  padding: 12px 18px;
+  white-space: pre;
+  font: 500 14px/1.4 var(--mono);
+}
+.cwScene {
+  background:
+    radial-gradient(var(--cw-grid) 0.8px, transparent 1px) center / 14px 14px,
+    var(--side);
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  justify-items: center;
+  align-items: center;
+  padding: 10px 14px 21px;
+  gap: 6px;
+}
+.app .codeWalk .cwDrawing {
+  width: 100%;
+  height: auto;
+  max-width: 370px;
+  display: block;
+  text-anchor: middle;
+  fill: var(--ink);
+  font: 580 14px var(--display);
+  font-variant-numeric: tabular-nums;
+}
+.cwValue {
+  color: var(--deep);
+  font: 600 15px/1.4 var(--mono);
+  background: var(--bg);
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  letter-spacing: 0;
+}
+.cwControls {
+  margin-top: 18px;
+}
+.cwControls strong {
+  font: 630 16px var(--display);
+  font-variant-numeric: tabular-nums;
+  margin-right: auto;
+}
+.cwControls strong span {
+  color: var(--muted);
+  font-weight: 470;
+}
+.cwControls button {
+  height: 40px;
+  width: 42px;
+  border: 1px solid var(--border);
+  color: var(--deep);
+}
+.cwControls button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.cwControls button:enabled:hover {
+  background: var(--soft);
+}
+.cwControls .cwNext {
+  background: #1655ed;
+  color: #fff;
+  width: 122px;
+  border: none;
+}
+.cwControls .cwNext:enabled:hover {
+  background: #1949c4;
+}
+.cwNote {
+  color: var(--readingInk);
+  margin-top: 10px;
+  line-height: 1.6;
+}
+.cwNote .sizedText {
+  align-items: start;
+}
+.cwOutput[title] {
+  color: #ffcb8d;
+  white-space: normal;
+}
+@media (max-width: 680px) {
+  .codeWalk {
+    scroll-margin-top: 74px;
+  }
+}
+@container (max-width: 615px) {
+  .codeWalk .cwKicker {
+    display: none;
+  }
+  .app .chapterPage .codeWalk h2 {
+    margin: 0 0 10px;
+  }
+  .cwBody {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .codeWalk .cwSettings {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(180px, 65%);
+    font-size: 14px;
+    line-height: 1.3;
+    margin-bottom: 10px;
+  }
+  .codeWalk .cwSettings button {
+    min-width: 0;
+    padding: 8px 2px;
+    font-size: 13px;
+  }
+  .cwScene {
+    padding: 2px 10px 8px;
+    gap: 0;
+  }
+  .app .codeWalk .cwDrawing {
+    max-width: 272px;
+  }
+  .cwValue {
+    font-size: 13px;
+    padding: 4px 10px;
+  }
+  .cwControls {
+    margin-top: 10px;
+  }
+  .cwControls .cwNext {
+    width: 104px;
+  }
+  .cwControls strong {
+    font-size: 14px;
+  }
+  .cwNote {
+    margin-top: 6px;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+}
+@container (max-width: 430px) {
+  .cwToolbar {
+    padding: 6px 10px 6px 12px;
+    font-size: 13px;
+  }
+  .cwOutput {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+  .cwLines {
+    padding-block: 5px;
+  }
+  .cwLines button {
+    min-height: 34px;
+    gap: 9px;
+    padding-block: 4px;
+  }
+  .cwLines button > span {
+    width: 20px;
+    font-size: 12px;
+  }
+}

@@ -1,0 +1,267 @@
+/* Replacing the scene can make the browser anchor the page to an incoming
+   canvas even though its outer frame has not moved. */
+.spatialStage,
+.modelViewer {
+  overflow-anchor: none;
+}
+.spatialStage {
+  --glass: var(--paper);
+  --sky: var(--bg);
+  --dust: color-mix(in srgb, var(--muted) 18%, transparent);
+  --shadow: #13141212;
+  --tone: var(--readingInk);
+  --electric: var(--deep);
+  position: relative;
+  isolation: isolate;
+  background: var(--bg);
+  font: 530 14px var(--display);
+  color: var(--ink);
+}
+.spatialView {
+  position: relative;
+}
+/* Both renderings size the same row, so the view switch stays under the pointer. */
+.spatialStage[data-comparable='true']:not(:fullscreen) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.spatialStage[data-comparable='true']:not(:fullscreen) > :is(.spatialView, .flatView) {
+  grid-area: 1 / 1 / 2 / -1;
+  align-self: center;
+  min-width: 0;
+}
+.spatialStage[data-comparable='true']:not(:fullscreen) > :is(.spatialView, .flatView)[hidden] {
+  display: flow-root;
+}
+.spatialStage > [inert],
+.stageSeek[inert] {
+  visibility: hidden;
+  pointer-events: none;
+}
+.spatialView:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(var(--dust) 0.9px, transparent 1px) center / 15px 15px;
+  mask-image: radial-gradient(ellipse at center, black 45%, transparent 80%);
+  z-index: -1;
+}
+.cinema .spatialStage [hidden] {
+  display: none;
+}
+.cinema .spatialView canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  outline-offset: -3px;
+}
+.spatialView canvas[data-pick='true'] {
+  cursor: crosshair;
+  touch-action: none;
+}
+.wingScanner .spatialStage,
+.sensorFlow .spatialStage {
+  margin: 10px -22px 0;
+}
+.wingScanner .flatView {
+  padding: 0 22px;
+}
+.sensorFlow .spatialStage {
+  margin-bottom: 16px;
+}
+.sensorFlow .flatView > svg {
+  width: 100%;
+  max-height: 300px;
+  text-anchor: middle;
+  display: block;
+  font-family: var(--display);
+}
+.spatialTools,
+.spatialTools > div,
+.spatialTools button,
+.spatialTools label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.spatialTools {
+  gap: 14px;
+  padding: 10px 10px 14px;
+  color: var(--tone);
+}
+.spatialTools > div {
+  border-radius: 20px;
+  padding: 3px;
+  gap: 2px;
+  background: var(--glass);
+  box-shadow:
+    0 2px 9px var(--shadow),
+    0 0 0 1px var(--shadow);
+}
+.spatialTools button {
+  border-radius: 20px;
+  gap: 5px;
+  padding: 6px 10px;
+  font: 600 12px var(--display);
+  color: var(--tone);
+}
+.spatialTools button:hover {
+  background: var(--side);
+  color: var(--electric);
+}
+.spatialTools button[aria-pressed='true'] {
+  color: var(--primary-text);
+  background: var(--deep);
+}
+.spatialTools label {
+  gap: 8px;
+}
+.spatialTools svg {
+  width: 16px;
+  height: 16px;
+}
+.spatialTools input[type='range'] {
+  margin: 0;
+  width: clamp(68px, 13vw, 128px);
+  cursor: ew-resize;
+  accent-color: var(--electric);
+}
+.spatialTools > button {
+  padding: 8px;
+  background: var(--glass);
+  box-shadow: 0 0 0 1px var(--shadow);
+}
+.spatialStage:fullscreen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+}
+.spatialStage:fullscreen :is(.spatialView, .flatView) {
+  width: min(100%, 186vh);
+}
+.spatialStage:fullscreen .flatView svg {
+  max-height: 75vh;
+}
+.cinema .animatedSheet.spatialSheet,
+.bookMode .workedSheet .cinema .animatedSheet.spatialSheet {
+  background: var(--bg);
+}
+.spatialSheet .flatView {
+  display: flow-root;
+}
+@media (max-width: 600px) {
+  .wingScanner .spatialStage,
+  .sensorFlow .spatialStage {
+    margin-inline: -12px;
+  }
+  .wingScanner .flatView {
+    padding-inline: 12px;
+  }
+  .spatialTools {
+    gap: 9px;
+    padding: 8px 4px;
+  }
+  .spatialTools button {
+    padding: 6px 8px;
+  }
+  .spatialTools label {
+    gap: 5px;
+  }
+  .spatialTools svg {
+    width: 15px;
+    height: 15px;
+  }
+  .sensorFlow .spatialStage {
+    margin-bottom: 10px;
+  }
+}
+
+.spatialStage [hidden] {
+  display: none;
+}
+.spatialStage .spatialView canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.plotSheet .flatView svg {
+  display: block;
+  width: 100%;
+}
+.trScene .spatialTools {
+  gap: 8px;
+}
+.trScene .spatialTools input[type='range'] {
+  width: clamp(56px, 6vw, 90px);
+}
+.spatialSheet
+  .flatView:has(.inkDiagram, .mapsCompare, .featureStack, .uPath, .squeezeView, .channelShelf) {
+  background: #101c32;
+  color: #f1f6ff;
+  padding-block: 1px 14px;
+}
+
+.spatialHint {
+  color: var(--tone);
+  text-align: center;
+  font: 470 13px/1.4 var(--display);
+  padding: 0 18px 5px;
+}
+.spatialStage:fullscreen .spatialView {
+  width: min(100%, calc((100dvh - 120px) * 1.87));
+}
+@media (max-width: 460px) {
+  .spatialHint {
+    font-size: 12px;
+  }
+  .spatialTools {
+    gap: 6px;
+  }
+  .spatialTools button {
+    padding: 6px;
+  }
+}
+@media (max-width: 540px) {
+  .spatialTools[data-sequence='true'] > div svg,
+  .spatialTools[data-sequence='true'] label svg {
+    display: none;
+  }
+  .spatialTools[data-sequence='true'] {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .spatialTools[data-sequence='true'] label {
+    flex: 1;
+    min-width: 52px;
+    max-width: 134px;
+  }
+  .spatialTools[data-sequence='true'] input[type='range'] {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+/* The alternate diagram is a measurement reference. Keep heat-map brightness,
+   bar lengths and marker positions fixed while comparing a worked step. */
+.spatialStage
+  .flatView
+  :is(
+    .rise,
+    .echo,
+    .heatTile,
+    .expandBar,
+    .litBlock,
+    .sparkLine,
+    .flowPulse,
+    .squeezeView b,
+    .featureStack .hot
+  ),
+.spatialStage .flatView .feed::after {
+  animation: none;
+}
+.cinema[data-paused='true'] .spatialStage .flatView *,
+.cinema[data-paused='true'] .spatialStage .flatView *::after {
+  animation-play-state: paused;
+}

@@ -1,0 +1,137 @@
+.vtVolume {
+  --vtNeutral: color-mix(in srgb, var(--muted) 36%, var(--paper));
+  container-type: inline-size;
+  font-family: var(--display);
+  color: var(--ink);
+  background: radial-gradient(
+    ellipse at 25% 60%,
+    color-mix(in srgb, var(--soft) 60%, transparent),
+    transparent 64%
+  );
+  border-bottom: 1px solid var(--border);
+}
+.vtInner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 47% 1fr;
+  align-items: center;
+  gap: 2%;
+  padding: 12px clamp(8px, 3cqi, 22px) 18px;
+}
+.volumeViewport > svg {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  display: block;
+  width: 100%;
+  max-width: 290px;
+  height: auto;
+  justify-self: center;
+}
+.volumeViewport > svg:active {
+  cursor: grabbing;
+}
+.volumeViewport > svg:focus-visible {
+  outline: 2px solid var(--deep);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+.volumeViewport {
+  min-width: 0;
+  display: grid;
+  justify-items: center;
+}
+.volumeViewport .cameraStrip > span {
+  display: none;
+}
+.vtLegend > div[role='group'] {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.vtLegend button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  justify-content: center;
+  padding: 7px 10px;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font: 570 13px/1.3 var(--display);
+  border-radius: 8px;
+}
+.vtLegend button:before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  background: var(--deep);
+}
+.vtLegend button:nth-child(2):before {
+  background: var(--secondDot);
+}
+.vtLegend button[aria-pressed='true'] {
+  background: var(--side);
+  border-color: var(--muted);
+  color: var(--ink);
+}
+.vtLegend button:hover {
+  border-color: var(--deep);
+}
+.vtReadout {
+  display: grid;
+  gap: 5px;
+  margin-top: 12px;
+}
+.vtReadout b {
+  font: 560 14px/1.4 var(--display);
+  color: var(--ink);
+}
+.vtReadout strong {
+  font: 650 clamp(17px, 3.4cqi, 22px)/1.2 var(--display);
+  color: var(--deep);
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+}
+.vtReadout span {
+  font: 430 14px/1.45 var(--display);
+  color: var(--muted);
+  text-wrap: pretty;
+}
+.vtPulse {
+  stroke-dasharray: 5 12;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .vtVolume[data-live='true'] .vtPulse {
+    animation: vtShow 1.65s linear infinite;
+  }
+  @keyframes vtShow {
+    to {
+      stroke-dashoffset: -34;
+    }
+  }
+}
+@container (max-width:500px) {
+  .vtInner {
+    grid-template-columns: 1fr;
+    gap: 5px;
+    padding: 5px 14px 15px;
+  }
+  .volumeViewport > svg {
+    max-width: 225px;
+  }
+  .vtLegend > div[role='group'] {
+    justify-content: center;
+  }
+  .vtLegend button {
+    padding: 8px 12px;
+  }
+  .vtReadout {
+    text-align: center;
+    gap: 3px;
+  }
+  .vtReadout span {
+    text-wrap: balance;
+  }
+}

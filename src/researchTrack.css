@@ -1,0 +1,376 @@
+.studio .researchEntry,
+.researchSave,
+.researchIndex .returnToCourse,
+.researchPreview > div:last-child,
+.researchReader .researchSave a,
+.researchReader button.recordExperiment {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.studio .researchEntry {
+  padding: 18px 0;
+  border-block: 1px solid var(--border);
+  color: var(--deep);
+  text-decoration: none;
+  margin: 22px 0;
+  font: 550 16px/1.45 var(--display);
+}
+.researchEntry span {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 440;
+  margin-left: 10px;
+}
+.researchEntry svg:last-child,
+.researchBack {
+  margin-left: auto;
+}
+.researchEntry:hover strong,
+.researchIndex a:not(.primary):hover,
+.researchReader .researchSave a:hover {
+  text-decoration: underline;
+}
+.studio .researchIndex {
+  max-width: 1110px;
+  margin: 28px auto 60px;
+  padding: 0 10px;
+}
+.researchIndex a:not(.primary),
+.researchReader .researchBack {
+  color: var(--deep);
+  text-decoration: none;
+  font: 550 14px/1.45 var(--display);
+}
+.researchIndex .returnToCourse {
+  width: fit-content;
+}
+.researchIntro,
+.experimentDirectory {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 6%;
+}
+.researchIntro {
+  align-items: center;
+  grid-template-columns: 0.92fr 1.08fr;
+  padding: 28px 0 48px;
+}
+.pairedStudy {
+  margin-bottom: 30px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  color: var(--ink);
+  background: var(--paper);
+}
+.pairedStudy summary {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  list-style: none;
+  cursor: pointer;
+  padding: 19px 22px;
+  font: 550 17px/1.35 var(--display);
+}
+.pairedStudy summary span {
+  color: var(--deep);
+  font-size: 14px;
+}
+.pairedStudy summary svg {
+  margin-left: auto;
+  flex-shrink: 0;
+  color: var(--deep);
+}
+.pairedStudy[open] summary svg {
+  transform: rotate(180deg);
+}
+.pairedStudy section {
+  max-width: 760px;
+  margin: auto;
+  padding: 0 22px 26px;
+  font: 440 16px/1.6 var(--display);
+}
+.pairedStudy fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  border: 0;
+  padding: 0;
+  min-width: 0;
+  margin: 18px 0;
+}
+.pairedStudy legend,
+.pairedStudy caption {
+  font-weight: 600;
+  text-align: left;
+  padding: 0 0 7px;
+}
+.pairedStudy button {
+  padding: 10px 14px;
+  border-radius: 10px;
+  font: 550 14px/1.4 var(--display);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  background: var(--paper);
+}
+.pairedStudy button[aria-pressed='true'] {
+  color: var(--deep);
+  background: var(--soft);
+  border-color: var(--deep);
+}
+.pairedStudy .revealStudy {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: var(--deep);
+  color: var(--paper);
+}
+.pairedStudy .revealStudy:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.pairedStudy .planResult {
+  background: var(--soft);
+  padding: 15px;
+  border-radius: 12px;
+}
+.pairedStudy table {
+  font-size: clamp(12px, 3.2vw, 16px);
+  text-align: right;
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+  border-collapse: collapse;
+}
+.pairedStudy th,
+.pairedStudy td {
+  padding: 9px 2px;
+  border-bottom: 1px solid var(--border);
+}
+.pairedStudy th:first-child {
+  text-align: left;
+}
+.pairedStudy .researchNote {
+  display: grid;
+  gap: 9px;
+  font-weight: 600;
+}
+.studySources {
+  display: flex;
+  align-items: center;
+  gap: 12px 18px;
+  flex-wrap: wrap;
+}
+.studySources a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+@media (max-width: 555px) {
+  .pairedStudy summary {
+    gap: 9px;
+    padding: 15px 12px;
+    font-size: 15px;
+  }
+  .pairedStudy summary span {
+    font-size: 12px;
+  }
+  .pairedStudy section {
+    padding: 0 12px 16px;
+  }
+  .pairedStudy button {
+    padding: 8px 12px;
+  }
+}
+.researchIntro .micro {
+  letter-spacing: 0.045em;
+  color: var(--deep);
+  font: 550 14px/1.6 var(--display);
+}
+.studio .researchIntro header {
+  border-bottom: 0;
+}
+.researchPrereq span {
+  color: var(--muted);
+  font-weight: 450;
+}
+.researchIntro h1 {
+  font: 650 clamp(40px, 4.7vw, 68px)/1.08 var(--display);
+  letter-spacing: -0.061em;
+  margin: 12px 0 16px;
+  color: var(--ink);
+}
+.researchIntro p {
+  font: 440 19px/1.6 var(--display);
+  color: var(--muted);
+  margin: 0 0 25px;
+}
+.studio .researchIntro a.primary {
+  background: var(--deep);
+  color: var(--paper);
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 21px;
+  font: 560 15px/1.3 var(--display);
+  text-decoration: none;
+}
+.researchPreview {
+  min-width: 0;
+  border-radius: 22px;
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 38px #1738650c;
+  overflow: hidden;
+  background: var(--paper);
+}
+.researchPreview > div:last-child {
+  padding: 10px 14px;
+  border-top: 1px solid var(--border);
+  justify-content: space-between;
+  text-align: center;
+}
+.researchPreview button {
+  color: var(--deep);
+  border: 0;
+  background: var(--soft);
+  padding: 9px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.researchPreview > div:last-child a {
+  flex: 1;
+  min-width: 0;
+  justify-content: center;
+  font-size: 16px;
+}
+.experimentDirectory article {
+  border-top: 1px solid var(--border);
+  padding: 26px 0;
+  display: flex;
+  gap: 20px;
+}
+.experimentDirectory article > span {
+  color: var(--deep);
+  font: 600 14px/1.45 var(--display);
+  font-variant-numeric: tabular-nums;
+}
+.experimentDirectory small {
+  color: var(--muted);
+  font: 470 14px/1.5 var(--display);
+}
+.experimentDirectory h2 {
+  margin: 5px 0;
+}
+.studio .experimentDirectory h2 a {
+  color: var(--ink);
+  font: 620 22px/1.3 var(--display);
+  letter-spacing: -0.032em;
+}
+.experimentDirectory h2 svg {
+  color: var(--deep);
+  margin-left: 9px;
+  vertical-align: middle;
+}
+.experimentDirectory p {
+  font: 440 16px/1.5 var(--display);
+  color: var(--muted);
+  margin: 8px 0 12px;
+}
+.researchReader .researchNote {
+  display: grid;
+  gap: 9px;
+  margin: 20px 0;
+  color: var(--ink);
+  font: 550 15px/1.5 var(--display);
+}
+.researchNote textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 13px 15px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 430 15px/1.55 var(--display);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  resize: vertical;
+}
+.researchReader .researchSave {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.researchReader .researchSave small {
+  color: var(--muted);
+  font: 440 13px/1.4 var(--display);
+}
+.researchReader button.recordExperiment,
+.researchReader .researchSave a {
+  font: 540 14px/1.45 var(--display);
+  text-decoration: none;
+  color: var(--deep);
+}
+.researchReader button.recordExperiment {
+  border: 0;
+  background: var(--soft);
+  margin: 14px 0;
+  padding: 11px 15px;
+  border-radius: 9px;
+}
+.recordedEvidence {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  font-size: 14px;
+}
+.recordedEvidence details {
+  grid-column: 1/-1;
+}
+.recordedEvidence pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--soft);
+  padding: 14px;
+  border-radius: 10px;
+}
+.researchReader .paperFormula {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.researchReader #challenge {
+  scroll-margin-top: 100px;
+}
+@media (max-width: 780px) {
+  .researchIntro,
+  .experimentDirectory {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .researchIntro {
+    gap: 26px;
+  }
+  .researchIntro p {
+    font-size: 17px;
+  }
+  .studio .researchEntry {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 6px 10px;
+  }
+  .researchEntry span {
+    grid-area: 2/2;
+    margin-left: 0;
+  }
+  .researchReader .researchBack {
+    font-size: 12px;
+  }
+  .recordedEvidence {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .experimentDirectory article {
+    gap: 14px;
+  }
+}
+@media (max-width: 375px) {
+  .researchReader .trailChapter {
+    display: none;
+  }
+}

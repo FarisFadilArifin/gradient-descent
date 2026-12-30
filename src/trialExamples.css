@@ -1,0 +1,109 @@
+.datasetExample {
+  margin: 16px 0;
+  background: var(--side);
+  padding: 16px 18px;
+  border-radius: 14px;
+  color: var(--ink);
+  font: 510 15px/1.55 var(--display);
+}
+.datasetExample a {
+  color: var(--deep);
+  text-decoration: none;
+}
+.datasetExample small,
+.forecastExample small,
+.examplePictures span {
+  display: block;
+  font: 450 14px/1.52 var(--display);
+  color: var(--muted);
+  margin-top: 4px;
+}
+.datasetExample > strong {
+  display: block;
+  margin-top: 8px;
+}
+.datasetExample small b {
+  color: var(--ink);
+}
+.samplePhrase {
+  margin: 13px 0 6px;
+  font-size: 19px;
+  line-height: 1.5;
+}
+.examplePictures {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin: 12px 0;
+  text-align: center;
+}
+.examplePictures svg {
+  display: block;
+  width: 100%;
+  max-width: 103px;
+  margin: auto;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+.examplePictures span {
+  color: var(--deep);
+  font-size: 13px;
+}
+.trialGraph svg {
+  display: block;
+  max-width: 400px;
+  width: 100%;
+  margin: 10px auto;
+}
+.trialGraph svg g,
+.forecastExample svg {
+  cursor: pointer;
+}
+.trialGraph select {
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  padding: 4px;
+  font-size: 15px;
+}
+.waveExample,
+.forecastExample svg {
+  display: block;
+  width: 100%;
+  margin: 12px 0;
+}
+.forecastExample {
+  margin: 14px auto 12px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.forecastKeys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 14px;
+  margin: 9px 0;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.forecastKeys span:nth-child(2) {
+  color: var(--deep);
+}
+.forecastKeys span:nth-child(3) {
+  color: var(--muted);
+}
+@media (max-width: 500px) {
+  .datasetExample {
+    padding: 12px;
+  }
+  .forecastKeys {
+    gap: 8px;
+    justify-content: space-between;
+    font-size: 13px;
+  }
+  .forecastKeys b {
+    display: block;
+  }
+  .examplePictures span {
+    font-size: 12px;
+  }
+}

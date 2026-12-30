@@ -1,0 +1,146 @@
+{
+  "id": "transformer",
+  "torch": "2.16.0+cpu",
+  "sklearn": "1.10.0",
+  "files": [
+    "text_lab.py",
+    "text_data.json"
+  ],
+  "runs": [
+    {
+      "seed": 7,
+      "params": 18170,
+      "before": 0.6940451264381409,
+      "after": 0.10203365236520767,
+      "test": 0.2852688133716583,
+      "rows": [
+        [
+          0.25,
+          0.19011300802230835,
+          0.04992034658789635
+        ],
+        [
+          0.5,
+          0.2123490571975708,
+          0.060432374477386475
+        ],
+        [
+          1,
+          0.18205735087394714,
+          0.0730317234992981
+        ],
+        [
+          2,
+          0.12627416849136353,
+          0.07181297987699509
+        ],
+        [
+          4,
+          0.07515265047550201,
+          0.054794538766145706
+        ],
+        [
+          8,
+          0.040413521230220795,
+          0.03500396013259888
+        ]
+      ],
+      "answer": "Original order",
+      "accuracy": 0.8856858611106873
+    },
+    {
+      "seed": 17,
+      "params": 18170,
+      "before": 0.6974052786827087,
+      "after": 0.09980602562427521,
+      "test": 0.34323015809059143,
+      "rows": [
+        [
+          0.25,
+          0.20009683072566986,
+          0.0529470294713974
+        ],
+        [
+          0.5,
+          0.2063688486814499,
+          0.06474468857049942
+        ],
+        [
+          1,
+          0.16543632745742798,
+          0.07412935793399811
+        ],
+        [
+          2,
+          0.10914214700460434,
+          0.06722083687782288
+        ],
+        [
+          4,
+          0.06257130950689316,
+          0.048511914908885956
+        ],
+        [
+          8,
+          0.03349694609642029,
+          0.02961159497499466
+        ]
+      ],
+      "answer": "Original order",
+      "accuracy": 0.8518886566162109
+    },
+    {
+      "seed": 37,
+      "params": 18170,
+      "before": 0.6966716051101685,
+      "after": 0.08584323525428772,
+      "test": 0.35494840145111084,
+      "rows": [
+        [
+          0.25,
+          0.1863730102777481,
+          0.049701087176799774
+        ],
+        [
+          0.5,
+          0.21467049419879913,
+          0.0595654621720314
+        ],
+        [
+          1,
+          0.20158015191555023,
+          0.07192498445510864
+        ],
+        [
+          2,
+          0.14756421744823456,
+          0.0759502574801445
+        ],
+        [
+          4,
+          0.08937893062829971,
+          0.06271513551473618
+        ],
+        [
+          8,
+          0.04789218306541443,
+          0.041412003338336945
+        ]
+      ],
+      "answer": "Original order",
+      "accuracy": 0.877733588218689
+    }
+  ],
+  "train": 2817,
+  "heldOut": 503,
+  "dataset": "Alice’s Adventures in Wonderland · Lewis Carroll (1865)",
+  "source": "https://www.gutenberg.org/ebooks/11",
+  "unit": "eight-word passages",
+  "objective": "Cross-entropy for distinguishing an eight-word passage from its reversal.",
+  "split": "Chapters 1–10 for training, 11–12 held out. Passages do not overlap or cross chapter boundaries. The 511 most frequent training words have their own IDs. Other words (20.4% of held-out positions) share an unknown ID and are never word targets. One all-unknown training passage has no direction and is excluded.",
+  "training": "AdamW, six epochs, batches of up to 128 passages. The example is the first held-out passage with eight distinct known words.",
+  "textSample": {
+    "prompt": "of this so she began looking at everything",
+    "target": "Original order"
+  }
+}

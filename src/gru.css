@@ -1,0 +1,74 @@
+.gruInputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr 32px;
+  align-items: center;
+  gap: 20px;
+  font-size: 15px;
+}
+.gruInputs strong {
+  color: var(--deep);
+  float: right;
+}
+.gruInputs button,
+.gruButtons button {
+  color: var(--deep);
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  padding: 6px 9px;
+  font-size: 14px;
+}
+.gruButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 20px 0;
+}
+.gruButtons button[aria-pressed='true'] {
+  background: var(--deep);
+  color: var(--bg);
+}
+.gruMath > div {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.gruMath > div > div {
+  color: var(--muted);
+  font-size: 15px;
+}
+.gruMath summary,
+.gruMath a {
+  color: var(--deep);
+  cursor: pointer;
+}
+.gruViewer > .guideNav {
+  margin: 0 16px;
+  border-top: none;
+}
+.gruViewer .modelNumbers {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.gruViewer .modelNumbers > div:not(:first-child) {
+  border-left: 1px solid var(--border);
+  padding-left: 10px;
+}
+.app .modelSettings .modelScope {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0 0 10px;
+}
+@media (max-width: 530px) {
+  .gruInputs {
+    grid-template-columns: 1fr 38px;
+    gap: 12px;
+  }
+  .gruInputs button {
+    grid-column: 2;
+    grid-row: 1/3;
+  }
+  .gruViewer .modelNumbers span {
+    font-size: 12px;
+  }
+  .gruViewer .modelNumbers b {
+    font-size: 17px;
+  }
+}

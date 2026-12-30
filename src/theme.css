@@ -1,0 +1,394 @@
+.app.studio.journal {
+  --bg: #f8f8f5;
+  --ink: #191a18;
+  --paper: #fffffd;
+  --side: #efefeb;
+  --muted: #61625d;
+  --border: #d7d8d1;
+  --readingInk: #40413d;
+  --accent: #b73611;
+  --signal: #e94315;
+  --deep: #232421;
+  --soft: #e9eae4;
+  --grid: #dedfd8;
+  --primary-text: white;
+  --serif: 'Instrument Serif', Georgia, serif;
+}
+.app.studio.journal.dark {
+  --bg: #171816;
+  --ink: #f6f6f0;
+  --paper: #20211f;
+  --side: #272825;
+  --muted: #b8b9b1;
+  --border: #40413d;
+  --readingInk: #d6d7d0;
+  --accent: #ff916b;
+  --signal: #ff7040;
+  --deep: #edeee8;
+  --soft: #343631;
+  --grid: #393b36;
+  --primary-text: #161714;
+}
+/* Shared navigation and surfaces */
+.app.studio.journal {
+  color-scheme: light;
+}
+.app.studio.journal.dark {
+  color-scheme: dark;
+}
+.app.studio.journal .topline {
+  background: var(--bg);
+  border-color: var(--border);
+}
+.app.studio.journal .topline .topbar {
+  width: min(90%, 1220px);
+  height: 74px;
+  gap: clamp(14px, 3.4vw, 58px);
+}
+.app.studio.journal .wordmark {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  white-space: nowrap;
+  color: var(--ink);
+  font: 680 22px/1 var(--display);
+  letter-spacing: -0.053em;
+  gap: 9px;
+}
+.app.studio.journal .topbar .wordmark svg {
+  width: 34px;
+  height: 34px;
+  flex: none;
+}
+.app.studio .topbar :is(.navigation, .readerNav) {
+  gap: clamp(15px, 1.85vw, 29px);
+}
+.app.studio .topbar :is(.navigation, .readerNav) > * {
+  font: 510 14px/1.3 var(--display);
+  color: var(--readingInk);
+  letter-spacing: -0.015em;
+  transition: color 0.15s;
+}
+.app.studio .topbar :is(.navigation, .readerNav) > :is(.active, :hover) {
+  color: var(--deep);
+}
+.app.studio .navigation .active:after {
+  background: var(--signal);
+  box-shadow: none;
+  height: 2px;
+}
+.app.studio .topbar .tools {
+  margin-left: auto;
+  gap: 12px;
+}
+.app.studio .topbar .tools .icon {
+  color: var(--readingInk);
+  border-radius: 100%;
+}
+.app .topbar .tools :is(.icon, .saveLesson, .quickfind, .journeyMenu):hover {
+  background-color: var(--soft);
+  color: var(--deep);
+}
+.app.studio .topbar .tools .courseProgress {
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  min-height: 40px;
+  padding: 0 16px 0 11px;
+  background: var(--paper);
+  gap: 8px;
+  color: var(--ink);
+}
+.app.studio .topbar .courseProgress:hover {
+  border-color: var(--deep);
+  color: var(--deep);
+}
+.app.studio .topbar .tools .courseProgress svg {
+  width: 21px;
+  height: 21px;
+}
+.app.studio .topbar .tools .courseProgress .track {
+  stroke: var(--border);
+}
+.app.studio .topbar .tools .courseProgress circle:not(.track) {
+  stroke: var(--signal);
+}
+@media (min-width: 1101px) {
+  .app.studio .topbar .quickfind {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--paper);
+    min-height: 40px;
+  }
+  .app.studio .topbar .quickfind kbd {
+    background: var(--bg);
+    border-color: var(--border);
+    margin-left: 12px;
+  }
+}
+@media (min-width: 941px) and (max-width: 1300px) {
+  .app.studio.journal .topline .topbar {
+    gap: 20px;
+    width: 94%;
+  }
+  .app.studio.journal .wordmark {
+    font-size: 20px;
+    gap: 7px;
+  }
+  .app.studio .topbar :is(.navigation, .readerNav) {
+    gap: 16px;
+  }
+  .app.studio .topbar .navigation > * {
+    font-size: 13.5px;
+  }
+  .app.studio .topbar .tools {
+    gap: 7px;
+  }
+}
+@media (max-width: 940px) {
+  .app.studio.journal .topline .topbar {
+    height: 64px;
+    gap: 5px;
+  }
+  .app.studio .topbar .tools {
+    gap: 5px;
+  }
+  .app.studio.journal .wordmark {
+    font-size: 20px;
+    gap: 7px;
+  }
+  .app.studio.journal .topbar .wordmark svg {
+    width: 31px;
+    height: 31px;
+  }
+  .app.studio .topbar .tools .courseProgress {
+    padding: 0 10px;
+    min-height: 36px;
+  }
+}
+@media (max-width: 520px) {
+  .app.studio.journal .wordmark {
+    font-size: 16px;
+    line-height: 0.98;
+    letter-spacing: -0.04em;
+  }
+  .wordmark span span {
+    display: block;
+  }
+}
+@media (max-width: 460px) {
+  .app.studio .topbar .tools {
+    gap: 2px;
+  }
+  .app.studio .topbar .tools .courseProgress {
+    padding: 0 8px;
+    font-size: 12px;
+  }
+}
+.app.studio .axLabel {
+  font: 600 12px/1.4 var(--display);
+  letter-spacing: 0.12em;
+  color: var(--deep);
+}
+.app.studio :is(.kicker, .micro) {
+  letter-spacing: 0.095em;
+}
+.app.studio .primary {
+  background: var(--deep);
+  color: var(--primary-text);
+  border-radius: 10px;
+  box-shadow: none;
+}
+.app.studio .primary:enabled:hover,
+.app.studio a.primary:hover {
+  background: color-mix(in srgb, var(--deep) 80%, var(--bg));
+}
+.app :is(button, a, summary):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.app.studio dialog {
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--paper);
+  box-shadow: 0 22px 80px #12131035;
+}
+.app.studio dialog::backdrop {
+  background: #13141168;
+  backdrop-filter: blur(5px);
+}
+.app .shelfTabs button[aria-pressed='true'],
+.app .saveLesson[aria-pressed='true'] {
+  color: var(--deep);
+}
+.app .studyShelf progress {
+  accent-color: var(--deep);
+}
+.app .studyShelf .reviewAction {
+  background: var(--deep);
+  color: var(--primary-text);
+}
+
+/* Overview */
+.app.studio.axHome .bodycontent {
+  width: min(90%, 1220px);
+}
+.app.studio.axHome .frontHeading h2,
+.app.studio.axHome .seriesHeading h2 {
+  font: 590 clamp(24px, 2.35vw, 34px)/1.2 var(--display);
+  letter-spacing: -0.05em;
+}
+.app.studio.axHome .pathSection {
+  padding: 32px 0 40px;
+}
+.app.studio.axHome .frontHeading {
+  margin-bottom: 22px;
+}
+.app.studio.axHome .frontHeading a {
+  color: var(--deep);
+  font: 550 14px var(--display);
+  letter-spacing: -0.01em;
+}
+.app.studio.axHome .frontHeading a:hover {
+  text-decoration: underline;
+}
+.app.studio.axHome .pathCards {
+  gap: 18px;
+}
+.app .pathCards a {
+  padding: 40px 0 13px;
+  border-color: var(--border);
+  border-radius: 6px;
+  background: var(--paper);
+  box-shadow: none;
+  transition: border-color 0.18s;
+}
+.app .pathCards a:hover {
+  border-color: var(--ink);
+}
+.app .pathCards a:hover > svg.lucide {
+  color: var(--accent);
+}
+.app .pathCards .pathIndex {
+  left: 20px;
+  top: 18px;
+  font: 560 11px/1.4 var(--mono);
+  color: var(--muted);
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+.app .pathCards a > svg.lucide {
+  top: 14px;
+  right: 16px;
+  width: 21px;
+  height: 21px;
+  color: var(--color);
+}
+.app .pathCards .pathArt {
+  margin-top: 14px;
+}
+.app .pathCards h3 {
+  margin: 6px 20px;
+  font: 600 clamp(18px, 1.65vw, 23px)/1.25 var(--display);
+  letter-spacing: -0.039em;
+}
+.app .pathCards span {
+  font-size: 14px;
+  gap: 8px;
+  margin: 0 20px;
+  color: var(--readingInk);
+}
+.app .pathCards i {
+  background: var(--muted);
+}
+.app .seriesPath a {
+  border-radius: 7px;
+}
+.app .seriesPath a[data-next='true'] {
+  background: var(--paper);
+  border-color: color-mix(in srgb, var(--deep) 55%, var(--border));
+}
+.app .seriesPath a[data-next='true'] .seriesIcon {
+  background: var(--deep);
+  color: var(--primary-text);
+  box-shadow: none;
+}
+.app .seriesIcon {
+  border-radius: 6px;
+}
+.app .seriesPath small {
+  font-size: 13px;
+}
+@media (max-width: 1000px) {
+  .app.studio.axHome .pathCards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .app .pathCards .pathArt {
+    width: min(95%, 290px);
+    margin-inline: auto;
+  }
+}
+@media (max-width: 600px) {
+  .app.studio.axHome .pathSection {
+    padding: 24px 0 28px;
+  }
+  .app.studio.axHome .frontHeading {
+    margin-bottom: 16px;
+  }
+  .app.studio.axHome .frontHeading a {
+    font-size: 13px;
+  }
+  .app.studio.axHome .pathCards {
+    gap: 10px;
+  }
+  .app .pathCards a {
+    border-radius: 5px;
+    padding: 30px 0 8px;
+  }
+  .app .pathCards a > svg.lucide {
+    width: 16px;
+    height: 16px;
+    top: 10px;
+    right: 10px;
+  }
+  .app .pathCards .pathIndex {
+    top: 11px;
+    left: 12px;
+    font-size: 10px;
+  }
+  .app .pathCards .pathArt {
+    margin-top: 12px;
+  }
+  .app .pathCards h3 {
+    margin: 4px 12px;
+    font-size: clamp(15px, 4.3vw, 20px);
+  }
+  .app .pathCards span {
+    font-size: 12px;
+    gap: 5px;
+    flex-wrap: wrap;
+    margin-inline: 12px;
+  }
+  .app .seriesPath small {
+    font-size: 12px;
+  }
+  .app .axLabel svg {
+    width: 20px;
+  }
+  .app.studio .axLabel {
+    font-size: 11px;
+  }
+}
+@media (max-width: 390px) {
+  .app .pathCards span {
+    gap: 4px;
+    font-size: 11px;
+  }
+  .app .pathCards span i {
+    margin-inline: 0;
+    display: inline-block;
+  }
+  .app.studio.axHome .frontHeading a {
+    font-size: 12px;
+  }
+}

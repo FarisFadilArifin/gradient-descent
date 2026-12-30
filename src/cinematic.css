@@ -1,0 +1,584 @@
+/* Direct manipulation of an image and its feature map */
+.wingScanner .patchToCode {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  margin-top: 12px;
+  font: 560 14px var(--display);
+  color: var(--figure-blue);
+}
+.wingScanner .patchToCode:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+.wingScanner .patchCode {
+  background: none;
+  padding: 0;
+  border: 0;
+  margin-bottom: 16px;
+}
+.wingScanner .patchCode summary {
+  color: var(--muted);
+  font: 520 14px/1.5 var(--display);
+}
+.wingScanner .patchCode p {
+  margin: 12px 0;
+  color: var(--ink);
+}
+.wingScanner .patchCode .codeStudy {
+  margin: 14px 0;
+}
+.wingScanner .patchCode[hidden] {
+  display: none;
+}
+.wingScanner,
+.sensorFlow,
+.frameNav,
+.sceneFocus,
+.inlineAdjust {
+  --figure-blue: #215bff;
+  --figure-teal: #008878;
+  color: var(--ink);
+  font: 450 15px/1.45 var(--display);
+  background: var(--bg);
+}
+.dark :is(.wingScanner, .sensorFlow, .frameNav, .sceneFocus, .inlineAdjust) {
+  --figure-blue: #8bb1ff;
+  --figure-teal: #59e0cb;
+}
+.wingScanner {
+  padding: 20px 22px 0;
+}
+.scanTools,
+.scanTools > div,
+.scanTools button,
+.scanTip,
+.scanMath,
+.scanLabel,
+.sensorInputs,
+.sensorInputs span,
+.sensorCompare,
+.sensorCompare > div,
+.frameNav,
+.frameLabels,
+.frameNav button,
+.frameNext,
+.frameMath summary {
+  display: flex;
+  align-items: center;
+}
+.scanTools,
+.scanLabel,
+.sensorInputs,
+.sensorCompare,
+.frameNav {
+  justify-content: space-between;
+}
+.scanTools button,
+.sensorCompare button,
+.sensorInputs button,
+.frameNav button,
+.frameNext,
+.framePace {
+  color: var(--muted);
+  font: 530 13px/1.35 var(--display);
+  justify-content: center;
+  border-radius: 7px;
+  min-height: 34px;
+  padding: 6px 12px;
+  gap: 6px;
+}
+.scanTools button svg,
+.frameNav button svg,
+.sensorInputs button svg {
+  width: 16px;
+  height: 16px;
+}
+.scanTools > div:first-child,
+.sensorCompare > div {
+  gap: 2px;
+  border-radius: 9px;
+  padding: 3px;
+  background: var(--side);
+}
+.scanTools button[aria-pressed='true'],
+.sensorCompare button[aria-pressed='true'] {
+  background: var(--bg);
+  color: var(--figure-blue);
+  box-shadow: 0 1px 4px #142d5926;
+}
+.scanTools button:hover,
+.sensorInputs button:hover,
+.sensorCompare button:hover,
+.frameNav button:hover,
+.frameNext:hover,
+.framePace:hover {
+  color: var(--figure-blue);
+  background: var(--soft);
+}
+.scanPictures {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 18px;
+}
+.scanLabel {
+  font-size: 14px;
+  margin-bottom: 7px;
+}
+.scanLabel span,
+.scanTip {
+  color: var(--muted);
+  font: 450 12px var(--mono);
+}
+.scanPlane {
+  position: relative;
+  cursor: crosshair;
+  touch-action: none;
+  overflow: hidden;
+  border-radius: 8px;
+  outline-offset: 3px;
+  background: #0d1934;
+}
+.scanPlane canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.5;
+  height: auto;
+  image-rendering: pixelated;
+}
+.scanTarget,
+.scanRule,
+.scanFade {
+  position: absolute;
+  pointer-events: none;
+}
+.scanFade {
+  inset: 0;
+  background: #06102280;
+}
+.scanTarget {
+  border: 1.5px solid white;
+  min-width: 7px;
+  min-height: 7px;
+  transform: translate(-50%, -50%);
+  outline: 2px solid #185dff;
+  box-shadow:
+    0 0 0 3px #fff9,
+    0 2px 8px #061631b0;
+}
+.scanRule {
+  width: 100%;
+  height: 1px;
+  background: #b7e9ff99;
+}
+.scanTip {
+  font: 430 13px/1.4 var(--display);
+  gap: 7px;
+  padding: 12px 0 16px;
+}
+.scanTip svg {
+  flex: none;
+  color: var(--figure-blue);
+}
+.scanMath {
+  background: var(--side);
+  padding: 14px 16px 16px;
+  border-radius: 10px;
+  justify-content: space-evenly;
+  gap: 10px;
+}
+.scanMath > div {
+  text-align: center;
+  min-width: 0;
+}
+.scanMath > strong,
+.scanMath > svg {
+  color: var(--muted);
+  font: 500 24px var(--display);
+  margin-top: 21px;
+  width: 20px;
+}
+.scanMath span {
+  display: block;
+  color: var(--muted);
+  font: 500 13px var(--display);
+  margin-bottom: 8px;
+}
+.pixelGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+.pixelGrid b {
+  display: grid;
+  place-items: center;
+  width: clamp(25px, 5vw, 36px);
+  aspect-ratio: 1;
+  border-radius: 4px;
+  font: 560 13px var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.stencil b {
+  background: var(--bg);
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+.stencil b[data-sign='1'] {
+  background: #185aff;
+  color: white;
+  border-color: transparent;
+}
+.stencil b[data-sign='-1'] {
+  background: #047e75;
+  color: white;
+  border-color: transparent;
+}
+.scanAnswer {
+  width: 116px;
+}
+.scanAnswer b,
+.scanAnswer small {
+  display: block;
+  font-variant-numeric: tabular-nums;
+}
+.scanAnswer b {
+  color: var(--figure-blue);
+  font-size: 32px;
+  letter-spacing: -0.04em;
+}
+.scanAnswer small {
+  font: 470 13px var(--mono);
+  color: var(--muted);
+}
+.cinema .wingScanner .sceneExplain {
+  margin: 0;
+  border: 0;
+  min-height: 0;
+  padding: 16px 0 19px;
+}
+.cinema .wingScanner .sceneExplain p,
+.cinema .sceneFocus p {
+  margin: 0;
+  color: var(--ink);
+}
+.cinema .frameNav {
+  border-bottom: 1px solid var(--border);
+  gap: 12px;
+  padding: 0 16px;
+}
+.frameLabels {
+  flex: 1;
+  min-width: 0;
+  gap: 12px;
+  align-items: stretch;
+}
+.frameLabels button {
+  display: block;
+  color: var(--muted);
+  font-size: 14px;
+  flex: 1;
+  min-width: 0;
+  padding: 14px 2px;
+  overflow-wrap: anywhere;
+  position: relative;
+  border-radius: 0;
+}
+.frameLabels button[aria-current='step'] {
+  box-shadow: inset 0 -2px 0 var(--border);
+  color: var(--figure-blue);
+  font-weight: 640;
+}
+.frameLabels i {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 100%;
+  background: var(--figure-blue);
+  transform-origin: left;
+  animation: showProgress var(--time) linear;
+}
+@keyframes showProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.frameNav .framePause,
+.frameNext {
+  padding: 5px;
+  width: 34px;
+  flex: none;
+  border-radius: 50%;
+  color: var(--figure-blue);
+  background: var(--soft);
+}
+.cinema .sceneFocus {
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 14px;
+  align-items: center;
+  padding: 14px 22px;
+  border-top: 1px solid var(--border);
+  min-height: 0;
+}
+.frameNext svg {
+  width: 18px;
+}
+.cinema .sceneFocus .frameStack p[aria-hidden='false'] {
+  animation: captionIn 0.38s ease-out;
+}
+@keyframes captionIn {
+  from {
+    opacity: 0.3;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.cinema .frameMath {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--figure-blue);
+}
+.frameMath summary {
+  list-style: none;
+  color: inherit;
+  gap: 4px;
+  width: fit-content;
+  font: 540 13px/1.5 var(--display);
+  padding-block: 4px;
+}
+.frameMath summary::-webkit-details-marker {
+  display: none;
+}
+.cinema .frameMath p {
+  margin: 10px 0;
+  color: var(--muted);
+}
+.cinema .frameMath .equation {
+  color: var(--figure-blue);
+  padding: 12px;
+  background: var(--side);
+  border-radius: 8px;
+  font-size: 14px;
+}
+.framePace {
+  align-self: start;
+  font: 530 12px/1 var(--display);
+  padding: 5px;
+  min-height: 28px;
+}
+.inlineAdjust {
+  padding: 12px 22px;
+}
+.inlineAdjust .slider {
+  display: grid;
+  grid-template-columns: minmax(120px, 40%) 1fr;
+  align-items: center;
+  margin: 0;
+  gap: 16px;
+  font-size: 14px;
+}
+.inlineAdjust .slider output {
+  padding: 2px 6px;
+  color: var(--figure-blue);
+  background: var(--soft);
+  border: none;
+}
+.cinema .sensorFlow {
+  padding: 18px 22px 14px;
+}
+.sensorInputs,
+.sensorCompare {
+  gap: 10px;
+  font-size: 14px;
+}
+.sensorInputs span {
+  gap: 8px;
+}
+.sensorInputs b {
+  color: var(--figure-blue);
+}
+.sensorInputs input {
+  width: 50px;
+  padding: 4px;
+  font: 600 15px var(--display);
+  background: var(--bg);
+  color: var(--figure-teal);
+  text-align: center;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  appearance: textfield;
+}
+.sensorInputs input::-webkit-inner-spin-button {
+  appearance: none;
+}
+.sensorInputs button {
+  display: grid;
+  place-items: center;
+  background: var(--side);
+  padding: 5px;
+  width: 32px;
+}
+.sensorFlow > svg {
+  display: block;
+  width: 100%;
+  max-height: 300px;
+  margin: 9px auto 14px;
+  text-anchor: middle;
+  overflow: visible;
+  font-family: var(--display);
+}
+.sensorFlow svg rect,
+.sensorFlow svg line,
+.lessonDiagram rect,
+.lessonDiagram circle {
+  transition:
+    width 0.35s,
+    height 0.35s,
+    x 0.35s,
+    y 0.35s,
+    cx 0.35s,
+    cy 0.35s,
+    opacity 0.35s;
+}
+.flowPulse {
+  animation: travelPath 2.9s linear infinite;
+}
+@keyframes travelPath {
+  from {
+    stroke-dashoffset: 7;
+  }
+  to {
+    stroke-dashoffset: -93;
+  }
+}
+.cinema[data-paused='true'] .flowPulse {
+  animation-play-state: paused;
+}
+.sensorCompare strong {
+  font-weight: 500;
+  color: var(--muted);
+}
+.sensorCompare b {
+  font-size: 20px;
+  color: var(--figure-blue);
+  margin-left: 5px;
+}
+@media (max-width: 600px) {
+  .wingScanner {
+    padding: 12px 12px 0;
+  }
+  .scanTools button,
+  .sensorCompare button {
+    font-size: 12px;
+    padding: 6px 7px;
+    gap: 4px;
+  }
+  .scanPictures {
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .scanLabel,
+  .scanMath span {
+    font-size: 12px;
+  }
+  .scanLabel span,
+  .scanAnswer small {
+    font-size: 10px;
+  }
+  .scanMath {
+    padding: 10px 6px;
+    gap: 4px;
+    justify-content: space-evenly;
+  }
+  .scanMath > svg,
+  .scanMath > strong {
+    width: 14px;
+    flex: none;
+    font-size: 18px;
+  }
+  .pixelGrid b {
+    width: clamp(20px, 6.7vw, 32px);
+    font-size: clamp(9px, 2.7vw, 12px);
+    border-radius: 3px;
+  }
+  .scanAnswer {
+    width: 70px;
+  }
+  .scanAnswer b {
+    font-size: 21px;
+  }
+  .cinema .frameNav {
+    gap: 6px;
+    padding: 0 9px;
+  }
+  .frameLabels {
+    gap: 4px;
+  }
+  .frameLabels button {
+    font-size: 11.5px;
+    padding: 11px 1px;
+    line-height: 1.25;
+  }
+  .cinema .sceneFocus {
+    padding: 12px 14px;
+    gap: 5px;
+  }
+  .inlineAdjust {
+    padding: 10px 14px;
+  }
+  .inlineAdjust .slider {
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+  .cinema .sensorFlow {
+    padding: 12px;
+  }
+  .sensorInputs,
+  .sensorCompare {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .sensorInputs span {
+    gap: 4px;
+  }
+  .sensorInputs input {
+    width: 42px;
+  }
+  .sensorInputs button {
+    width: 26px;
+  }
+  .sensorCompare strong {
+    text-align: center;
+    font-size: 11px;
+  }
+  .sensorCompare b {
+    display: block;
+    margin: 0;
+  }
+  .sensorFlow > svg {
+    margin: 16px auto;
+  }
+  .sensorFlow > svg text[font-size='17'],
+  .sensorFlow > svg text[font-size='16'] {
+    font-size: 19px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flowPulse,
+  .frameLabels i,
+  .cinema .sceneFocus .frameStack p[aria-hidden='false'] {
+    animation: none;
+  }
+  .sensorFlow svg *,
+  .lessonDiagram * {
+    transition: none;
+  }
+}

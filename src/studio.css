@@ -1,0 +1,1106 @@
+.studio.journal {
+  --bg: #f7f8fe;
+  --ink: #161729;
+  --paper: white;
+  --side: #eeeefa;
+  --border: #daddeb;
+  --muted: #535873;
+  --grid: #e3e5f0;
+  --accent: #7054dc;
+  --deep: #613dce;
+  --soft: #ece7ff;
+  --blue: #3468c2;
+  --green: #18775d;
+  --softgreen: #ddf7ee;
+  --display: 'Inter Variable', sans-serif;
+  --primary-text: white;
+}
+.studio.journal.dark {
+  --bg: #090a10;
+  --ink: #f6f6fc;
+  --paper: #12141e;
+  --side: #1b1d2a;
+  --border: #282a38;
+  --muted: #a6a8bb;
+  --grid: #262837;
+  --accent: #a997ff;
+  --deep: #bbafff;
+  --soft: #2a2446;
+  --primary-text: #110e23;
+  --blue: #7bb8ff;
+  --green: #6ae2bc;
+  --softgreen: #193631;
+}
+.studio .shell {
+  width: min(88%, 1240px);
+}
+.studio .topbar {
+  height: 76px;
+  gap: clamp(36px, 5vw, 76px);
+}
+.studio .wordmark {
+  font: 670 23px/1 var(--display);
+  letter-spacing: -0.048em;
+  gap: 10px;
+}
+.studio.journal .wordmark img {
+  width: 35px;
+  height: 35px;
+  filter: none;
+}
+.studio .navigation {
+  gap: clamp(19px, 2.3vw, 37px);
+}
+.studio .navigation > * {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.018em;
+  white-space: nowrap;
+}
+.studio .navigation .active {
+  color: var(--deep);
+}
+.studio .navigation .active:after {
+  box-shadow: 0 -3px 14px #a78bfa66;
+}
+.studio .tools {
+  gap: 16px;
+}
+.studio .quickfind {
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--paper) 68%, transparent);
+  border-radius: 9px;
+  padding: 8px 10px 8px 12px;
+  gap: 8px;
+  color: var(--muted);
+}
+.studio .quickfind kbd {
+  font: 500 11px/1.2 var(--display);
+  padding: 2px 5px;
+  margin-left: 21px;
+  border-radius: 4px;
+}
+.studio .courseProgress {
+  padding-left: 17px;
+  font: 550 13px var(--display);
+}
+.studio .courseProgress svg {
+  width: 24px;
+}
+.studio .track {
+  stroke: color-mix(in srgb, var(--muted) 35%, transparent);
+}
+.studio .primary {
+  color: var(--primary-text);
+  background: var(--accent);
+  font-weight: 620;
+  border-radius: 10px;
+}
+.studio .primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent) 85%, var(--ink));
+  color: var(--primary-text);
+}
+.front {
+  position: relative;
+  display: grid;
+  grid-template-columns: 46% 54%;
+  align-items: center;
+  min-height: clamp(460px, 38vw, 552px);
+  padding: 26px 0 32px;
+  isolation: isolate;
+}
+.frontIntro {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+  padding-block: 24px;
+}
+.frontIntro a {
+  pointer-events: auto;
+}
+.frontTag {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--deep);
+  font: 550 11px/20px var(--display);
+  text-transform: uppercase;
+  letter-spacing: 0.17em;
+}
+.frontTag svg {
+  width: 31px;
+}
+.studio .front h1 {
+  font: 600 clamp(50px, 5.52vw, 78px)/1.065 var(--display);
+  letter-spacing: -0.064em;
+  margin: 21px 0;
+  white-space: nowrap;
+}
+.front h1 span {
+  background: linear-gradient(101deg, #6751ca 2%, #8e49c8 52%, #d05487);
+  background-clip: text;
+  color: transparent;
+  padding-right: 0.08em;
+}
+.dark .front h1 span {
+  background-image: linear-gradient(104deg, #a79aff 2%, #bf9bff 46%, #ffa8c6 99%);
+}
+.frontIntro p {
+  font-size: clamp(16px, 1.28vw, 18px);
+  letter-spacing: -0.018em;
+  line-height: 1.58;
+  max-width: 26.5em;
+  text-wrap: pretty;
+}
+.frontActions {
+  display: flex;
+  gap: 13px;
+  margin-top: 30px;
+}
+.frontActions a {
+  font-size: 15px;
+  gap: 10px;
+  min-height: 49px;
+  padding: 0 21px;
+  letter-spacing: -0.02em;
+}
+.studio .frontActions .primary {
+  gap: 19px;
+  padding-inline: 22px;
+  box-shadow: 0 3px 18px #9675fb20;
+}
+.dark .frontActions .primary {
+  background: linear-gradient(105deg, #bbacff, #a892ff);
+}
+.dark .frontActions .primary:hover {
+  background: #c8bcff;
+}
+.frontSecondary {
+  border: 1px solid color-mix(in srgb, var(--border) 84%, var(--muted));
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--paper) 74%, transparent);
+}
+.frontSecondary:hover {
+  background: var(--side);
+}
+.lastLesson {
+  color: var(--deep);
+  font-size: 13px;
+  position: absolute;
+  bottom: -6px;
+}
+.signal {
+  position: relative;
+  margin-left: -7%;
+  width: 114%;
+  padding-bottom: 45px;
+}
+.signalStage {
+  position: relative;
+  aspect-ratio: 2;
+  margin-inline: -7%;
+}
+.signalStage canvas {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mask-image:
+    linear-gradient(to right, transparent, #000 17%, #000 83%, transparent),
+    linear-gradient(transparent, #000 12%, #000 86%, transparent);
+  mask-composite: intersect;
+}
+.signalStage:before {
+  content: '';
+  position: absolute;
+  inset: -20% -16%;
+  background:
+    radial-gradient(ellipse at 34% 50%, #553bdb14, transparent 45%),
+    radial-gradient(ellipse at 67% 45%, #ff7eaa0e, transparent 47%);
+  pointer-events: none;
+}
+.signalLayer {
+  position: absolute;
+  transform: translateX(-50%);
+  inset-block: 0;
+  width: 15%;
+  border-radius: 50%;
+  justify-content: center;
+}
+.signalLayer:hover {
+  background: radial-gradient(
+    ellipse,
+    color-mix(in srgb, var(--tone) 12%, transparent),
+    transparent 72%
+  );
+}
+.signalLayer span {
+  position: absolute;
+  bottom: 1%;
+  white-space: nowrap;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.015em;
+  font-weight: 450;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.signalLayer span:before {
+  content: '';
+  height: 5px;
+  width: 5px;
+  border-radius: 50%;
+  background: var(--tone);
+  box-shadow: 0 0 8px var(--tone);
+}
+.signalLayer:hover span {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.signalLayer:hover span,
+.signalLayer[aria-pressed='true'] span {
+  color: var(--tone);
+}
+.signalTransport,
+.signalTransport > div,
+.signalPlay {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: center;
+}
+.signalTransport {
+  position: absolute;
+  bottom: -6px;
+  width: 100%;
+}
+.signalTransport > div,
+.signalPlay {
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  background: color-mix(in srgb, var(--paper) 80%, transparent);
+  padding: 4px;
+  gap: 2px;
+}
+.signalTransport button {
+  border-radius: 30px;
+  height: 30px;
+  gap: 7px;
+  color: var(--muted);
+  font-weight: 510;
+  letter-spacing: -0.01em;
+  font-size: 12px;
+  padding: 0 13px;
+}
+.signalTransport button:hover {
+  color: var(--ink);
+}
+.signalTransport button[aria-pressed='true'] {
+  color: var(--deep);
+  background: var(--soft);
+}
+.signalTransport .signalPlay {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  color: var(--ink);
+}
+.signalTransport svg.lucide {
+  width: 15px;
+  height: 15px;
+  stroke-width: 2;
+}
+.signalPlay svg {
+  fill: currentColor;
+}
+.signalInfo {
+  position: absolute;
+  inset: auto 50% 11% auto;
+  transform: translateX(50%);
+  width: min(335px, 74%);
+  border-radius: 16px;
+  padding: 19px;
+  background: color-mix(in srgb, var(--paper) 94%, transparent);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 40px #06051438;
+  z-index: 2;
+}
+.signalInfo p {
+  margin: 9px 0;
+  line-height: 1.5;
+  font-size: 13px;
+}
+.signalInfo a {
+  color: var(--deep);
+  font-size: 13px;
+  width: fit-content;
+}
+.signalInfo .icon {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+}
+.pathSection,
+.picks {
+  border-top: 1px solid var(--border);
+  padding: 32px 0 43px;
+}
+.frontHeading {
+  margin-bottom: 21px;
+}
+.studio .frontHeading h2 {
+  font-size: clamp(23px, 2vw, 29px);
+  letter-spacing: -0.046em;
+  font-weight: 600;
+}
+.frontHeading a {
+  font-size: 14px;
+  color: var(--deep);
+  font-weight: 490;
+}
+.frontHeading a:hover {
+  color: var(--ink);
+}
+.frontHeading svg.lucide {
+  width: 16px;
+}
+.pathCards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+.pathCards a {
+  --color: var(--ink);
+  position: relative;
+  display: block;
+  isolation: isolate;
+  border-radius: 17px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  padding: 10px 0 23px;
+  background: var(--paper);
+  transition: border-color 0.2s;
+}
+.pathCards a:hover {
+  border-color: var(--color);
+}
+.pathArt {
+  width: 100%;
+  display: block;
+}
+.pathIndex,
+.pathCards a > svg.lucide {
+  position: absolute;
+  top: 18px;
+  color: var(--color);
+  z-index: 1;
+}
+.pathIndex {
+  left: 20px;
+  font: 500 13px/18px var(--mono);
+  letter-spacing: 0.045em;
+}
+.pathCards a > svg.lucide {
+  right: 17px;
+  width: 18px;
+  color: var(--muted);
+}
+.pathCards a:hover > svg {
+  color: var(--color);
+}
+.pathCards h3 {
+  font-size: clamp(18px, 1.5vw, 22px);
+  line-height: 1.31;
+  letter-spacing: -0.036em;
+  margin: 8px 21px 10px;
+  font-weight: 600;
+}
+.pathCards span {
+  font-size: 13px;
+  font-weight: 430;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 21px;
+}
+.pathCards span svg.lucide {
+  width: 15px;
+  height: 15px;
+}
+.pathCards i {
+  height: 3px;
+  width: 3px;
+  background: currentColor;
+  border-radius: 50%;
+  margin-inline: 2px;
+}
+.pathProgress {
+  height: 3px;
+  position: absolute;
+  bottom: 0;
+  background: var(--signal);
+}
+.pickRows {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0 48px;
+}
+.pickRows a {
+  padding: 18px 0;
+  border-top: 1px solid var(--border);
+  gap: 16px;
+}
+.pickRows a:hover {
+  color: var(--deep);
+}
+.pickRows strong {
+  font-weight: 580;
+  font-size: 16px;
+}
+.pickRows p {
+  font-weight: 420;
+  font-size: 14px;
+  margin-top: 3px;
+}
+.pickRows a > svg:first-child {
+  width: 44px;
+  height: 44px;
+  padding: 11px;
+  border-radius: 13px;
+  background: var(--soft);
+  color: var(--deep);
+}
+.pickRows a > svg:last-child {
+  margin-left: auto;
+  color: var(--muted);
+}
+
+/* Course pages */
+.studio .caseIntro .pathArt {
+  width: min(340px, 36%);
+}
+.studio h1,
+.studio .hero h1,
+.studio .bodycontent:has(.chapterStrip) .hero h1 {
+  font: 620 clamp(36px, 4vw, 56px)/1.1 var(--display);
+  letter-spacing: -0.052em;
+}
+.studio .hero h1,
+.studio .bodycontent:has(.chapterStrip) .hero h1 {
+  font-size: clamp(30px, 3vw, 41px);
+}
+.studio .hero p {
+  font-size: 15px;
+  max-width: 90ch;
+}
+.studio .hero {
+  padding: 14px 0 8px;
+}
+.studio .gridTitle h2,
+.studio .question h2,
+.studio .readStep h2,
+.studio .guide summary,
+.studio .notebook h2,
+.studio .reading h2,
+.studio .dialog-content > div:first-of-type h2 {
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  font-size: 24px;
+}
+.studio .lessonList h3,
+.studio .catalog .cardText h3 {
+  font: 600 21px/1.35 var(--display);
+  letter-spacing: -0.033em;
+}
+.studio .lessonList .stepNo {
+  border-radius: 12px;
+  background: var(--soft);
+  font-size: 14px;
+}
+.studio .catalog:not(.asList) .moduleCard {
+  border: 1px solid var(--border);
+  background: var(--paper);
+  padding: 19px;
+  border-radius: 16px;
+}
+.studio .catalog .moduleCard:hover {
+  border-color: var(--deep);
+}
+.studio .catalog:not(.asList) {
+  gap: 19px;
+}
+.studio .catalog:not(.asList):has(> :nth-child(2):last-child) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.studio .catalog:not(.asList):has(> :nth-child(2):last-child) .artwork {
+  max-height: 210px;
+}
+.studio .figure :is(.plot, .legend) {
+  --accent: #cf4c20;
+}
+.studio.dark .figure :is(.plot, .legend) {
+  --accent: #ff9968;
+}
+.studio .moduleCard .artwork {
+  background: radial-gradient(
+    ellipse,
+    color-mix(in srgb, var(--tint) 10%, var(--paper)),
+    var(--paper) 74%
+  );
+}
+.studio .catalog .moduleCard .print {
+  border-radius: 10px;
+  overflow: hidden;
+}
+.studio .cardHead .kicker {
+  font-size: 11px;
+}
+.studio .lessonTabs {
+  margin-bottom: 22px;
+}
+.studio .lessonTabs button {
+  height: 48px;
+}
+.studio .lessonNav {
+  padding-top: 17px;
+}
+.studio .lessonNav .focusToggle {
+  border-radius: 9px;
+}
+.studio .caseIntro > .artwork {
+  max-width: 365px;
+}
+.studio .guide summary {
+  line-height: 1.3;
+}
+.guideTitle {
+  padding: 42px 0 18px;
+}
+.studio .guideTitle h1 {
+  font-size: clamp(32px, 3.2vw, 45px);
+  margin-top: 12px;
+}
+.guideTitle p {
+  margin-top: 12px;
+  font-size: 15px;
+}
+.studio .trainSteps button[aria-current] span {
+  color: var(--primary-text);
+}
+.conceptMap {
+  display: grid;
+  grid-template-columns: 45% 1fr;
+  align-items: center;
+  gap: 5%;
+  padding: 24px 6% 30px 2%;
+  margin: 10px 0 36px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background:
+    radial-gradient(
+      ellipse at 25% 50%,
+      color-mix(in srgb, var(--soft) 44%, transparent),
+      transparent 64%
+    ),
+    var(--paper);
+}
+.conceptRings {
+  position: relative;
+  width: min(100%, 360px);
+  align-self: start;
+  margin-inline: auto;
+  aspect-ratio: 1;
+}
+.conceptRings button {
+  --color: color-mix(in srgb, var(--tone) 48%, #11143b);
+  position: absolute;
+  bottom: calc((100% - var(--diameter)) * 0.22);
+  left: 50%;
+  transform: translateX(-50%);
+  width: var(--diameter);
+  aspect-ratio: 1;
+  justify-content: center;
+  align-items: start;
+  padding-top: 7%;
+  border-radius: 100%;
+  background: radial-gradient(
+    ellipse at bottom,
+    color-mix(in srgb, var(--tone) 22%, transparent),
+    transparent
+  );
+  border: 1px solid color-mix(in srgb, var(--color) 53%, transparent);
+  color: var(--color);
+  font-size: clamp(13px, 1.25vw, 16px);
+  letter-spacing: -0.025em;
+}
+.dark .conceptRings button {
+  --color: var(--tone);
+}
+.conceptRings button:last-child {
+  padding: 0;
+  align-items: center;
+}
+.conceptRings button:is(:hover, [aria-pressed='true']) {
+  color: var(--ink);
+  border-color: var(--color);
+  background-color: color-mix(in srgb, var(--tone) 11%, transparent);
+  box-shadow:
+    inset 0 0 34px color-mix(in srgb, var(--tone) 21%, transparent),
+    0 0 24px color-mix(in srgb, var(--tone) 10%, transparent);
+}
+.conceptRead h2,
+.learningTypes h2,
+.milestones {
+  font-size: clamp(21px, 2.1vw, 29px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+.conceptRead h2 {
+  margin: 11px 0 14px;
+  line-height: 1.22;
+}
+.conceptRead p,
+.learningTypes p {
+  font-size: 15px;
+  max-width: 66ch;
+  margin-bottom: 12px;
+}
+.conceptRead .link,
+.learningTypes .link {
+  margin-top: 18px;
+  width: fit-content;
+}
+.typeChoices {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 18px 0;
+}
+.typeChoices button {
+  padding: 11px 15px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--paper);
+}
+.typeChoices button:hover,
+.typeChoices button[aria-pressed='true'] {
+  color: var(--deep);
+  background: var(--soft);
+  border-color: var(--accent);
+}
+.milestones {
+  margin: 38px 0 18px;
+}
+@media (max-width: 1140px) {
+  .studio .shell {
+    width: 91%;
+  }
+  .studio .topbar {
+    gap: 28px;
+    height: 69px;
+  }
+  .studio .navigation {
+    gap: 20px;
+  }
+  .studio .tools {
+    gap: 11px;
+  }
+  .front {
+    min-height: 424px;
+  }
+  .studio .front h1 {
+    font-size: 5.65vw;
+  }
+  .frontIntro p {
+    max-width: 95%;
+  }
+  .pathCards {
+    gap: 12px;
+  }
+  .pathCards span,
+  .pathCards h3 {
+    margin-inline: 15px;
+  }
+  .pathCards span {
+    font-size: 12px;
+    gap: 6px;
+  }
+  .pathCards a {
+    padding-bottom: 18px;
+  }
+  .pathIndex {
+    left: 14px;
+    top: 12px;
+  }
+  .pathCards a > svg.lucide {
+    right: 11px;
+    top: 12px;
+  }
+}
+@media (max-width: 980px) {
+  .studio .navigation > * {
+    font-size: 13px;
+  }
+  .studio .navigation {
+    gap: 16px;
+  }
+  .studio .quickfind {
+    border: none;
+    padding: 5px;
+    background: none;
+  }
+  .studio .quickfind span {
+    display: none;
+  }
+  .studio .quickfind svg.lucide {
+    height: 18px;
+    width: 18px;
+  }
+  .studio .wordmark {
+    font-size: 21px;
+    gap: 7px;
+  }
+  .studio .tools {
+    gap: 9px;
+  }
+  .studio .courseProgress {
+    padding-left: 10px;
+  }
+  .studio .topbar {
+    gap: 20px;
+  }
+  .front {
+    min-height: 387px;
+  }
+  .frontTag {
+    font-size: 10px;
+  }
+  .frontIntro p {
+    font-size: 15px;
+  }
+  .frontActions {
+    gap: 10px;
+    margin-top: 24px;
+  }
+  .studio .frontActions a {
+    font-size: 14px;
+    min-height: 44px;
+    gap: 9px;
+    padding: 0 14px;
+  }
+  .signalTransport button {
+    padding: 0 9px;
+  }
+  .signalLayer span {
+    font-size: 11px;
+    bottom: -3%;
+  }
+  .pathCards span svg.lucide {
+    display: none;
+  }
+  .pathCards a {
+    padding-top: 18px;
+  }
+  .pathCards h3 {
+    font-size: 17px;
+  }
+}
+@media (max-width: 830px) {
+  .studio .navigation {
+    gap: 12px;
+  }
+  .studio.journal .wordmark img {
+    width: 30px;
+    height: 30px;
+  }
+  .studio .tools {
+    gap: 4px;
+  }
+  .studio .topbar {
+    gap: 15px;
+  }
+  .studio .navigation > * {
+    font-size: 12px;
+  }
+  .pathCards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pathCards .pathArt {
+    max-width: 275px;
+    margin: auto;
+  }
+  .pathCards span svg.lucide {
+    display: block;
+  }
+  .pathCards h3 {
+    font-size: 19px;
+  }
+  .signalTransport button {
+    font-size: 11px;
+  }
+}
+@media (max-width: 760px) {
+  .guideTitle {
+    padding: 25px 0 12px;
+  }
+  .conceptMap {
+    grid-template-columns: 100%;
+    gap: 24px;
+    padding: 20px;
+  }
+  .conceptRings {
+    max-width: 285px;
+  }
+  .conceptRings button,
+  .typeChoices button {
+    font-size: 13px;
+  }
+  .typeChoices {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .typeChoices button {
+    justify-content: center;
+    padding-inline: 5px;
+  }
+  .studio .topbar {
+    height: 99px;
+    gap: 0;
+  }
+  .studio .navigation {
+    justify-content: space-between;
+    height: 37px;
+    gap: 0;
+  }
+  .studio .navigation > * {
+    font-size: clamp(11px, 3.1vw, 14px);
+  }
+  .studio .tools {
+    gap: 10px;
+  }
+  .studio .wordmark {
+    font-size: 21px;
+  }
+  .studio .lessonTabs {
+    gap: 5px;
+    justify-content: space-between;
+  }
+  .studio .lessonTabs button {
+    padding-inline: 0;
+    height: 44px;
+  }
+  .studio .lessonNav {
+    gap: 10px;
+  }
+  .studio .lessonNav .focusToggle {
+    padding: 6px 8px;
+  }
+  .studio .lessonList h3,
+  .studio .catalog .cardText h3 {
+    font-size: 18px;
+  }
+  .studio .caseIntro {
+    padding-block: 27px;
+  }
+  .studio .lessonList a {
+    gap: 12px;
+  }
+  .studio .hero p {
+    font-size: 14px;
+  }
+  .studio .hero h1 {
+    font-size: 30px;
+  }
+  .studio .lessonList .stepNo {
+    height: 36px;
+    width: 36px;
+  }
+  .front {
+    display: flex;
+    flex-direction: column;
+    padding-top: 33px;
+    gap: 12px;
+    padding-bottom: 40px;
+  }
+  .frontIntro {
+    text-align: center;
+    padding: 0;
+    width: 100%;
+  }
+  .frontTag,
+  .frontActions {
+    justify-content: center;
+  }
+  .frontTag svg {
+    width: 26px;
+  }
+  .studio .front h1 {
+    font-size: clamp(39px, 10.6vw, 62px);
+    margin: 14px auto 15px;
+  }
+  .frontIntro p {
+    font-size: 15px;
+    max-width: min(26em, 98%);
+    margin: auto;
+    text-wrap: balance;
+  }
+  .frontActions {
+    margin-top: 20px;
+  }
+  .studio .frontActions a {
+    padding-inline: 17px;
+  }
+  .signal {
+    margin: 0;
+    width: min(113%, 520px);
+    padding-bottom: 50px;
+  }
+  .signalStage {
+    margin-inline: -4%;
+  }
+  .signalTransport {
+    bottom: -7px;
+  }
+  .signalTransport button {
+    font-size: 12px;
+  }
+  .signalInfo {
+    width: min(320px, 67%);
+    padding: 14px;
+    bottom: 3%;
+  }
+  .signalInfo p {
+    font-size: 12px;
+  }
+  .pathSection,
+  .picks {
+    padding: 24px 0 32px;
+  }
+  .frontHeading {
+    margin-bottom: 17px;
+  }
+  .frontHeading a {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .lastLesson {
+    position: static;
+    justify-content: center;
+    margin: 12px auto 0;
+  }
+  .pickRows {
+    grid-template-columns: 1fr;
+  }
+  .studio .gridTitle h2,
+  .studio .question h2,
+  .studio .readStep h2,
+  .studio .guide summary,
+  .studio .notebook h2,
+  .studio .reading h2,
+  .studio .dialog-content > div:first-of-type h2 {
+    font-size: 21px;
+  }
+}
+@media (max-width: 550px) {
+  .studio .catalog:not(.asList):has(> :nth-child(2):last-child) {
+    grid-template-columns: 1fr;
+  }
+  .studio .shell {
+    width: 90%;
+  }
+  .studio .caseIntro .pathArt {
+    display: none;
+  }
+  .pathCards {
+    gap: 11px;
+  }
+  .pathCards a {
+    padding: 19px 0 14px;
+    border-radius: 13px;
+  }
+  .pathCards h3 {
+    font-size: clamp(15px, 4.2vw, 19px);
+    margin: 7px 11px;
+  }
+  .pathCards span {
+    font-size: clamp(10px, 2.8vw, 12px);
+    margin: 0 11px;
+    gap: 4px;
+  }
+  .pathCards span svg.lucide {
+    display: none;
+  }
+  .pathIndex {
+    left: 11px;
+    top: 9px;
+    font-size: 11px;
+  }
+  .pathCards a > svg.lucide {
+    right: 9px;
+    top: 9px;
+    width: 15px;
+  }
+  .studio .lessonTabs button svg {
+    display: none;
+  }
+  .studio .lessonNav .outlineBtn {
+    font-size: 11px;
+  }
+}
+@media (max-width: 390px) {
+  .studio .tools {
+    gap: 4px;
+  }
+  .frontHeading a {
+    font-size: 11px;
+  }
+  .studio .frontHeading h2 {
+    font-size: 20px;
+  }
+  .studio .frontActions a,
+  .studio .frontActions .primary {
+    font-size: 13px;
+    padding-inline: 12px;
+    gap: 8px;
+    white-space: nowrap;
+  }
+  .studio .frontActions a svg {
+    width: 16px;
+  }
+  .frontActions {
+    gap: 8px;
+  }
+  .studio .front h1 {
+    font-size: 10.7vw;
+  }
+  .signalTransport button {
+    font-size: 11px;
+  }
+  .pathCards h3 {
+    font-size: 14px;
+  }
+  .pathCards span {
+    flex-wrap: wrap;
+  }
+  .pathCards span i {
+    margin-inline: 0;
+  }
+  .studio .navigation > * {
+    font-size: 10.5px;
+  }
+  .studio .lessonNav .focusToggle svg {
+    display: none;
+  }
+}
+@media (max-width: 355px) {
+  .studio .frontActions a svg {
+    display: none;
+  }
+  .conceptRings button {
+    font-size: 12px;
+  }
+}

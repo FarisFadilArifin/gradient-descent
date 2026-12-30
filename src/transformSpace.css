@@ -1,0 +1,163 @@
+.txRoom {
+  border: 1px solid var(--border);
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 15px;
+  container-type: inline-size;
+  overflow: hidden;
+  font: 480 15px/1.5 var(--display);
+  font-variant-numeric: tabular-nums;
+}
+.txRoom .trSentence {
+  padding-block: 15px;
+}
+.txRoom .trSentence button {
+  gap: 6px;
+  min-height: 38px;
+  cursor: pointer;
+}
+.txRoom .spatialStage {
+  background: radial-gradient(ellipse at 45% 50%, var(--sky), var(--side));
+}
+.txKey,
+.txControls,
+.txProgress,
+.txTokens,
+.txKey span,
+.txControls label,
+.txProgress > div,
+.txAdvance {
+  display: flex;
+  align-items: center;
+}
+.txKey,
+.txControls {
+  justify-content: center;
+  flex-wrap: wrap;
+  column-gap: clamp(12px, 4cqi, 30px);
+  row-gap: 6px;
+  padding: 12px;
+  font-size: clamp(13px, 2.8cqi, 15px);
+}
+.txKey span,
+.txControls label,
+.txAdvance {
+  gap: 6px;
+}
+.txKey i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ed7427;
+}
+.txKey span:nth-child(2) i {
+  background: #149ebf;
+}
+.txKey span:nth-child(3) i {
+  background: #7795c0;
+}
+.txControls select {
+  max-width: none;
+  color: var(--ink);
+  background: var(--paper);
+  font: inherit;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 6px;
+}
+.txNote {
+  color: var(--readingInk);
+  font: 450 clamp(15px, 2.8cqi, 17px)/1.55 var(--display);
+  padding: 12px clamp(14px, 3cqi, 24px) 16px;
+}
+.txProgress {
+  justify-content: space-between;
+  border-top: 1px solid var(--border);
+  padding: 12px clamp(10px, 3cqi, 24px);
+  gap: 8px;
+}
+.txProgress > div {
+  gap: 3px;
+}
+.txRoom .txProgress button,
+.txRoom .txTokens button {
+  padding: 9px clamp(6px, 1.7cqi, 15px);
+  color: var(--muted);
+  font: 560 clamp(13px, 2.7cqi, 15px)/1.35 var(--display);
+  cursor: pointer;
+  border-radius: 8px;
+}
+.txRoom .txProgress button:is([aria-pressed='true'], :hover),
+.txTokens button:is([aria-pressed='true'], :hover) {
+  color: var(--deep);
+  background: var(--soft);
+}
+.txRoom .txProgress .txAdvance {
+  color: white;
+  background: #1654ed;
+}
+.txRoom .txProgress .txAdvance:hover {
+  background: #093dc0;
+  color: white;
+}
+.bookMode .workedSheet .txSource {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font: 450 14px/1.45 var(--display);
+  color: var(--muted);
+  padding: 12px 0 0;
+}
+.txStack {
+  margin: 20px 0;
+}
+.txTokens {
+  flex-wrap: wrap;
+  gap: 4px;
+  justify-content: center;
+  padding: 12px;
+}
+.txStack figcaption {
+  padding: 6px 16px 16px;
+}
+.txTable {
+  padding: 18px 24px;
+  min-height: 195px;
+}
+.txTable > div {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  padding: 8px 0;
+}
+@container (max-width:390px) {
+  .txRoom .trSentence {
+    padding: 9px 5px;
+    gap: 5px;
+  }
+  .txKey,
+  .txControls {
+    column-gap: 9px;
+    padding: 9px 4px;
+  }
+  .txKey span,
+  .txControls label {
+    gap: 4px;
+  }
+  .txControls select {
+    padding: 6px 3px;
+  }
+  .txRoom .txProgress button {
+    padding: 9px 6px;
+  }
+  .txRoom .txProgress > div {
+    gap: 0;
+  }
+}
+@container (max-width:325px) {
+  .txAdvance svg {
+    display: none;
+  }
+}

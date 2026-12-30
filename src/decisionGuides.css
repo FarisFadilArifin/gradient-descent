@@ -1,0 +1,169 @@
+.studio .dgGuide {
+  color: var(--ink);
+  margin: 28px 0 40px;
+  font: 425 16px/1.6 var(--display);
+  overflow-wrap: anywhere;
+}
+.dgGuide .dgTopics,
+.dgGuide .dgCases,
+.dgGuide .dgMethods {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.dgGuide .dgTopics button,
+.dgGuide .dgCases button {
+  display: block;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 8px;
+  min-width: 0;
+  min-height: 46px;
+  font: 540 15px/1.4 var(--display);
+  letter-spacing: -0.012em;
+  color: var(--ink);
+  cursor: pointer;
+  text-align: center;
+  white-space: normal;
+}
+.dgGuide .dgTopics span {
+  font: italic 400 19px/1 var(--serif);
+  margin: 0 2px;
+}
+.dgGuide .dgCases button[aria-pressed='true'] {
+  border-color: var(--deep);
+  color: var(--deep);
+  background: var(--soft);
+}
+@media (hover: hover) {
+  .dgGuide :is(.dgTopics, .dgCases) button:hover {
+    border-color: var(--deep);
+  }
+}
+.dgGuide :is(button, a):focus-visible {
+  outline: 2px solid var(--deep);
+  outline-offset: 3px;
+}
+.dgGuide .dgLab,
+.dgGuide .dgMethods section {
+  min-width: 0;
+  padding: clamp(18px, 3.5vw, 30px);
+}
+.dgGuide .dgLab {
+  margin: 20px 0 36px;
+}
+.dgGuide .dgLab h2,
+.dgGuide > h2,
+.dgGuide .dgMethods h3,
+.dgGuide .dgVerdict h3 {
+  font: 610 21px/1.28 var(--display);
+  letter-spacing: -0.03em;
+  margin: 0 0 14px;
+  color: var(--ink);
+}
+.dgGuide .dgVerdict h3 {
+  margin: 24px 0 8px;
+  color: var(--deep);
+  font: 400 clamp(28px, 4vw, 36px)/1.1 var(--serif);
+  letter-spacing: -0.015em;
+}
+.dgGuide .dgCases .sizedText,
+.dgGuide .dgVerdict .sizedText {
+  display: grid;
+}
+.dgGuide .dgVerdict .sizedText {
+  align-items: start;
+}
+.dgGuide .dgVerdict p,
+.dgGuide .dgMethods :is(p, dd) {
+  font: inherit;
+  color: var(--readingInk);
+  margin: 0;
+}
+.dgGuide .dgTrial {
+  margin: 20px 0 0;
+  background: var(--side);
+  border-radius: 12px;
+  padding: clamp(14px, 2.5vw, 20px);
+}
+.dgGuide .dgTrial strong,
+.dgGuide .dgMethods a {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  font: 590 15px/1.45 var(--display);
+  margin-bottom: 6px;
+  color: var(--deep);
+}
+.dgGuide .dgMethods {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  font-size: 15px;
+}
+.dgGuide .dgMethods section {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--paper);
+  padding: clamp(18px, 2.5vw, 24px);
+  padding-bottom: 12px;
+}
+.dgGuide .dgMethods h3 {
+  color: var(--deep);
+  font-size: 23px;
+}
+.dgGuide .dgMethods dl {
+  margin: 0 0 8px;
+}
+.dgGuide .dgMethods dt {
+  font-weight: 600;
+  margin: 18px 0 4px;
+}
+.dgGuide .dgMethods a {
+  width: fit-content;
+  max-width: 100%;
+  min-height: 44px;
+  margin: auto 0 0;
+  padding-top: 8px;
+}
+.dgGuide .dgMethods a:hover {
+  text-decoration: underline;
+}
+@media (max-width: 740px) {
+  .dgGuide .dgTopics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dgGuide .dgTopics span {
+    font-size: 17px;
+  }
+  .dgGuide .dgMethods {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dgGuide .dgTopics button,
+  .dgGuide .dgCases button {
+    font-size: 14px;
+    padding: 9px 6px;
+  }
+}
+@media (max-width: 440px) {
+  .studio .dgGuide {
+    font-size: 15px;
+  }
+  .dgGuide .dgLab {
+    padding: 16px 13px;
+  }
+  .dgGuide .dgCases {
+    gap: 5px;
+  }
+  .dgGuide .dgCases button {
+    font-size: 13px;
+    padding: 8px 2px;
+  }
+}
+@media (max-width: 365px) {
+  .dgGuide .dgCases {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

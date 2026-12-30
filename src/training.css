@@ -1,0 +1,428 @@
+.torchLab {
+  padding: 5px 0 36px;
+}
+.torchLab header,
+.trainFiles,
+.trainNavigation,
+.trainNavigation label,
+.torchSetup div {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.torchLab header,
+.trainNavigation {
+  justify-content: space-between;
+}
+.torchLab header h2 {
+  font: 400 clamp(30px, 3vw, 43px)/1.15 var(--display);
+  letter-spacing: -0.02em;
+  margin: 6px 0 0;
+}
+.torchLab .micro {
+  font-size: 11px;
+  letter-spacing: 0.075em;
+  color: var(--deep);
+}
+.torchLab .link,
+.torchLab .primary {
+  font-size: 14px;
+}
+.torchLab details {
+  border: 0;
+  background: none;
+  padding: 0;
+  font-size: 14px;
+  margin: 16px 0;
+}
+.torchLab summary {
+  font-weight: 500;
+  color: var(--deep);
+  line-height: 1.55;
+  cursor: pointer;
+}
+.torchLab p {
+  font-size: 15px;
+  line-height: 1.65;
+  margin: 7px 0 0;
+  overflow-wrap: anywhere;
+}
+.torchLab .torchSetup {
+  max-width: 84ch;
+}
+.torchSetup pre {
+  margin: 12px 0;
+  padding: 16px;
+  font: 13px/1.6 var(--mono);
+  background: var(--soft);
+  overflow: auto;
+}
+.torchSetup div {
+  margin: 12px 0;
+}
+.stageAnchor {
+  scroll-margin-top: 95px;
+}
+.trainSteps {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  border-block: 1px solid var(--border);
+  margin: 21px 0 24px;
+  gap: 6px;
+}
+.trainSteps button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 9px;
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 1.3;
+  min-height: 60px;
+  text-align: left;
+  padding: 7px 5px;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+}
+.trainSteps button span {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  font: 11px var(--mono);
+}
+.trainSteps button span svg {
+  width: 14px;
+}
+.trainSteps button[aria-current],
+.trainSteps button:hover {
+  border-color: var(--accent);
+  color: var(--deep);
+}
+.trainSteps button[aria-current] span {
+  background: var(--accent);
+  color: #fff;
+  border-color: transparent;
+}
+.trainColumns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(24px, 3.5vw, 54px);
+  align-items: start;
+  animation: enterSheet 0.38s ease-out;
+}
+.trainingStory,
+.trainCode {
+  min-width: 0;
+}
+.trainFig,
+.cellCode {
+  border-radius: 16px;
+  overflow: hidden;
+  color: #e4effc;
+  background: #090f1a;
+}
+.trainFig {
+  padding: 20px clamp(16px, 2vw, 30px);
+  background: radial-gradient(ellipse at 50% 45%, #102841, #080e18 89%);
+}
+.trainFig > .between > span,
+.cellCode > .between > span {
+  font: 11px var(--mono);
+  text-transform: uppercase;
+  color: #9cc9ec;
+  letter-spacing: 0.09em;
+}
+.trainFig button,
+.cellCode button {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  color: #d0dff0;
+  font: 12px var(--mono);
+  padding: 6px 10px;
+  border: 1px solid #445976;
+  border-radius: 18px;
+}
+.trainFig button:hover,
+.cellCode button:hover {
+  background: #203b58;
+}
+.trainFig h3 {
+  font:
+    600 clamp(21px, 2vw, 31px)/1.2 'Inter Variable',
+    sans-serif;
+  letter-spacing: -0.04em;
+  color: #fff;
+  margin: 10px 0;
+}
+.trainFig > svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  font: 17px var(--mono);
+  text-anchor: middle;
+  color: #cedcee;
+  fill: currentColor;
+  margin: 9px 0 15px;
+}
+.traceTag {
+  font: clamp(12px, 1.1vw, 15px)/1.65 var(--mono);
+  color: #8fdbff;
+  text-align: center;
+  padding: 13px 0 0;
+  border-top: 1px solid #2d3a50;
+}
+.trainFig p {
+  color: #d5e4f7;
+  font-size: 13px;
+  text-align: center;
+}
+.epochInspect {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+}
+.epochInspect input {
+  width: 100%;
+  accent-color: #71d3ff;
+}
+.epochInspect div {
+  display: flex;
+  justify-content: center;
+  gap: 9px 18px;
+  flex-wrap: wrap;
+  font: 12px/1.5 var(--mono);
+  color: #71d3ff;
+}
+.epochInspect span:nth-child(2) {
+  color: #b9a5ff;
+}
+.epochInspect span:nth-child(3) {
+  color: #ffbc77;
+}
+.trainCopy {
+  padding: 20px 2px 6px;
+}
+.trainCopy h3 {
+  font: 400 30px/1.1 var(--display);
+  letter-spacing: -0.01em;
+}
+.trainTask {
+  margin: 0 0 16px;
+}
+.cellCode > .between {
+  background: #132034;
+  padding: 11px 18px;
+}
+.cellCode button svg {
+  width: 14px;
+  height: 14px;
+}
+.cellCode pre {
+  font: 13px/1.76 var(--mono);
+  max-height: 462px;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  background: none;
+  color: #deedff;
+  padding: 17px;
+  overflow: auto;
+  white-space: pre;
+  tab-size: 4;
+  scrollbar-color: #4a607e #101b2b;
+}
+.cellCode code {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  white-space: inherit;
+}
+.cellCode .keyword {
+  color: #c0a2ff;
+}
+.cellCode .module {
+  color: #78ccff;
+}
+.cellCode .string {
+  color: #ffd5a0;
+}
+.cellCode .comment {
+  color: #93baad;
+}
+.torchExtension {
+  padding: 16px 22px;
+  border-left: 2px solid var(--accent);
+  background: var(--soft);
+  margin: 20px 0;
+}
+.torchExtension a {
+  margin-top: 12px;
+}
+.trainNavigation {
+  margin: -8px 0 18px;
+}
+.trainNavigation label {
+  gap: 9px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.trainNavigation input {
+  accent-color: var(--accent);
+  width: 17px;
+  height: 17px;
+}
+.trainNavigation button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+@media (max-width: 980px) {
+  .trainSteps {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .trainSteps button {
+    min-height: 46px;
+  }
+  .trainColumns {
+    gap: 20px;
+  }
+}
+@media (max-width: 800px) {
+  .trainColumns {
+    grid-template-columns: 100%;
+    gap: 13px;
+  }
+  .trainSteps button {
+    font-size: 12px;
+    gap: 6px;
+  }
+  .trainSteps button span {
+    font-size: 10px;
+    width: 22px;
+    height: 22px;
+  }
+  .trainFig > svg {
+    max-height: 315px;
+  }
+  .trainFig h3 {
+    font-size: 22px;
+  }
+  .torchLab .trainTask {
+    border-top: 1px solid var(--border);
+    padding-top: 18px;
+  }
+  .cellCode pre {
+    font-size: 12px;
+    max-height: 390px;
+  }
+  .torchLab .micro {
+    font-size: 10px;
+  }
+  .torchLab header h2 {
+    font-size: 30px;
+  }
+  .stageAnchor {
+    scroll-margin-top: 110px;
+  }
+}
+@media (max-width: 530px) {
+  .trainSteps {
+    gap: 0 4px;
+    margin: 15px 0;
+  }
+  .trainSteps button {
+    padding-inline: 0;
+    font-size: 11px;
+    line-height: 1.4;
+  }
+  .trainSteps button span {
+    width: 19px;
+    height: 19px;
+  }
+  .trainNavigation label {
+    order: -1;
+    width: 100%;
+  }
+  .torchLab header {
+    gap: 13px;
+  }
+  .torchLab header h2 {
+    font-size: 27px;
+  }
+  .trainFig {
+    padding: 14px;
+  }
+  .torchLab p {
+    font-size: 14px;
+  }
+  .trainNavigation {
+    gap: 12px;
+  }
+  .torchLab .trainFig p {
+    font-size: 12px;
+  }
+  .trainFig > .between > span {
+    font-size: 10px;
+  }
+}
+.trainSteps {
+  padding: 0;
+}
+.trainSteps button {
+  border-radius: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.trainReason {
+  border-top: 1px solid var(--border);
+  margin-top: 14px;
+  padding: 18px 0 0;
+}
+.trainReason > div:not(.micro) {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.trainReason button {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  font-size: 13px;
+}
+.trainReason button:hover,
+.trainReason button[aria-pressed='true'] {
+  color: var(--deep);
+  border-color: var(--deep);
+}
+.torchLab .trainReason p {
+  font-size: 14px;
+}
+.trainFig svg rect,
+.trainFig svg circle {
+  transition:
+    fill 0.35s,
+    opacity 0.35s;
+}
+@media (max-width: 800px) {
+  .trainingStory {
+    display: contents;
+  }
+  .trainingStory > .trainReason {
+    order: 3;
+  }
+  .trainCopy {
+    padding-top: 4px;
+  }
+  .trainCode {
+    order: 2;
+  }
+  .trainReason {
+    margin-top: 0;
+  }
+}

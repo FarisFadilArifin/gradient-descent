@@ -1,0 +1,254 @@
+.headStudy {
+  container-type: inline-size;
+  font: 440 15px/1.5 var(--display);
+  color: var(--readingInk);
+  font-variant-numeric: tabular-nums;
+}
+.headStudyPanel {
+  --study-pad: clamp(12px, 3.5cqi, 24px);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--paper);
+}
+.headStudyQuestion,
+.headStudyExperiment {
+  padding: var(--study-pad);
+}
+.headStudyQuestion {
+  border-bottom: 1px solid var(--border);
+  background: var(--side);
+}
+.headStudyQuestion strong,
+.headStudyResult strong {
+  display: block;
+  font-weight: 630;
+  color: var(--ink);
+}
+.headStudyQuestion [role='group'],
+.headStudyPrompt,
+.headStudyPrompt [role='group'] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.headStudyQuestion [role='group'] {
+  margin-top: 12px;
+}
+.headStudyQuestion [aria-live] span {
+  display: block;
+  margin-top: 12px;
+  font-size: 14px;
+}
+.headStudy button {
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--paper);
+  padding: 8px 12px;
+  color: var(--readingInk);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.headStudy button:hover,
+.headStudy button[aria-pressed='true'],
+.headStudy button[aria-checked='true'] {
+  color: var(--deep);
+  border-color: color-mix(in srgb, var(--deep) 40%, transparent);
+  background: var(--soft);
+}
+.headStudyPrompt {
+  font-size: clamp(15px, 3cqi, 18px);
+  justify-content: center;
+}
+.headStudyPrompt strong {
+  color: var(--deep);
+}
+.headStudyPrompt [role='group'] {
+  gap: 0;
+  padding: 3px;
+  background: var(--side);
+  border-radius: 9px;
+}
+.headStudyPrompt button {
+  border-color: transparent;
+  padding: 6px 9px;
+  background: transparent;
+}
+.headStudySwitches {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin: 20px 0;
+}
+.headStudySwitches button {
+  display: grid;
+  gap: 5px;
+  text-align: left;
+  padding: 12px 15px;
+}
+.headStudySwitches span:first-child {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 630;
+}
+.headStudySwitches span:last-child {
+  color: var(--readingInk);
+  font-size: 13px;
+  font-weight: 460;
+}
+.headStudySwitches i {
+  background: var(--muted);
+  width: 29px;
+  padding: 3px;
+  border-radius: 15px;
+}
+.headStudySwitches i::before {
+  content: '';
+  display: block;
+  width: 11px;
+  height: 11px;
+  background: var(--paper);
+  border-radius: 50%;
+}
+.headStudySwitches [aria-checked='true'] i {
+  background: var(--deep);
+}
+.headStudySwitches [aria-checked='true'] i::before {
+  transform: translateX(12px);
+}
+.headStudyRow {
+  display: grid;
+  grid-template-columns: 48px 1fr 54px 42px;
+  align-items: center;
+  gap: 12px;
+  min-height: 33px;
+  text-align: right;
+}
+.headStudyHeader {
+  font-size: 13px;
+  color: var(--muted);
+}
+.headStudyRow > span:nth-child(-n + 2) {
+  text-align: left;
+}
+.headStudyTrack {
+  background: var(--side);
+  height: 9px;
+  position: relative;
+  border-radius: 5px;
+}
+.headStudyTrack span {
+  display: block;
+  height: 100%;
+  background: color-mix(in srgb, var(--muted) 65%, transparent);
+  border-radius: inherit;
+}
+.headStudyTrack i {
+  position: absolute;
+  inset-block: -3px;
+  border-left: 2px solid var(--ink);
+}
+.headStudyRow[data-winner='true'] {
+  color: var(--deep);
+  font-weight: 640;
+}
+.headStudyRow[data-winner='true'] .headStudyTrack span {
+  background: var(--blueDot);
+}
+.headStudyResult {
+  padding: 15px var(--study-pad);
+  background: var(--soft);
+  font-size: 14px;
+}
+.headStudyResult strong {
+  margin-bottom: 4px;
+}
+.chapterPage a.headStudyPaper {
+  display: inline;
+  color: var(--deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.trainedAblation {
+  container-type: inline-size;
+}
+.trainedAblation [role='group'] {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 16px;
+  color: var(--muted);
+}
+.trainedAblation button {
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  min-width: 34px;
+  padding: 7px 5px;
+  color: var(--ink);
+}
+.trainedAblation button:hover,
+.trainedAblation button[aria-pressed='true'] {
+  background: var(--soft);
+  color: var(--deep);
+  border-color: var(--deep);
+}
+.trainedAblation :is(th, td) {
+  font-size: clamp(12px, 3.7cqi, 15px);
+  text-align: right;
+  padding: 10px clamp(2px, 1cqi, 8px);
+  font-variant-numeric: tabular-nums;
+}
+.trainedAblation th:first-child {
+  text-align: left;
+}
+.trainedAblation [data-flip='true'] {
+  background: var(--soft);
+  color: var(--deep);
+  font-weight: 700;
+}
+.trainedAblation small {
+  display: block;
+  margin-top: 12px;
+  color: var(--muted);
+  font: 430 14px/1.55 var(--display);
+  overflow-wrap: anywhere;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .headStudyTrack span {
+    transition: width 340ms ease;
+  }
+  .headStudySwitches i::before {
+    transition: transform 160ms ease;
+  }
+}
+@container (max-width: 440px) {
+  .headStudyQuestion [role='group'] {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .headStudySwitches button,
+  .headStudyQuestion button {
+    font-size: 13px;
+    padding: 9px 7px;
+  }
+  .headStudySwitches {
+    gap: 6px;
+  }
+  .headStudyRow {
+    gap: 6px;
+    grid-template-columns: 39px 1fr 45px 34px;
+    font-size: 13px;
+  }
+  .headStudyHeader {
+    font-size: 12px;
+  }
+}
+@container (max-width: 309px) {
+  .headStudySwitches {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,148 @@
+.bookMode .chapterPage .flowLink {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 20px 0;
+  color: var(--deep);
+  font: 550 15px/1.5 var(--display);
+  text-decoration: none;
+}
+.flowLink:hover {
+  text-decoration: underline;
+}
+.flowReader .flowProbe {
+  margin: 12px 0 0;
+  font-variant-numeric: tabular-nums;
+}
+.flowReader .flowProbe p {
+  margin: 12px 0;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.flowReader .flowTrials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.flowReader .flowTrials button {
+  border: 1px solid var(--border);
+  color: var(--ink);
+  border-radius: 8px;
+  font: 550 14px/1.2 var(--display);
+  padding: 10px 13px;
+  background: var(--paper);
+}
+.flowReader .flowTrials button[aria-pressed='true'] {
+  background: var(--deep);
+  color: var(--paper);
+  border-color: var(--deep);
+}
+.flowReader .flowTrials button:hover {
+  border-color: var(--deep);
+}
+.flowReader .flowPlot {
+  padding: 16px 10px 14px;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+}
+.flowReader .flowPlot svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 6px auto;
+}
+.flowReader .flowPlot text {
+  fill: var(--muted);
+  font: 500 15px var(--display);
+}
+.flowReader .flowPlot small {
+  display: block;
+  color: var(--muted);
+  font: 450 13px/1.5 var(--display);
+  padding: 0 6px;
+}
+.flowReader .flowPair {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 6px;
+  font: 500 14px/1.4 var(--display);
+  color: var(--muted);
+}
+.flowPair span:last-child {
+  text-align: right;
+}
+.flowReader .flowPair b {
+  display: block;
+  font-size: clamp(17px, 3vw, 23px);
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.03em;
+}
+.flowReader .flowTools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 18px 0;
+}
+.flowTools label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font: 500 14px/1.4 var(--display);
+  cursor: pointer;
+}
+.flowTools input {
+  accent-color: var(--deep);
+  width: 17px;
+  height: 17px;
+}
+.flowReader .flowResults {
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--soft);
+}
+.flowReader .flowResults p {
+  margin: 8px 6px 0;
+}
+.flowReader .flowProbe details {
+  margin-top: 18px;
+}
+.flowReader .flowProbe summary {
+  cursor: pointer;
+  font-size: 15px;
+  color: var(--deep);
+}
+.flowReader .flowProbe table {
+  width: 100%;
+  font-size: 14px;
+  text-align: right;
+  border-collapse: collapse;
+}
+.flowReader .flowProbe td,
+.flowReader .flowProbe th {
+  padding: 8px 3px;
+  border-bottom: 1px solid var(--border);
+}
+@media (max-width: 600px) {
+  .flowReader .flowProbe > .flowTrials {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .flowReader .flowTrials button {
+    padding: 10px 8px;
+    font-size: 13px;
+  }
+  .flowReader .flowPlot text {
+    font-size: 19px;
+  }
+  .flowReader .flowProbe table {
+    font-size: clamp(10px, 3vw, 13px);
+  }
+  .flowReader .flowProbe th {
+    white-space: normal;
+  }
+}

@@ -1,0 +1,180 @@
+.app .runContrast {
+  display: block;
+  border: none;
+  margin: 0;
+  padding: 0 18px 14px;
+  min-width: 0;
+}
+.app .runContrast summary,
+.app .valleyLab summary {
+  color: var(--deep);
+  cursor: pointer;
+  font: 550 15px/1.55 var(--display);
+  padding: 10px 0;
+}
+.app .chapterPage .runContrast p,
+.app .chapterPage .valleyLab p {
+  font: 430 16px/1.62 var(--display);
+  color: var(--readingInk, var(--ink));
+  margin: 12px 0;
+}
+.app .runContrast table {
+  width: 100%;
+  font: 500 14px/1.45 var(--display);
+  font-variant-numeric: tabular-nums;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+.app .runContrast :is(th, td) {
+  padding: 10px 3px;
+  text-align: right;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--border);
+  width: 21%;
+}
+.app .runContrast th:first-child {
+  text-align: left;
+  width: 37%;
+}
+.app .runContrast tr:last-child {
+  color: var(--deep);
+}
+.app .runContrast .saveRun {
+  display: inline-flex;
+  align-items: center;
+  color: var(--deep);
+  gap: 7px;
+  text-decoration: none;
+  font: 550 15px var(--display);
+  margin: 10px 0;
+}
+.app .comparisonInputs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 34px minmax(0, 1fr);
+  align-items: end;
+  gap: 15px;
+  margin: 15px 0;
+}
+.app .comparisonInputs label {
+  display: grid;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.app .comparisonInputs button {
+  display: grid;
+  place-items: center;
+  grid-column: 2;
+  grid-row: 1;
+  color: var(--deep);
+  height: 40px;
+}
+.app .comparisonInputs select {
+  background: var(--side);
+  color: var(--ink);
+  font: 550 16px var(--display);
+  width: 100%;
+  height: 40px;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.valleySurface {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  margin: 16px 0;
+  background: var(--side);
+}
+.valleyInputs,
+.valleyLoss {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.valleyLoss {
+  padding: 14px 15px 18px;
+  text-align: center;
+}
+.valleyLoss > div {
+  display: grid;
+  grid-template-rows: auto auto minmax(18px, auto);
+  align-content: start;
+}
+.valleyLoss span {
+  font-size: 14px;
+}
+.valleyLoss strong {
+  display: block;
+  font: 620 24px/1.4 var(--display);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.valleyLoss span::before {
+  display: inline-block;
+  content: '';
+  width: 10px;
+  height: 10px;
+  background: #f67a12;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+.valleyLoss div + div span::before {
+  background: #00b69b;
+}
+.valleyPresets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.app .valleyPresets button {
+  padding: 7px 11px;
+  font-size: 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--ink);
+  background: transparent;
+}
+.app .valleyPresets button:is(:hover, [aria-pressed='true']) {
+  background: var(--soft);
+  border-color: var(--deep);
+  color: var(--deep);
+}
+.app .valleyInputs {
+  margin: 24px 0;
+}
+.valleyInputs label {
+  font: 520 15px/1.45 var(--display);
+}
+.valleyInputs label b {
+  float: right;
+  color: var(--deep);
+}
+.valleyInputs input {
+  width: 100%;
+  display: block;
+  accent-color: #165aff;
+  margin: 8px 0 0;
+}
+@media (max-width: 600px) {
+  .app .runContrast {
+    padding: 0 4px 10px;
+  }
+  .app .runContrast table {
+    font-size: 12px;
+  }
+  .app .valleyInputs {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .valleyLoss {
+    gap: 4px;
+    padding: 12px 4px;
+  }
+  .valleyLoss span {
+    font-size: 12px;
+  }
+  .valleyLoss strong {
+    font-size: 18px;
+  }
+}

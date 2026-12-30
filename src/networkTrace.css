@@ -1,0 +1,67 @@
+.networkTrace {
+  container-type: inline-size;
+  color: var(--readingInk);
+  background: var(--side);
+  border-block-end: 1px solid var(--border);
+}
+.networkTrace > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 32%;
+  gap: 16px;
+  align-items: center;
+  padding: 12px 20px 16px;
+}
+.networkTrace svg {
+  width: 100%;
+  max-width: 438px;
+  display: block;
+  justify-self: center;
+  font: 510 14px var(--display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.015em;
+}
+.networkTrace svg text:not([fill]) {
+  fill: var(--ink);
+}
+.networkTraceNote {
+  font: 440 14px/1.5 var(--display);
+}
+.networkTraceNote b {
+  font-weight: 630;
+  color: var(--ink);
+  display: block;
+  margin-bottom: 5px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .networkTrace[data-active='true'] .networkTraceFlow {
+    stroke-dasharray: 8 5;
+    animation: networkTraceToRight 1.6s linear infinite;
+  }
+}
+@keyframes networkTraceToRight {
+  to {
+    stroke-dashoffset: -26;
+  }
+}
+@container (max-width:570px) {
+  .networkTrace > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7px;
+    padding: 8px 10px 12px;
+  }
+  .networkTraceNote {
+    font-size: 13px;
+    padding: 0 4px;
+  }
+  .networkTraceNote b {
+    margin-bottom: 1px;
+  }
+}
+@container (max-width:330px) {
+  .networkTrace > div {
+    padding-inline: 5px;
+  }
+  .networkTrace svg {
+    font-size: 15px;
+  }
+}

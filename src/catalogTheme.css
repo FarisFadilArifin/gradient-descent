@@ -1,0 +1,246 @@
+/* Course and project directories share a title scale and illustration treatment. */
+.studio .bodycontent > :is(.caseIntro, .guideTitle, .axIndex, .architectures) h1,
+.studio .courseMap .mapIntro h1 {
+  font: 400 clamp(44px, 5.25vw, 74px) / 1.04 var(--serif);
+  letter-spacing: -0.032em;
+  text-wrap: balance;
+  color: var(--ink);
+}
+.studio .bodycontent > :is(.caseIntro, .guideTitle, .axIndex) p:first-of-type,
+.studio .courseMap .mapIntro p {
+  color: var(--readingInk);
+  font: 420 clamp(16px, 1.3vw, 18px) / 1.55 var(--display);
+  text-wrap: pretty;
+}
+.studio .bodycontent > :is(.caseIntro, .guideTitle, .catalog, .guide) .kicker,
+.studio .courseMap :is(.mapIntro .micro, .mapAbout small),
+.studio .bodycontent > .axIndex .axLabel {
+  color: var(--deep);
+  font: 560 11px/1.5 var(--display);
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+}
+.studio .courseMap .mapModule,
+.studio .bodycontent > .catalog:not(.asList) .moduleCard,
+.studio .bodycontent > .conceptMap {
+  border-radius: 8px;
+  box-shadow: none;
+}
+.studio .courseMap .mapVisual,
+.studio .catalog .moduleCard .artwork,
+.studio .bodycontent > .caseIntro .artwork {
+  background: var(--side);
+}
+.studio .courseMap .mapVisual :is(.artwork, .print),
+.studio .catalog .moduleCard :is(.artwork, .print),
+.studio .bodycontent > .caseIntro :is(.artwork, .print) {
+  filter: grayscale(1) contrast(1.1);
+}
+.studio .courseMap .mapVisual {
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+  margin-bottom: 18px;
+}
+.studio .mapModules[data-list='true'] .mapVisual,
+.studio .catalog .moduleCard :is(.artwork, .print),
+.studio .bodycontent > .caseIntro :is(.artwork, .print) {
+  border-radius: 12px;
+  margin-bottom: 0;
+  overflow: hidden;
+}
+.studio .catalog:not(.asList) .moduleCard :is(.artwork, .print) {
+  margin-bottom: 17px;
+}
+.studio .courseMap .mapAbout h2,
+.studio .catalog .cardText h3 {
+  font: 590 clamp(20px, 1.65vw, 23px) / 1.25 var(--display);
+  letter-spacing: -0.032em;
+  text-wrap: pretty;
+}
+.studio .courseMap .mapAbout p,
+.studio .catalog .cardText p,
+.studio .lessonList p,
+.studio .architectures .modelPick p {
+  color: var(--readingInk);
+  font: 410 15px/1.52 var(--display);
+}
+.studio .courseMap .mapModule summary,
+.studio .catalog .cardText .meta {
+  font: 480 13px/1.4 var(--display);
+  color: var(--muted);
+}
+.studio .courseMap .mapMore a {
+  min-height: 44px;
+}
+.studio .bodycontent > .caseIntro .moduleRoutes .primary {
+  margin-top: 0;
+}
+.studio .courseMap .mapSelect {
+  min-height: 44px;
+}
+@media (min-width: 761px) {
+  .studio .courseMap .mapMore {
+    background: var(--paper);
+    padding: 6px 20px;
+  }
+  .studio .courseMap .mapMore a {
+    min-height: 62px;
+  }
+  .studio .courseMap .mapMore svg:first-child {
+    background: var(--soft);
+    border-radius: 10px;
+    padding: 8px;
+    width: 35px;
+    height: 35px;
+  }
+}
+
+/* Keep the numbers as a continuous reading column across section breaks. */
+.studio .bodycontent > .lessonList a {
+  padding-block: 19px;
+}
+.studio .bodycontent > .lessonList a[data-section]::before {
+  font: 580 12px/1.4 var(--display);
+  letter-spacing: 0.09em;
+}
+.studio .bodycontent > .lessonList h3 {
+  font-weight: 570;
+}
+.studio .bodycontent > .lessonList .stepNo {
+  background: var(--paper);
+  color: var(--deep);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  font: 530 14px var(--display);
+}
+.studio .bodycontent > .lessonList a:is(:hover, .assignmentLink) .stepNo {
+  background: var(--soft);
+  border-color: var(--soft);
+}
+.studio .bodycontent > .lessonList a > svg {
+  color: var(--muted);
+  flex: none;
+}
+.studio .bodycontent > .lessonList a:hover > svg {
+  color: var(--deep);
+}
+
+/* Model families and experiment topics use the same selection states. */
+.studio .architectures .shelfHeader .modelFinder,
+.studio .bodycontent > .axIndex .axList {
+  background: var(--paper);
+}
+.studio .architectures .shelfHeader .modelFinder input {
+  font-size: 16px;
+}
+.studio .architectures .familyPicker button,
+.studio .bodycontent > .axIndex .axFilters button,
+.studio .learningTypes .typeChoices button {
+  min-height: 42px;
+  background: var(--paper);
+  border-color: var(--border);
+  color: var(--readingInk);
+  border-radius: 12px;
+}
+.studio .architectures .familyPicker button:hover,
+.studio .bodycontent > .axIndex .axFilters button:hover,
+.studio .learningTypes .typeChoices button:hover {
+  border-color: var(--deep);
+}
+.studio .architectures .familyPicker button[aria-pressed='true'],
+.studio .bodycontent > .axIndex .axFilters button[aria-pressed='true'],
+.studio .learningTypes .typeChoices button[aria-pressed='true'] {
+  background: var(--deep);
+  color: var(--primary-text);
+  border-color: var(--deep);
+}
+.studio .architectures .shelfFocus .spatialStage {
+  background: radial-gradient(ellipse at center, var(--paper) 24%, var(--side));
+}
+.studio .architectures .shelfFocus > a strong {
+  font: 400 35px/1.1 var(--serif);
+  letter-spacing: -0.02em;
+}
+.studio .bodycontent > .axIndex .axList {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding-inline: clamp(12px, 2vw, 26px);
+}
+.studio .bodycontent > .axIndex .axList a:last-child {
+  border-bottom: none;
+}
+.studio .bodycontent > .axIndex .axList a:hover svg:last-child {
+  color: var(--deep);
+}
+@media (min-width: 791px) {
+  .studio .architectures .modelShelf .modelPick[data-preview='true'] {
+    border-color: color-mix(in srgb, var(--deep) 24%, var(--border));
+    background: var(--soft);
+  }
+}
+@media (max-width: 790px) {
+  .studio .architectures .shelfHeader {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Study guide */
+.studio .bodycontent > .guideTitle h1 {
+  font-size: clamp(41px, 4.7vw, 65px);
+}
+.studio .bodycontent > .conceptMap {
+  background: linear-gradient(115deg, var(--side), var(--paper) 65%);
+}
+.studio .bodycontent > .conceptMap .conceptRead p,
+.studio .bodycontent > .learningTypes p,
+.studio .bodycontent > .guide p {
+  color: var(--readingInk);
+  font: 415 16px/1.63 var(--display);
+}
+.studio .bodycontent > .guide > details {
+  padding: 20px clamp(16px, 2vw, 25px);
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+.studio .bodycontent > .guide > details > summary {
+  font: 560 clamp(18px, 1.7vw, 22px) / 1.35 var(--display);
+  letter-spacing: -0.025em;
+}
+.studio .bodycontent > .guide > details[open] > summary {
+  margin-bottom: 14px;
+}
+.studio .bodycontent > .guide details details summary {
+  color: var(--deep);
+  font-size: 16px;
+  letter-spacing: -0.01em;
+}
+@media (max-width: 620px) {
+  .studio .bodycontent > .architectures {
+    padding-top: 0;
+  }
+  .studio .bodycontent > .architectures h1 {
+    font-size: clamp(36px, 10.7vw, 46px);
+  }
+  .studio .bodycontent > .architectures .familyPicker,
+  .studio .bodycontent > .axIndex .axFilters {
+    gap: 6px;
+  }
+  .studio .bodycontent > .architectures .familyPicker button,
+  .studio .bodycontent > .axIndex .axFilters button {
+    min-height: 44px;
+    font-size: 13px;
+    padding: 7px 10px;
+  }
+  .studio .bodycontent > .guideTitle h1 {
+    font-size: clamp(37px, 10vw, 44px);
+  }
+  .studio .bodycontent > .lessonList p {
+    font-size: 14px;
+  }
+  .studio .bodycontent > .lessonList a {
+    align-items: start;
+  }
+  .studio .bodycontent > .lessonList a > svg {
+    margin-top: 7px;
+  }
+}
