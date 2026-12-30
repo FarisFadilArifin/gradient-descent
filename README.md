@@ -1,6 +1,6 @@
 # Gradient Descent
 
-An interactive data science course built with React, TypeScript, Vite, SVG and Canvas. The introductory field study, 59 core chapters, seven visual variations and 33 architecture lessons run in the browser. No API keys, model downloads, account or database are required.
+An interactive textbook for machine learning and deep learning. Explore 76 chapters, 33 model guides and 12 Python projects. Each chapter pairs a visual explanation with code you can step through, a decision about when to use the technique and a failure to diagnose. The course runs in the browser without an account or API keys.
 
 ## Explore the figures
 
@@ -158,6 +158,10 @@ Use the homepage shortcuts to jump straight to one of four builds. Each chapter 
 
 ## Vercel
 
-The build produces static assets. For a deployment, import the Git repository into Vercel using the Vite preset, Node 24, repository root, build command `npm run build` and output directory `dist`. Hash navigation keeps direct visits on the root page. See [Vercel’s Vite guide](https://vercel.com/docs/frameworks/frontend/vite). Verify a preview with the [course checklist](PLAN.md) before sharing.
+The production site is [Gradient Descent](https://gradient-descent-ai.vercel.app). Progress and bookmarks are local to each browser and site address.
+
+Connect the GitHub repository to the `gradient-descent` Vercel project using the Vite preset, Node 24, the repository root and output directory `dist`. With the Git integration active, pushes to `main` deploy to production and other branches get preview deployments. No Vercel token is needed in GitHub.
+
+[`vercel.json`](vercel.json) runs the unit tests before the production build and sets the content types for the in-browser Python interpreter. To check the layouts and interactions before merging changes, run `npm run test:layout` and `npm run test:routes`. See the [course checklist](PLAN.md) for the manual review.
 
 Examples use small models and a mix of recorded and simulated data. Reported metrics apply only to the specified splits.
