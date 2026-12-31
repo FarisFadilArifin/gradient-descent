@@ -1,0 +1,397 @@
+/* A consistent step picker for the 3D and film walkthroughs. */
+.guideTabs b {
+  font-weight: inherit;
+}
+
+.app.bookMode .chapterPage :is(#walkthrough.modelViewer, .workedSheet .cinema) {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: none;
+  margin-inline: 0;
+}
+.app.bookMode .chapterPage .cinema[data-guided='true'] .frameNav {
+  padding: 0;
+}
+.chapterPage :is(#walkthrough .guideTabs, .cinema[data-guided='true'] .frameLabels) {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-template-columns: none;
+  grid-column: 1/-1;
+  width: 100%;
+  background: transparent;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+  gap: 0;
+}
+.chapterPage :is(#walkthrough .guideTabs, .cinema[data-guided='true'] .frameLabels) button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  padding: 8px 4px;
+  min-width: 0;
+  gap: 8px;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font: 530 14px/1.25 var(--display);
+  color: var(--muted);
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+.chapterPage :is(#walkthrough .guideTabs, .cinema[data-guided='true'] .frameLabels) button span {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--side);
+  color: var(--muted);
+  opacity: 1;
+  font: 600 12px/1 var(--display);
+}
+.chapterPage :is(#walkthrough .guideTabs, .cinema[data-guided='true'] .frameLabels) button:hover {
+  background: var(--bg);
+}
+.chapterPage
+  :is(#walkthrough .guideTabs, .cinema[data-guided='true'] .frameLabels)
+  button:is([aria-pressed='true'], [aria-current='step']) {
+  color: var(--ink);
+  box-shadow: inset 0 -2px var(--signal);
+}
+.chapterPage
+  :is(#walkthrough .guideTabs, .cinema[data-guided='true'] .frameLabels)
+  button:is([aria-pressed='true'], [aria-current='step'])
+  span {
+  background: var(--accent);
+  color: var(--primary-text);
+}
+.app.bookMode .chapterPage #walkthrough .guideNav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 15px 0 0;
+  margin-top: auto;
+}
+.app.bookMode .chapterPage #walkthrough .gruViewer > .guideNav {
+  margin: 0;
+  padding: 4px 18px 18px;
+}
+.chapterPage .cinema > .guideNav {
+  margin: 0 16px 16px;
+}
+.app.bookMode .chapterPage #walkthrough .guideNav button,
+.app.bookMode .chapterPage .guideMoves .guideBack {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px;
+  gap: 6px;
+  font: 555 14px/1.3 var(--display);
+  color: var(--readingInk);
+  background: transparent;
+  border: none;
+  border-radius: 10px;
+}
+.app.bookMode .chapterPage #walkthrough .guideNav button:enabled:hover,
+.app.bookMode .chapterPage .guideMoves .guideBack:enabled:hover {
+  background: var(--soft);
+}
+.app.bookMode .chapterPage #walkthrough .guideNav button:disabled {
+  visibility: hidden;
+}
+.app.bookMode .chapterPage #walkthrough .guideNav .guideNext {
+  margin-left: auto;
+  width: min(100% - 105px, 185px);
+  padding: 9px;
+  background: var(--deep);
+  color: var(--primary-text);
+}
+.app.bookMode .chapterPage #walkthrough .guideNav button.guideNext:enabled:hover {
+  background: color-mix(in srgb, var(--deep) 82%, var(--accent));
+}
+.guideNav .guideBack span,
+.guideNav .guideReset span,
+.guideNav .stepCount {
+  position: absolute;
+  clip-path: inset(50%);
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+}
+.guideNav svg {
+  flex: none;
+}
+.app.bookMode .chapterPage #walkthrough[data-split] .guideQuestion {
+  font: 630 clamp(20px, 2vw, 25px)/1.25 var(--display);
+  text-align: left;
+  margin: 0;
+  padding: 20px 20px 8px;
+  letter-spacing: -0.035em;
+}
+.app.bookMode .chapterPage #walkthrough[data-split] .guideDetail {
+  display: flex;
+  flex-direction: column;
+  padding: 14px 20px 20px;
+  min-width: 0;
+}
+.chapterPage #walkthrough[data-split] .guideNotes {
+  display: grid;
+}
+.chapterPage #walkthrough[data-split] .guideNote {
+  grid-area: 1/1;
+  min-width: 0;
+}
+.chapterPage #walkthrough[data-split] .guideNote[inert] {
+  visibility: hidden;
+}
+.app.bookMode .chapterPage #walkthrough[data-split] .guideNote > p {
+  font: 430 16px/1.55 var(--display);
+  margin: 0;
+  color: var(--readingInk);
+  text-wrap: pretty;
+}
+.app.bookMode .chapterPage #walkthrough[data-split] .guideNote label {
+  margin: 4px 0 14px;
+}
+.app.bookMode .chapterPage #walkthrough[data-split] .guideFrame {
+  display: grid;
+  /* Expanding the camera must not recenter the canvas under the pointer. */
+  align-items: start;
+  min-width: 0;
+  background: var(--bg);
+}
+.app.bookMode .chapterPage #walkthrough details.sceneCamera {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.app.bookMode .chapterPage #walkthrough .sceneCamera summary {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  margin: auto;
+  min-height: 40px;
+  font: 500 12px/1.2 var(--display);
+  color: var(--muted);
+  list-style: none;
+  cursor: pointer;
+  gap: 6px;
+}
+.sceneCamera summary::-webkit-details-marker {
+  display: none;
+}
+.app.bookMode .chapterPage #walkthrough .sceneCamera summary:hover {
+  color: var(--ink);
+}
+.chapterPage #walkthrough .sceneCamera .cameraStrip > span {
+  display: none;
+}
+@media (min-width: 860px) {
+  .chapterPage #walkthrough .gruViewer:has(.guideDetail) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(340px, 1fr);
+    grid-template-rows: auto auto 1fr auto;
+  }
+  .chapterPage #walkthrough .gruViewer .guideTabs {
+    grid-row: 1;
+  }
+  .chapterPage #walkthrough .gruViewer:has(.guideDetail) > .spatialStage {
+    grid-area: 2 / 1 / 5 / 2;
+    display: grid;
+    align-items: start;
+  }
+  .app.bookMode .chapterPage #walkthrough .gruViewer:has(.guideDetail) .guideQuestion {
+    text-align: left;
+    margin: 24px 24px 0;
+  }
+  .app.bookMode .chapterPage #walkthrough .gruViewer .guideDetail {
+    padding: 0 24px;
+  }
+  .app.bookMode .chapterPage #walkthrough .gruViewer .guideDetail > p {
+    font-size: 16px;
+  }
+
+  .chapterPage #walkthrough[data-split] {
+    display: grid;
+    grid-template-columns: minmax(0, 1.54fr) minmax(320px, 1fr);
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas: 'steps steps' 'figure question' 'figure detail';
+  }
+  .chapterPage #walkthrough[data-split]:has(.storySentence) {
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas: 'steps steps' 'sentence question' 'figure detail';
+  }
+  .chapterPage #walkthrough[data-split] .storySentence {
+    grid-area: sentence;
+  }
+  .chapterPage #walkthrough[data-split] .guideTabs {
+    grid-area: steps;
+  }
+  .app.bookMode .chapterPage #walkthrough[data-split] .guideQuestion {
+    grid-area: question;
+    padding: 24px 28px 0;
+    align-items: end;
+    align-self: end;
+  }
+  .chapterPage #walkthrough[data-split] .guideFrame {
+    grid-area: figure;
+  }
+  .app.bookMode .chapterPage #walkthrough[data-split] .guideDetail {
+    grid-area: detail;
+    padding: 12px 28px 24px;
+  }
+}
+@media (max-width: 859px) {
+  .app.bookMode .chapterPage #walkthrough[data-split] .guideQuestion {
+    font-size: 19px;
+    padding: 18px 16px 12px;
+    text-align: center;
+  }
+  .app.bookMode .chapterPage #walkthrough[data-split] .guideDetail {
+    padding: 15px 16px;
+  }
+  .app.bookMode .chapterPage #walkthrough .guideNav .guideNext {
+    min-height: 50px;
+  }
+}
+@media (max-width: 650px) {
+  .chapterPage :is(#walkthrough .guideTabs, .cinema[data-guided='true'] .frameLabels) button {
+    font-size: 12px;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .chapterPage #walkthrough .guideTabs:has(button:nth-child(5)) {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .chapterPage #walkthrough .guideTabs:has(button:nth-child(5)) button {
+    flex-direction: row;
+    min-height: 44px;
+    gap: 4px;
+  }
+}
+@media (max-width: 370px) {
+  .chapterPage #walkthrough .guideTabs:has(button:nth-child(5)) button span {
+    display: none;
+  }
+}
+.app.bookMode .chapterPage .guideMoves .guideBack {
+  width: 44px;
+  padding: 0;
+}
+.app.bookMode .chapterPage .cinema .sceneFocus .frameMath summary {
+  max-width: calc(100% - 232px);
+}
+.app.bookMode .chapterPage .guideMoves .stepAdvance {
+  min-height: 44px;
+  background: var(--deep);
+  color: var(--primary-text);
+}
+.chapterPage
+  :is(
+    .guideNav,
+    .guideMoves,
+    .guideTabs,
+    .frameLabels,
+    .firstGuess,
+    .storyPath,
+    .gruRecall,
+    .storySentence
+  )
+  button {
+  touch-action: manipulation;
+}
+.chapterPage
+  :is(
+    .guideNav,
+    .guideMoves,
+    .guideTabs,
+    .frameLabels,
+    .firstGuess,
+    .storyPath,
+    .gruRecall,
+    .storySentence
+  )
+  button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 560px) {
+  .app.bookMode .chapterPage .cinema .sceneFocus .frameMath summary {
+    max-width: calc(100% - 175px);
+  }
+}
+@media (max-width: 370px) {
+  .app.bookMode .chapterPage .cinema .sceneFocus .guideMoves {
+    grid-area: 2 / 1 / 3 / -1;
+  }
+  .app.bookMode .chapterPage .cinema .sceneFocus .frameMath summary {
+    max-width: 100%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .chapterPage
+    :is(
+      .guideNav,
+      .guideMoves,
+      .guideTabs,
+      .frameLabels,
+      .firstGuess,
+      .storyPath,
+      .gruRecall,
+      .storySentence
+    )
+    button {
+    transition:
+      background-color 0.16s,
+      color 0.16s,
+      box-shadow 0.16s,
+      border-color 0.16s;
+  }
+  .chapterPage :is(.guideNext, .guideBack) svg {
+    transition: transform 0.18s;
+  }
+  .chapterPage .guideNext:hover svg {
+    transform: translateX(3px);
+  }
+  .chapterPage .guideBack:enabled:hover svg {
+    transform: translateX(-3px);
+  }
+  .chapterPage
+    :is(
+      .guideNote:not([inert]),
+      .guideQuestion span[aria-hidden='false'],
+      .firstGuess [role='status'] p,
+      .gruRecall [role='status']
+    ) {
+    animation: guideReveal 0.2s ease-out;
+  }
+  @keyframes guideReveal {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}

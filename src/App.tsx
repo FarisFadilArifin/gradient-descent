@@ -1,5 +1,6 @@
 import { lazy, useEffect, useRef, useState, type CSSProperties } from 'react'
 import { LoadPanel } from './Loading'
+import { ChapterLocation, readingPlace } from './readingPlace'
 import { useStableCollapse } from './useStableCollapse'
 import { DecisionProgress, useChapterProgress } from './decisionProgress'
 import { practicePages, PracticeLinks } from './PracticeLinks'
@@ -61,6 +62,8 @@ import { visuals } from './visuals'
 import { deep } from './deep'
 import './openings.css'
 import { Overview, paths } from './Paths'
+import { numpyRoute, numpyTitle, numpyTopics } from './numpyPathInfo'
+const NumpyPath = lazy(() => import('./NumpyPath'))
 import { CourseMap } from './CourseMap'
 import { starterById } from './startPath'
 import './studio.css'
@@ -140,7 +143,8 @@ const number = (n: number) => String(n + 1).padStart(2, '0')
 const palette = (i: number) => ({ '--tint': modules[i].color }) as CSSProperties
 const route = () => location.hash.slice(1)
 export function App() {
-  const [address, go] = useState(route)
+  const [current, go] = useState(route)
+  const [address, section] = current.split('/')
   const page = useStableCollapse(address)
   const visual = visuals.findIndex((v) => address === 'visual-' + v.id)
   const slug = torchRoute(address) ? address.slice(6) : (visuals[visual]?.link ?? address)
@@ -159,6 +163,7 @@ export function App() {
   const guide = slug === 'study-guide'
   const pathIndex = paths.findIndex((_, i) => slug === 'path-' + (i + 1))
   const path = paths[pathIndex]
+  const numpy = address === numpyRoute
   const catalog = slug === 'curriculum' || !!path
   const wing = slug === 'wing-study'
   const firstLab = slug === 'first-lab'
@@ -169,6 +174,7 @@ export function App() {
   const caseIndex = studies.findIndex((s) => slug === 'case-' + s.id)
   const study = studies[caseIndex]
   const home =
+    !numpy &&
     !practice &&
     !research &&
     !models &&
@@ -183,7 +189,7 @@ export function App() {
     !wing &&
     !standalone
   const [tab, setTab] = useState(() =>
-    torchRoute(address) ? 5 : visual >= 0 ? 4 : recall('lesson-tab-' + slug, 4),
+    torchRoute(address) ? 5 : visual >= 0 || section ? 4 : recall('lesson-tab-' + slug, 4),
   )
   const [menu, toggleMenu] = useState(false)
   const reading = !!standalone || (lesson && tab === 4)
@@ -241,8 +247,11 @@ export function App() {
   const remaining = courseOrder.slice(lastChapter + 1).concat(courseOrder.slice(0, lastChapter + 1))
   const next = remaining.find((s) => !passed.has(s))
   const destination = continueLast ? last : !count ? 'first-lab' : next === undefined ? 'projects' : next
-  const resume = '#' + destination
-  const resumeTitle = continueLast || count ? (studyTopic(destination)?.title ?? 'Course projects') : ''
+  const { href: resume, caption } = readingPlace(destination)
+  const resumeTitle =
+    continueLast || count
+      ? (studyTopic(destination)?.title ?? 'Course projects') + (caption ? ' · ' + caption : '')
+      : ''
   const returnFromWing = recent.find((id) => id !== 'wing-study')
   const viewMode = (
     <div className="viewMode">
@@ -305,6 +314,7 @@ export function App() {
   }, [])
   useEffect(() => {
     const pageTitle =
+      (numpy ? numpyTopics.find(([id])=>id===section)?.[1] ?? numpyTitle : undefined) ??
       practice?.title ??
       (research ? 'Research track' : undefined) ??
       architecture?.title ??
@@ -345,6 +355,8 @@ export function App() {
     firstLab,
     standalone,
     path,
+    numpy,
+    section,
     cases,
     study,
     models,
@@ -352,16 +364,6 @@ export function App() {
     practice,
     research,
   ])
-  const lessonLink = (i: number) => {
-    const Icon = lessons[i].icon
-    return (
-      <button key={i} aria-current={i === id ? 'page' : undefined} onClick={() => navigate(i)}>
-        <Icon />
-        {lessons[i].title}
-        {complete[i] && <Check className="passed" aria-label="Completed" />}
-      </button>
-    )
-  }
   return (
     <div
       ref={page}
@@ -388,8 +390,8 @@ export function App() {
       <header className="topline">
         <div className="shell topbar">
           <a className="wordmark" href="#home">
-            <svg viewBox="2 2 36 36" width="34" height="34" aria-hidden="true">
-              <use href="/gradient-descent.svg#curve" />
+            <svg viewBox="0 0 100 100" width="34" height="34" aria-hidden="true">
+              <use href="/gradient-descent.svg?v=field#field" />
             </svg>
             <span>
               Gradient <span>Descent</span>
@@ -496,6 +498,7 @@ export function App() {
       </header>
       <DecisionProgress.Provider value={progress}>
         <div className="shell bodycontent" role="main" id="main-content" tabIndex={-1}>
+          {numpy && <LoadPanel layout="page" label="Opening NumPy path"><NumpyPath step={section}/></LoadPanel>}
           {practice && (
             <LoadPanel layout="page" label="Opening practice" key={practice.id}>
               <PracticeHub page={practice} passed={passed} />
@@ -523,25 +526,29 @@ export function App() {
           )}
           {reading && (
             <LoadPanel layout="reader" label="Opening chapter" key={address}>
-              <Reader
-                slug={slug}
-                complete={complete}
-                clip={visual}
-                blocked={!!modal}
-                pass={pass}
-                openLab={openWorkspace}
-              >
-                {firstLab && (
-                  <LoadPanel layout="panel" label="Loading practice lab">
-                    <FirstLab blocked={!!modal} />
-                  </LoadPanel>
-                )}
-              </Reader>
+              <ChapterLocation.Provider value={current}>
+                <Reader
+                  slug={slug}
+                  complete={complete}
+                  clip={visual}
+                  blocked={!!modal}
+                  pass={pass}
+                  openLab={openWorkspace}
+                >
+                  {firstLab && (
+                    <LoadPanel layout="panel" label="Loading practice lab">
+                      <FirstLab blocked={!!modal} />
+                    </LoadPanel>
+                  )}
+                </Reader>
+              </ChapterLocation.Provider>
             </LoadPanel>
           )}
           {models && (
             <LoadPanel layout={architecture ? 'reader' : 'page'} label="Opening model" key={slug}>
-              <ArchitectureReader item={architecture} blocked={!!modal} />
+              <ChapterLocation.Provider value={current}>
+                <ArchitectureReader item={architecture} blocked={!!modal} />
+              </ChapterLocation.Provider>
             </LoadPanel>
           )}
           {wing && (
@@ -554,7 +561,7 @@ export function App() {
             />
           )}
           {catalog && (
-            <CourseMap key={slug} {...{ pathIndex, passed, resume, resumeTitle, list }}>
+            <CourseMap key={slug} {...{ pathIndex, passed, resume, resumeTitle, list, last }}>
               {viewMode}
             </CourseMap>
           )}
@@ -881,17 +888,21 @@ export function App() {
               initial={modal === 'review' ? 3 : 0}
             >
               {courseOrder.map((id) => {
-                const item = supplementById.get(id) ?? starterById(id)
-                if (!item) return lessonLink(lookup(id))
+                const { href, caption } = readingPlace(id)
+                const Icon = lessons[lookup(id)]?.icon ?? BookOpen
                 return (
                   <a
                     key={id}
                     className="link progressStarter"
-                    href={'#' + id}
+                    href={href}
+                    aria-current={id === address ? 'page' : undefined}
                     onClick={() => open(null)}
                   >
-                    <BookOpen />
-                    {item.title}
+                    <Icon />
+                    <span>
+                      {studyTopic(id)?.title}
+                      {!passed.has(id) && caption && <small>{caption}</small>}
+                    </span>
                     {passed.has(id) && <Check className="passed" aria-label="Completed" />}
                   </a>
                 )

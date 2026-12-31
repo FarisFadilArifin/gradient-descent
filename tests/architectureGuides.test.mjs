@@ -40,6 +40,7 @@ test('all curriculum routes start with an animated situation and reach an intera
   const routes = [
     ...startIds,
     'vanishing-gradients',
+    'network-from-scratch',
     ...(await import('../src/researchLessons.ts')).researchLessons.map((l) => l.id),
     ...lessons.map((l) => l.id),
     ...visuals.map((v) => 'visual-' + v.id),

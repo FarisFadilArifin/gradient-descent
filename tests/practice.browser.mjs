@@ -158,10 +158,13 @@ for (const width of [390, 1440]) {
     for (const [i, slug] of ['activations', 'backpropagation'].entries()) {
       await page.goto(origin + '#' + slug)
       await loc('#decide').waitFor()
-      await press(loc('.studyShortcuts button').filter({ hasText: 'When to use it' }), false)
+      if (touch) await press('.mobileSections [aria-haspopup="dialog"]', false)
+      await press(loc('.chapterSections button').filter({ hasText: 'When to use it' }), false)
       const saved = () => page.evaluate((id) => localStorage.getItem('quiz-' + id), slug)
       const check = async () => {
-        await press('.dlProgress .dlJump', false)
+        assert.equal(await loc('.dlProgress .dlJump').count(), 0)
+        await press('#progress > summary', false)
+        assert.ok(await loc('#progress[open]').isVisible())
         for (const btn of await loc('#progress .readQuiz button').all()) {
           await press(btn)
           if (await btn.evaluate((el) => el.classList.contains('good'))) break
@@ -195,6 +198,9 @@ for (const width of [390, 1440]) {
       assert.equal(await loc('.chapterGoals [data-done="true"]').count(), 2)
       if (touch) await page.keyboard.press('Escape')
     }
+    await page.goto(origin + '#features-labels')
+    await press('.dlProgress .dlJump', false)
+    await loc('#progress[open] > summary:focus').waitFor()
     assert.deepEqual(issues, [])
   })
 }

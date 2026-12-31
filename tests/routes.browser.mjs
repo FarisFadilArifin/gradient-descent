@@ -56,7 +56,11 @@ async function checkControls(walk) {
     const nav = main.querySelector('.chapterSections')
     const jumps = [...(nav?.querySelectorAll('[data-jump]') ?? [])]
     const ids = jumps.map((button) => button.dataset.jump)
-    if (!['top', 'recall', 'code-walk', 'decide', 'diagnose', 'defend'].every((id) => ids.includes(id)))
+    if (
+      !['top', 'recap', 'recall', 'code-walk', 'decide', 'diagnose', 'defend'].every((id) =>
+        ids.includes(id),
+      )
+    )
       failures.push('missing chapter sections')
     if (new Set(jumps.map((button) => button.textContent)).size !== jumps.length)
       failures.push('duplicate section labels')
@@ -67,6 +71,37 @@ async function checkControls(walk) {
       main.querySelector('.chapterNavigator dialog [aria-label="Close"]')?.click()
       await Promise.resolve()
       if (main.querySelector('.chapterNavigator dialog')) failures.push('section picker did not close')
+    }
+    const story = ['.firstGuess', '#walkthrough', '#recap', '#recall', '#code-walk']
+    const sequence = [...main.querySelectorAll(story.join(','))]
+    if (sequence.length !== story.length || !story.every((sel, i) => sequence[i].matches(sel)))
+      failures.push('missing or misplaced prediction, example, recap or recall')
+    const prediction = main.querySelector('details.firstGuess')
+    if (!prediction || prediction.open) failures.push('prediction should be optional')
+    if (prediction) await press(prediction.querySelector('summary'))
+    const guesses = [...main.querySelectorAll('.firstGuess button')]
+    const explanation = main.querySelector('.firstGuess [role=status]')
+    const transfer = main.querySelector('#recap .storyTransfer details')
+    if (
+      guesses.length !== 2 ||
+      !explanation ||
+      explanation.textContent ||
+      !transfer ||
+      transfer.open ||
+      main.querySelectorAll('.storyPath button').length !== 3
+    )
+      failures.push('incomplete prediction or transfer')
+    for (const guess of guesses) {
+      await press(guess)
+      if (guess.getAttribute('aria-pressed') !== 'true' || !explanation?.textContent)
+        failures.push('prediction lacks feedback')
+    }
+    if (walk.chapter && localStorage.getItem('quiz-' + walk.id)) failures.push('a guess earned credit')
+    const tabs = [...main.querySelectorAll('#walkthrough :is(.guideTabs, .frameLabels) button')]
+    for (const link of main.querySelectorAll('.storyPath button')) {
+      const label = link.title.replace('Replay · ', '')
+      const tab = tabs.find((button) => button.getAttribute('aria-label')?.split(' · ').at(-1) === label)
+      if (!tab) failures.push('missing recap destination ' + label)
     }
     const lesson = main.querySelector('#decide')
     const d = walk.decision

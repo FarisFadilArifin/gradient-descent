@@ -14,12 +14,13 @@ import { readingModules as modules, supplements } from './readingOrder'
 import { researchLessons } from './researchLessons'
 import './researchTrack.css'
 import { startIds, starterById } from './startPath'
-import { paths } from './Paths'
+import { NumpyEntry,paths } from './Paths'
 import { Artwork } from './Art'
 import { Plate } from './Field'
 import { architectures } from './architectures'
 import { studies } from './caseCatalog'
 import './courseMap.css'
+import { readingPlace } from './readingPlace'
 import { StartSeries } from './StartSeries'
 
 const byId = new Map([...lessons, ...supplements].map((l) => [l.id, l]))
@@ -27,12 +28,14 @@ const number = (n: number) => String(n + 1).padStart(2, '0')
 
 export function CourseMap({
   pathIndex,
+  last,
   passed,
   resume,
   resumeTitle,
   list,
   children,
 }: {
+  last: string
   pathIndex: number
   passed: Set<string>
   resume: string
@@ -44,13 +47,15 @@ export function CourseMap({
   const filters = ['All modules', ...paths.map((p) => p.title)]
   const indices = path?.modules ?? modules.map((_, i) => i)
   const ids = [...(pathIndex <= 0 ? startIds : []), ...indices.flatMap((i) => modules[i].ids)]
-  const next = ids.find((id) => !passed.has(id))
+  const returning = ids.includes(last) && !passed.has(last)
+  const next = returning ? last : ids.find((id) => !passed.has(id))
   const remaining = ids.filter((id) => !passed.has(id)).length
-  const href = path ? '#' + (next ?? ids[0]) : resume
+  const place = readingPlace(next ?? ids[0])
+  const href = path ? place.href : resume
   const label = path
     ? !next
       ? 'Review lessons'
-      : next === ids[0]
+      : !returning && next === ids[0]
         ? 'Start path'
         : 'Continue path'
     : !next && resume === '#projects'
@@ -77,7 +82,8 @@ export function CourseMap({
             </a>
             <span>
               {path
-                ? (starterById(next ?? ids[0])?.title ?? byId.get(next ?? ids[0])?.title)
+                ? (starterById(next ?? ids[0])?.title ?? byId.get(next ?? ids[0])?.title) +
+                  (next && place.caption ? ' · ' + place.caption : '')
                 : resumeTitle || (next ? 'How machines learn' : '')}
             </span>
           </div>
@@ -111,6 +117,7 @@ export function CourseMap({
       </div>
       <PracticeLinks />
       {pathIndex <= 0 && <StartSeries passed={passed} />}
+      {(pathIndex <= 0 || pathIndex === 2) && <NumpyEntry/>}
       <a className="researchEntry" href="#research">
         <FlaskConical size={20} />
         <strong>Research track</strong>

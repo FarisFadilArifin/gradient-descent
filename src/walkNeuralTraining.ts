@@ -45,13 +45,13 @@ const descent: Guide = {
     {
       tab: 'Situation',
       title: 'Two settings give one error score',
-      note: 'Each spot is a pair of settings. Height shows the blur score, called loss. Watch the orange marker follow the valley toward sharper focus.',
+      note: 'Each spot represents two settings, the model’s weights. Height shows the blur score, called loss. Follow the orange marker from 6.732 toward sharper focus in the valley.',
       render: (view) => mountain(view, 0),
     },
     {
       tab: 'Slope',
-      title: 'A steep slope tells us which way to move',
-      note: 'Every spot is a pair of settings. Height is loss. The gradient points uphill. Subtract 0.22 times that gradient to move downhill, from the start to the first stop.',
+      title: 'Which way is downhill?',
+      note: 'Imagine nudging each weight separately. Together the two slopes form the gradient, which points straight uphill. Stepping the other way with a learning rate of 0.22 cuts the loss from 6.732 to 1.253.',
       render: (view) => mountain(view, 1),
     },
     {
@@ -59,30 +59,41 @@ const descent: Guide = {
       title: 'How far should we move?',
       control: ['Learning rate', 0.02, 0.5, 0.02, 0.22],
       note: (r) =>
-        'Multiply both slopes by ' +
+        'Subtract ' +
         n(r) +
-        ' and subtract. The settings become ' +
-        n(step(r)[0]) +
-        ' and ' +
-        n(step(r)[1]) +
-        '. A longer step can cross the valley and climb the opposite wall.',
+        ' times each slope from its weight. That gives a loss of ' +
+        loss(...step(r)).toFixed(3) +
+        '. ' +
+        (r === 0.22
+          ? 'Raise the learning rate to 0.5. Does the longer step land lower?'
+          : 'Compare with a rate of 0.22, which lands at 1.253. Lower means sharper focus.'),
       render: (view, r) => mountain(view, 1, undefined, [path[0], step(r)]),
     },
     {
       tab: 'Result',
       title: 'Measure again where you land',
       control: ['Updates', 1, 65, 1, 25],
-      note: (k, v) =>
-        'At your rate of ' +
-        v[2] +
-        ', update ' +
-        k +
-        ' reaches loss ' +
-        loss(...routeFor(v[2], k)[k]).toFixed(3) +
-        '. Each step follows a fresh gradient. ' +
-        (v[2] >= 0.42
-          ? 'Watch the model bounce across the valley. Try a smaller rate.'
-          : 'That lets the focus model turn with the valley.'),
+      note: (k, v) => {
+        const route = routeFor(v[2], k)
+        const before = loss(...route[k - 1])
+        const after = loss(...route[k])
+        // Near the bottom, distinct losses can round to the same label on the plot.
+        const digits = before.toFixed(3) === after.toFixed(3) ? 5 : 3
+        return (
+          'At a rate of ' +
+          n(v[2]) +
+          ', step ' +
+          k +
+          ' takes the loss from ' +
+          before.toFixed(digits) +
+          ' to ' +
+          after.toFixed(digits) +
+          '. ' +
+          (after > before
+            ? 'This step overshot. Go back to Step size and try a smaller rate.'
+            : 'Each new step uses the slope where the last one landed. That lets the path turn with the valley.')
+        )
+      },
       render: (view, x, v) => mountain(view, 0, undefined, routeFor(v[2], x)),
     },
   ],

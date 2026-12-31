@@ -6,6 +6,7 @@ export const reviewSteps: Record<string, readonly string[]> = {
   'features-labels': ['Input', 'Situation'],
   'learning-from-error': ['Update', 'Loss'],
   'honest-splits': ['Choose', 'Test'],
+  'network-from-scratch': ['Neurons', 'Gradients', 'Train'],
   'vanishing-gradients': ['Shrink', 'Shortcut', 'Grow'],
   framing: ['Checkout', 'Together'],
   python: ['Duplicates', 'Units'],

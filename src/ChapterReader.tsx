@@ -1,9 +1,13 @@
+import { ChapterLinks, ChapterResources } from './ChapterEnding'
 import { lazy, useEffect, useRef, useState, type ReactNode } from 'react'
 import {
-  ArrowLeft,
+  Bug,
   ArrowRight,
   ArrowUpRight,
   BookOpen,
+  BookA,
+  Layers,
+  Library,
   Check,
   ChevronDown,
   FlaskConical,
@@ -14,7 +18,15 @@ import {
 } from 'lucide-react'
 import { Dialog } from './Lab'
 import { lessons } from './course'
-import { readingModules as modules, flowChapter, supplements, order, quizIds } from './readingOrder'
+import {
+  readingModules as modules,
+  chapterNumbers as numbers,
+  scratchChapter,
+  flowChapter,
+  supplements,
+  order,
+  quizIds,
+} from './readingOrder'
 import { byResearchId } from './researchLessons'
 import { ResearchChapter } from './ResearchChapter'
 import { GradientChapter } from './GradientChapter'
@@ -42,7 +54,7 @@ import { LiveExperiment } from './LiveExperiment'
 import { introCode } from './introCode'
 import { PythonEditor, PythonExample } from './PythonExample'
 import { CodeWalkthrough } from './CodeWalkthrough'
-import { DecisionLesson } from './DecisionLesson'
+import { DecisionLesson, FurtherPractice } from './DecisionLesson'
 import { firstPass } from './firstPass'
 import { chapterWalks } from './chapterWalks'
 import { ModelGuide, Recall } from './ModelGuide'
@@ -52,6 +64,7 @@ import './chapterWalk.css'
 import './guidedReading.css'
 import { StudyLayer } from './StudyLayer'
 import { ChapterNavigation } from './ChapterNavigation'
+import { recall, remember } from './memory'
 import { ValleyLab } from './ValleyLab'
 import './readingPath.css'
 import { terms, type Term } from './terms'
@@ -60,6 +73,7 @@ import './lessonDepth.css'
 import { diagnostics } from './diagnostics'
 import { studies } from './caseCatalog'
 
+const ScratchChapter = lazy(() => import('./ScratchChapter'))
 const TransformerChapter = lazy(() =>
   import('./TransformerChapter').then((m) => ({ default: m.TransformerChapter })),
 )
@@ -81,12 +95,6 @@ const titles: Record<string, string> = {
   ...Object.fromEntries(supplements.map((s) => [s.id, s.title])),
   ...Object.fromEntries(startPath.map((s) => [s.id, s.title])),
   ...Object.fromEntries(lessons.map((l) => [l.id, l.title])),
-}
-const numbers: Record<string, string> = {
-  ...Object.fromEntries(startIds.map((id, i) => [id, '0.' + (i + 1)])),
-  ...Object.fromEntries(
-    modules.flatMap((m, i) => m.ids.map((slug, j) => [slug, i + 1 + '.' + (j + 1)])),
-  ),
 }
 const getModule = (slug: string) => modules.findIndex((m) => m.ids.includes(slug))
 function Index({ slug, complete }: { slug: string; complete: boolean[] }) {
@@ -166,11 +174,13 @@ function Highlight({ text }: { text: string }) {
 }
 
 function OpeningChapter({
+  resources,
   children,
   blocked,
   pass,
   passed,
 }: {
+  resources: (advanced: ReactNode) => ReactNode
   children: ReactNode
   blocked: boolean
   pass: () => void
@@ -226,117 +236,118 @@ function OpeningChapter({
         </h2>
         <GuidedExercise slug={intro} blocked={blocked} />
       </StudyLayer>
+      <CodeWalkthrough slug={intro} />
+      <DecisionLesson slug={intro} />
       <Checkpoint
         slug={intro}
         next={[startIds[1], titles[startIds[1]]]}
         pass={pass}
         previouslyPassed={passed}
       />
-      <details className="advancedPath">
-        <summary className="moreStudy">
-          Go deeper <span>Math, code & research</span>
-          <ChevronDown size={18} />
-        </summary>
-        <NewProblem slug={intro} />
-        <StudyLayer id="math" label="Math" title="Why a confident mistake costs more">
-          <p>
-            Suppose a teal dot gets an 80% chance of teal. The model leaves 20% for blue. Now reveal the
-            label. If it’s teal, keep 0.8. If it’s blue, keep 0.2. We want a small penalty when that
-            number is close to one, and a large penalty when it’s close to zero.
-          </p>
-          <p>
-            The natural logarithm, written ln, turns multiplication into addition. That matters when we
-            combine guesses. If two independent correct outcomes have probabilities 0.8 and 0.5, the
-            chance of both is 0.8 × 0.5 = 0.4. Taking the log lets us add the two contributions instead.
-            The minus sign turns a log probability into a cost we can minimize.
-          </p>
-          <div className="paperFormula">
-            Loss for one dot = −ln(probability assigned to its true color)
-          </div>
-          <p>
-            For our teal dot the cost is −ln(0.8) ≈ 0.223. A blue label would cost −ln(0.2) ≈ 1.609. The
-            model can improve this score even before a dot crosses the dividing line. That gives training
-            a signal when the count of correct answers hasn’t budged.
-          </p>
-          <CalculationTrace slug={intro} />
-        </StudyLayer>
-        <h2 id="practice">Why a curve helps</h2>
-        <p>
-          Look at the ends of the two arcs. Tilt the straight line to rescue one tip and it cuts through
-          the other group. More practice can improve the angle, but a straight line will always be
-          straight.
-        </p>
-        <p>
-          A neural network combines small calculations called neurons. Each can bend its output before
-          sending it forward. Stacking these calculations lets this network draw a curved boundary around
-          the two groups.
-        </p>
-        <table>
-          <thead>
-            <tr>
-              <th>Model</th>
-              <th>Correct on new dots</th>
-              <th>Mistakes</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Straight line</td>
-              <td>53 of 60</td>
-              <td>7</td>
-            </tr>
-            <tr>
-              <td>Neural network</td>
-              <td>59 of 60</td>
-              <td>1</td>
-            </tr>
-          </tbody>
-        </table>
-        <aside className="readerNote">
-          <Lightbulb />
-          <div>
-            <strong>Why use new dots?</strong>
+      {resources(
+        <>
+          <NewProblem slug={intro} />
+          <StudyLayer id="math" label="Math" title="Why a confident mistake costs more">
             <p>
-              A model could memorize the training examples. Setting examples aside before training gives
-              us a way to see how well the rule travels. We call this check validation.
+              Suppose a teal dot gets an 80% chance of teal. The model leaves 20% for blue. Now reveal
+              the label. If it’s teal, keep 0.8. If it’s blue, keep 0.2. We want a small penalty when
+              that number is close to one, and a large penalty when it’s close to zero.
             </p>
-          </div>
-        </aside>
-        <p>
-          If we use those validation dots repeatedly to choose the best curve, their labels influence our
-          choice. Save one final group, the test set, for after the choice is fixed. That gives us a
-          fresh estimate of performance.
-        </p>
-        <details className="answerFold">
-          <summary>
-            Can you spot why the line misses more dots? <ChevronDown />
-          </summary>
+            <p>
+              The natural logarithm, written ln, turns multiplication into addition. That matters when we
+              combine guesses. If two independent correct outcomes have probabilities 0.8 and 0.5, the
+              chance of both is 0.8 × 0.5 = 0.4. Taking the log lets us add the two contributions
+              instead. The minus sign turns a log probability into a cost we can minimize.
+            </p>
+            <div className="paperFormula">
+              Loss for one dot = −ln(probability assigned to its true color)
+            </div>
+            <p>
+              For our teal dot the cost is −ln(0.8) ≈ 0.223. A blue label would cost −ln(0.2) ≈ 1.609.
+              The model can improve this score even before a dot crosses the dividing line. That gives
+              training a signal when the count of correct answers hasn’t budged.
+            </p>
+            <CalculationTrace slug={intro} />
+          </StudyLayer>
+          <h2 id="practice">Why a curve helps</h2>
           <p>
-            Follow one arc around its bend. A straight line cuts across it. The network can turn with it.
-            On the same 60 new dots, that saves six mistakes.
+            Look at the ends of the two arcs. Tilt the straight line to rescue one tip and it cuts
+            through the other group. More practice can improve the angle, but a straight line will always
+            be straight.
           </p>
-        </details>
-        <StudyLayer id="code" label="Python" title="Compare two sets of guesses">
-          <h2 id="python">Compare two models that tie on accuracy</h2>
           <p>
-            Each row below contains the probabilities a model gave the true colors of three dots. A value
-            above 0.5 means the correct color won. Read the first number printed as a count and the
-            second as mean loss.
+            A neural network combines small calculations called neurons. Each can bend its output before
+            sending it forward. Stacking these calculations lets this network draw a curved boundary
+            around the two groups.
           </p>
-          <PythonExample slug={intro} lesson={introCode} />
-        </StudyLayer>
-        <ResearchStudy slug={intro} />
-        <p>
-          In the lab, violet circles and mint diamonds mark the two groups. Guess the missing label, then
-          train both models. Pause early and find a point whose prediction changes as the boundary moves.
-        </p>
-        <details className="labFold">
-          <summary>
-            <FlaskConical /> Train your first model <ChevronDown />
-          </summary>
-          {children}
-        </details>
-      </details>
+          <table>
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>Correct on new dots</th>
+                <th>Mistakes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Straight line</td>
+                <td>53 of 60</td>
+                <td>7</td>
+              </tr>
+              <tr>
+                <td>Neural network</td>
+                <td>59 of 60</td>
+                <td>1</td>
+              </tr>
+            </tbody>
+          </table>
+          <aside className="readerNote">
+            <Lightbulb />
+            <div>
+              <strong>Why use new dots?</strong>
+              <p>
+                A model could memorize the training examples. Setting examples aside before training
+                gives us a way to see how well the rule travels. We call this check validation.
+              </p>
+            </div>
+          </aside>
+          <p>
+            If we use those validation dots repeatedly to choose the best curve, their labels influence
+            our choice. Save one final group, the test set, for after the choice is fixed. That gives us
+            a fresh estimate of performance.
+          </p>
+          <details className="answerFold">
+            <summary>
+              Can you spot why the line misses more dots? <ChevronDown />
+            </summary>
+            <p>
+              Follow one arc around its bend. A straight line cuts across it. The network can turn with
+              it. On the same 60 new dots, that saves six mistakes.
+            </p>
+          </details>
+          <StudyLayer id="code" label="Python" title="Compare two sets of guesses">
+            <h2 id="python">Compare two models that tie on accuracy</h2>
+            <p>
+              Each row below contains the probabilities a model gave the true colors of three dots. A
+              value above 0.5 means the correct color won. Read the first number printed as a count and
+              the second as mean loss.
+            </p>
+            <PythonExample slug={intro} lesson={introCode} />
+          </StudyLayer>
+          <ResearchStudy slug={intro} />
+          <p>
+            In the lab, violet circles and mint diamonds mark the two groups. Guess the missing label,
+            then train both models. Pause early and find a point whose prediction changes as the boundary
+            moves.
+          </p>
+          <details className="labFold">
+            <summary>
+              <FlaskConical /> Train your first model <ChevronDown />
+            </summary>
+            {children}
+          </details>
+        </>,
+      )}
       <p>
         Next, you’ll estimate a café wait. Which clues are available when a customer places an order?
       </p>
@@ -381,6 +392,13 @@ const paired: Record<string, string[]> = {
 }
 export function ChapterReader({ slug, complete, pass, blocked, clip, openLab, children }: Props) {
   const [drawer, setDrawer] = useState(false)
+  const [cold, chooseCold] = useState<boolean>(
+    () => slug === 'transformers' && recall('transformers-cold', false),
+  )
+  const setCold = (next: boolean) => {
+    chooseCold(next)
+    remember('transformers-cold', next)
+  }
   const mod = getModule(slug),
     pos = order.indexOf(slug)
   const start = slug === intro
@@ -399,6 +417,16 @@ export function ChapterReader({ slug, complete, pass, blocked, clip, openLab, ch
         next={
           order[pos + 1] ? [order[pos + 1], titles[order[pos + 1]]] : ['projects', 'Course projects']
         }
+      />
+    )
+  if (slug === scratchChapter.id)
+    return (
+      <ScratchChapter
+        passed={complete[quizIds.indexOf(slug)]}
+        pass={pass}
+        outline={<Index slug={slug} complete={complete} />}
+        previous={[order[pos - 1], titles[order[pos - 1]]]}
+        next={[order[pos + 1], titles[order[pos + 1]]]}
       />
     )
   if (slug === flowChapter.id)
@@ -473,293 +501,70 @@ export function ChapterReader({ slug, complete, pass, blocked, clip, openLab, ch
   const next: [string, string] = order[pos + 1]
     ? [order[pos + 1], titles[order[pos + 1]]]
     : ['projects', 'Course projects']
-  const check = (
-    <Checkpoint
-      slug={slug}
-      next={next}
-      pass={pass}
-      previouslyPassed={complete[lessons.findIndex((l) => l.id === slug)]}
-    />
-  )
-  return (
-    <div className="readingGrid" data-guided="">
-      <article className="chapterPage" data-lesson={slug}>
-        <div className="readerTrail">
-          <nav aria-label="Course chapters">
-            <button className="showChapters" onClick={() => setDrawer(true)}>
-              <List /> Course outline <ChevronDown />
-            </button>
-          </nav>
-          <span className="trailChapter">
-            {numbers[slug]} <span>{start ? 'AI fundamentals' : modules[mod].title}</span>
-          </span>
-        </div>
-        {drawer && (
-          <Dialog title="All chapters" close={() => setDrawer(false)}>
-            <div
-              onClick={(e) => {
-                if ((e.target as Element).closest('a')) setDrawer(false)
-              }}
-            >
-              {index}
-            </div>
-          </Dialog>
-        )}
-        <header className="chapterHead" id="top">
-          <h1>{chapterTitle}</h1>
-          <p className="chapterIdea">{walk.intro}</p>
-          {variants.length > 0 && (
-            <div className="walkLinks">
-              <nav className="clipChoices" aria-label="Related visual lessons">
-                <a href={'#' + slug} aria-current={!alternate ? 'page' : undefined}>
-                  Core idea
+  const hasRelated = (decoder && !alternate) || !!paired[slug] || variants.length > 0
+  function resources(advanced: ReactNode) {
+    return (
+      <ChapterResources
+        examples={variants.length > 0}
+        links={
+          hasRelated && (
+            <nav className="clipChoices" aria-label="Related lessons">
+              {alternate && (
+                <a href={'#' + slug}>
+                  {titles[slug]}
+                  <ArrowUpRight />
                 </a>
-                {variants.map((v) => (
-                  <a
-                    key={v.id}
-                    aria-current={alternate && v.id === film.id ? 'page' : undefined}
-                    href={'#visual-' + v.id}
-                  >
-                    {v.id === 'dilation' ? 'Dilated' : v.id === 'depthwise' ? 'Depthwise' : v.title}
+              )}
+              {variants
+                .filter((v) => !alternate || v.id !== film.id)
+                .map((v) => (
+                  <a key={v.id} href={'#visual-' + v.id}>
+                    {v.title}
+                    <ArrowUpRight />
                   </a>
                 ))}
-              </nav>
-            </div>
-          )}
-        </header>
-        <ChapterNavigation check={alternate ? undefined : 'progress'} />
-        <div className="modelReader walkIntro">
-          {showIllustrationFirst ? (
-            illustration
-          ) : (
-            <ModelGuide guide={walk} blocked={blocked || drawer} route={route} />
-          )}
-          {!alternate && vocabulary.some((t) => terms[t as Term]) && (
-            <details className="chapterTerms">
-              <summary>
-                <BookOpen size={16} />
-                Key terms in this chapter <ChevronDown size={15} />
-              </summary>
-              {vocabulary.map(
-                (t) =>
-                  terms[t as Term] && (
-                    <p key={t}>
-                      <strong>{t}. </strong>
-                      {terms[t as Term][0]} {terms[t as Term][2]}
-                    </p>
-                  ),
+              {['neural-networks', 'activations', 'backpropagation'].includes(slug) && (
+                <a href={'#' + scratchChapter.id}>
+                  {scratchChapter.title}
+                  <ArrowUpRight />
+                </a>
               )}
-            </details>
-          )}
-          <Recall questions={walk.recall} practice />
-        </div>
-        <CodeWalkthrough slug={route} />
-        <DecisionLesson slug={route} />
-        {start ? (
-          <OpeningChapter pass={pass} passed={complete[lessons.length]} blocked={blocked || drawer}>
-            {children}
-          </OpeningChapter>
-        ) : decoder ? (
-          <TransformerChapter blocked={blocked || drawer} open={() => openLab(0)} clip={clip}>
-            {alternate ? <Checkpoint slug={slug} clip={clip} /> : check}
-          </TransformerChapter>
-        ) : (
-          <>
-            <StudyLayer
-              id="worked"
-              label="Practice"
-              title={alternate ? film.short : plan[slug].question}
-            >
-              <p>{alternate ? film.example : plan[slug].intuition}</p>
-              {!showIllustrationFirst && illustration}
-              <h2 id="idea">{alternate ? 'What did the example show?' : 'What changed?'}</h2>
-              <p>{alternate ? film.frames[3][2] : guide.idea}</p>
-              <h2 id="experiment" tabIndex={-1}>
-                Try it yourself
-              </h2>
-              {alternate ? (
-                <LiveExperiment slug={slug} clip={clip} />
-              ) : (
-                <GuidedExercise slug={slug} blocked={blocked || drawer} />
+              {decoder && !alternate && (
+                <a href={'#' + flowChapter.id}>
+                  {flowChapter.title}
+                  <ArrowUpRight />
+                </a>
               )}
-            </StudyLayer>
-            {alternate ? <Checkpoint slug={slug} clip={clip} /> : check}
-            <details className="advancedPath">
-              <summary className="moreStudy">
-                Go deeper <span>Math, code & research</span>
-                <ChevronDown size={18} />
-              </summary>
-              {stability && <ValleyLab blocked={blocked || drawer} />}
-              {!alternate && <NewProblem slug={slug} />}
-              <StudyLayer id="math" label="Math" title={lesson.derivation}>
-                <h2>{text.heading}</h2>
-                <p>{text.story}</p>
-                <p>
-                  <Highlight text={notes![0]} />
-                </p>
-                <h2 id="origin">{lesson.origin}</h2>
-                {lesson.foundations.map((p) => (
-                  <p key={p}>{p}</p>
-                ))}
-                <h2 id="example">{exampleHeading}</h2>
-                <p>{text.reasoning}</p>
-                {film ? (
-                  <>
-                    <p>{film.frames[3][2]}</p>
-                    <a
-                      className="paperLink"
-                      href={'https://arxiv.org/abs/' + film.paper}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      Read the original paper <ArrowUpRight />
-                    </a>
-                  </>
-                ) : (
-                  <>
-                    <table className="chapterMath">
-                      <thead>
-                        <tr>
-                          <th>Step</th>
-                          <th>{spec ? 'Calculation at the starting value' : 'Calculation'}</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {worked.frames.map(([name, , math], i) => (
-                          <tr key={i}>
-                            <td>{name}</td>
-                            <td>
-                              <code>{math}</code>
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </>
-                )}
-                <details className="answerFold">
-                  <summary>
-                    {prediction.question}
-                    <ChevronDown />
-                  </summary>
-                  <p>{prediction.clue}</p>
-                  <p>
-                    <strong>{prediction.options[prediction.correct]}.</strong> {prediction.why}
-                  </p>
-                </details>
-                <h2 id="derivation">Follow the calculation</h2>
-                {lesson.reasoning.map((p, i) => (
-                  <div className="reasoningStep" key={p}>
-                    <span>{i + 1}</span>
-                    <p>{p}</p>
-                  </div>
-                ))}
-                <div className="paperFormula">{lesson.formula}</div>
-                <CalculationTrace slug={slug} />
-              </StudyLayer>
-              <StudyLayer
-                id="code"
-                label="Python"
-                title={
-                  slug === 'convolution'
-                    ? 'Build an edge detector from one row'
-                    : 'Run the example from the picture'
-                }
-              >
-                <h2 id="python">
-                  {slug === 'convolution'
-                    ? 'Start with a black and white stripe'
-                    : 'Start with the original numbers'}
-                </h2>
-                {slug === 'convolution' && (
-                  <p>
-                    Take three identical rows. Each one starts with two dark pixels (0) and ends with a
-                    bright pixel (1). The same filter you used on the butterfly now has only one
-                    difference to calculate per row.
-                  </p>
-                )}
-                {slug === 'gradient-descent' && (
-                  <>
-                    <p>
-                      These are the two weights behind the landscape. The first part of the gradient
-                      measures distance across the valley. The second accounts for the bend and the climb
-                      along its length.
-                    </p>
-                    <PythonEditor
-                      slug="ravine"
-                      code={`from math import sin, cos
-x, y = 2.0, -1.62
-for step in range(66):
-    gap = x - 0.86 * sin(1.55 * y)
-    error = gap**2 + 0.17 * y**2
-    if step in (0, 1, 25, 65):
-        print(step, round(error, 3))
-    dx = 2 * gap
-    dy = 0.34 * y - dx * 0.86 * 1.55 * cos(1.55 * y)
-    x, y = x - 0.22 * dx, y - 0.22 * dy`}
-                      expected={'0 6.732\n1 1.253\n25 0.223\n65 0.009'}
-                    />
-                    <p>
-                      Now hold the second weight at zero. That leaves the white line from the experiment.
-                    </p>
-                  </>
-                )}
-                <p>{guide.edit}</p>
-                <PythonEditor
-                  slug={slug + '-picture'}
-                  code={guide.code}
-                  expected={guide.output}
-                  picture
-                />
-                <h2>Try the idea in another problem</h2>
-                <h3>{lesson.application}</h3>
-                <p>{lesson.setup}</p>
-                <PythonExample slug={slug} lesson={lesson} />
-                <h2 id="practice">Putting it to work</h2>
-                <ul className="learningGoals">
-                  {lesson.goals.map((goal) => (
-                    <li key={goal}>
-                      <Check />
-                      {goal}
-                    </li>
-                  ))}
-                </ul>
-                <p>
-                  <Highlight text={notes![1]} />
-                </p>
-                <aside className="readerNote warning">
-                  <TriangleAlert />
-                  <div>
-                    <strong>Watch out</strong>
-                    <p>
-                      <Highlight text={notes![2]} />
-                    </p>
-                  </div>
-                </aside>
-                <p>{text.takeaway}</p>
-                <div className="readingActions">
-                  <button onClick={() => openLab(0)}>
-                    <FlaskConical />
-                    Try the experiment <ArrowUpRight />
-                  </button>
-                  <button onClick={() => openLab(2)}>
-                    Explore the math <ArrowRight />
-                  </button>
-                  {mod === 5 && (
-                    <button onClick={() => openLab(5)}>
-                      <CodeXml />
-                      Build in PyTorch
-                    </button>
-                  )}
-                </div>
-              </StudyLayer>
-              <ResearchStudy slug={slug} />
-            </details>
-          </>
-        )}
+              {paired[slug]?.map((k) => (
+                <a href={'#model-' + k} key={k}>
+                  {architectures.find((a) => a.id === k)?.title}
+                  <ArrowUpRight />
+                </a>
+              ))}
+              {paired[slug] && (
+                <a href="#architectures">
+                  All model architectures
+                  <ArrowUpRight />
+                </a>
+              )}
+            </nav>
+          )
+        }
+      >
+        <details className="advancedPath">
+          <summary className="moreStudy">
+            <Layers /> Math, code & research <ChevronDown />
+          </summary>
+          {advanced}
+        </details>
         {!start && !alternate && <ChallengeLab route={slug} />}
         {gradientProbe && (
-          <StudyLayer id="gradient-probe" label="Debug" title={gradientProbe.title}>
+          <StudyLayer
+            id="gradient-probe"
+            icon={<Bug />}
+            label="Debug gradients"
+            title={gradientProbe.title}
+          >
             <p>{gradientProbe.prompt}</p>
             <PythonEditor
               slug={'probe-' + slug}
@@ -772,26 +577,25 @@ for step in range(66):
             </a>
           </StudyLayer>
         )}
-        {slug === 'transformers' && !alternate && (
-          <a className="flowLink" href={'#' + flowChapter.id}>
-            {flowChapter.title} <ArrowUpRight size={16} />
-          </a>
-        )}
-        {paired[slug] && (
-          <div className="modelTrail">
-            <a href="#architectures">
-              Model architectures <ArrowUpRight size={14} />
-            </a>
-            {paired[slug].map((k) => (
-              <a href={'#model-' + k} key={k}>
-                {architectures.find((a) => a.id === k)?.title}
-              </a>
-            ))}
-          </div>
+        {!alternate && vocabulary.some((t) => terms[t as Term]) && (
+          <details className="chapterTerms" id="key-terms">
+            <summary>
+              <BookA /> Key terms <ChevronDown size={15} />
+            </summary>
+            {vocabulary.map(
+              (t) =>
+                terms[t as Term] && (
+                  <p key={t}>
+                    <strong>{t}. </strong>
+                    {terms[t as Term][0]} {terms[t as Term][2]}
+                  </p>
+                ),
+            )}
+          </details>
         )}
         <details className="chapterExtensions">
           <summary>
-            More practice & resources <ChevronDown size={18} />
+            <Library /> Practice & resources <ChevronDown size={18} />
           </summary>
           {!start && (
             <a className="chapterProject" href={'#project-' + (mod + 1)}>
@@ -835,33 +639,282 @@ for step in range(66):
               </a>
             </div>
           )}
+          {hasRelated && <FurtherPractice />}
         </details>
-        <nav className="chapterLinks" aria-label="Chapter navigation">
-          {pos > 0 && (
-            <a href={'#' + order[pos - 1]}>
-              <small>
-                <ArrowLeft />
-                Previous chapter
-              </small>
-              {numbers[order[pos - 1]]} {titles[order[pos - 1]]}
-            </a>
-          )}
-          {pos < order.length - 1 ? (
-            <a href={'#' + order[pos + 1]}>
-              <small>
-                Next chapter <ArrowRight />
-              </small>
-              {numbers[order[pos + 1]]} {titles[order[pos + 1]]}
-            </a>
+      </ChapterResources>
+    )
+  }
+  const check = (
+    <Checkpoint
+      slug={slug}
+      next={next}
+      pass={pass}
+      previouslyPassed={complete[lessons.findIndex((l) => l.id === slug)]}
+    />
+  )
+  return (
+    <div className="readingGrid" data-guided="">
+      <article className="chapterPage" data-lesson={slug}>
+        <div className="readerTrail">
+          <nav aria-label="Course chapters">
+            <button className="showChapters" onClick={() => setDrawer(true)}>
+              <List /> Course outline <ChevronDown />
+            </button>
+          </nav>
+          <span className="trailChapter">
+            {numbers[slug]} <span>{start ? 'AI fundamentals' : modules[mod].title}</span>
+          </span>
+          <ChapterNavigation check={alternate ? undefined : 'progress'} />
+        </div>
+        {drawer && (
+          <Dialog title="All chapters" close={() => setDrawer(false)}>
+            <div
+              onClick={(e) => {
+                if ((e.target as Element).closest('a')) setDrawer(false)
+              }}
+            >
+              {index}
+            </div>
+          </Dialog>
+        )}
+        <header className="chapterHead" id="top">
+          <h1>{chapterTitle}</h1>
+          <p className="chapterIdea">{walk.intro}</p>
+        </header>
+        <div className="modelReader walkIntro">
+          {showIllustrationFirst ? (
+            illustration
           ) : (
-            <a href="#projects">
-              <small>
-                Keep practicing <ArrowRight />
-              </small>
-              Course projects
-            </a>
+            <ModelGuide
+              guide={walk}
+              blocked={blocked || drawer}
+              route={route}
+              prefix={route === 'transformers' ? { cold, setCold } : undefined}
+            />
           )}
-        </nav>
+          <Recall questions={walk.recall} practice />
+        </div>
+        {start ? (
+          <OpeningChapter
+            resources={resources}
+            pass={pass}
+            passed={complete[lessons.length]}
+            blocked={blocked || drawer}
+          >
+            {children}
+          </OpeningChapter>
+        ) : decoder ? (
+          <TransformerChapter
+            resources={resources}
+            blocked={blocked || drawer}
+            open={() => openLab(0)}
+            clip={clip}
+            cold={cold}
+            setCold={setCold}
+          >
+            <CodeWalkthrough slug={route} />
+            <DecisionLesson slug={route} />
+            {alternate ? <Checkpoint slug={slug} clip={clip} /> : check}
+          </TransformerChapter>
+        ) : (
+          <>
+            <StudyLayer
+              id="worked"
+              label="Practice"
+              title={alternate ? film.short : plan[slug].question}
+            >
+              <p>{alternate ? film.example : plan[slug].intuition}</p>
+              {!showIllustrationFirst && illustration}
+              <h2 id="idea">{alternate ? 'What did the example show?' : 'What changed?'}</h2>
+              <p>{alternate ? film.frames[3][2] : guide.idea}</p>
+              <h2 id="experiment" tabIndex={-1}>
+                Try it yourself
+              </h2>
+              {alternate ? (
+                <LiveExperiment slug={slug} clip={clip} />
+              ) : (
+                <GuidedExercise slug={slug} blocked={blocked || drawer} />
+              )}
+            </StudyLayer>
+            <CodeWalkthrough slug={route} />
+            <DecisionLesson slug={route} />
+            {alternate ? <Checkpoint slug={slug} clip={clip} /> : check}
+            {resources(
+              <>
+                {stability && <ValleyLab blocked={blocked || drawer} />}
+                {!alternate && <NewProblem slug={slug} />}
+                <StudyLayer id="math" label="Math" title={lesson.derivation}>
+                  <h2>{text.heading}</h2>
+                  <p>{text.story}</p>
+                  <p>
+                    <Highlight text={notes![0]} />
+                  </p>
+                  <h2 id="origin">{lesson.origin}</h2>
+                  {lesson.foundations.map((p) => (
+                    <p key={p}>{p}</p>
+                  ))}
+                  <h2 id="example">{exampleHeading}</h2>
+                  <p>{text.reasoning}</p>
+                  {film ? (
+                    <>
+                      <p>{film.frames[3][2]}</p>
+                      <a
+                        className="paperLink"
+                        href={'https://arxiv.org/abs/' + film.paper}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        Read the original paper <ArrowUpRight />
+                      </a>
+                    </>
+                  ) : (
+                    <>
+                      <table className="chapterMath">
+                        <thead>
+                          <tr>
+                            <th>Step</th>
+                            <th>{spec ? 'Calculation at the starting value' : 'Calculation'}</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {worked.frames.map(([name, , math], i) => (
+                            <tr key={i}>
+                              <td>{name}</td>
+                              <td>
+                                <code>{math}</code>
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </>
+                  )}
+                  <details className="answerFold">
+                    <summary>
+                      {prediction.question}
+                      <ChevronDown />
+                    </summary>
+                    <p>{prediction.clue}</p>
+                    <p>
+                      <strong>{prediction.options[prediction.correct]}.</strong> {prediction.why}
+                    </p>
+                  </details>
+                  <h2 id="derivation">Follow the calculation</h2>
+                  {lesson.reasoning.map((p, i) => (
+                    <div className="reasoningStep" key={p}>
+                      <span>{i + 1}</span>
+                      <p>{p}</p>
+                    </div>
+                  ))}
+                  <div className="paperFormula">{lesson.formula}</div>
+                  <CalculationTrace slug={slug} />
+                </StudyLayer>
+                <StudyLayer
+                  id="code"
+                  label="Python"
+                  title={
+                    slug === 'convolution'
+                      ? 'Build an edge detector from one row'
+                      : 'Run the example from the picture'
+                  }
+                >
+                  <h2 id="python">
+                    {slug === 'convolution'
+                      ? 'Start with a black and white stripe'
+                      : 'Start with the original numbers'}
+                  </h2>
+                  {slug === 'convolution' && (
+                    <p>
+                      Take three identical rows. Each one starts with two dark pixels (0) and ends with a
+                      bright pixel (1). The same filter you used on the butterfly now has only one
+                      difference to calculate per row.
+                    </p>
+                  )}
+                  {slug === 'gradient-descent' && (
+                    <>
+                      <p>
+                        These are the two weights behind the landscape. The first part of the gradient
+                        measures distance across the valley. The second accounts for the bend and the
+                        climb along its length.
+                      </p>
+                      <PythonEditor
+                        slug="ravine"
+                        code={`from math import sin, cos
+x, y = 2.0, -1.62
+for step in range(66):
+    gap = x - 0.86 * sin(1.55 * y)
+    error = gap**2 + 0.17 * y**2
+    if step in (0, 1, 25, 65):
+        print(step, round(error, 3))
+    dx = 2 * gap
+    dy = 0.34 * y - dx * 0.86 * 1.55 * cos(1.55 * y)
+    x, y = x - 0.22 * dx, y - 0.22 * dy`}
+                        expected={'0 6.732\n1 1.253\n25 0.223\n65 0.009'}
+                      />
+                      <p>
+                        Now hold the second weight at zero. That leaves the white line from the
+                        experiment.
+                      </p>
+                    </>
+                  )}
+                  <p>{guide.edit}</p>
+                  <PythonEditor
+                    slug={slug + '-picture'}
+                    code={guide.code}
+                    expected={guide.output}
+                    picture
+                  />
+                  <h2>Try the idea in another problem</h2>
+                  <h3>{lesson.application}</h3>
+                  <p>{lesson.setup}</p>
+                  <PythonExample slug={slug} lesson={lesson} />
+                  <h2 id="practice">Putting it to work</h2>
+                  <ul className="learningGoals">
+                    {lesson.goals.map((goal) => (
+                      <li key={goal}>
+                        <Check />
+                        {goal}
+                      </li>
+                    ))}
+                  </ul>
+                  <p>
+                    <Highlight text={notes![1]} />
+                  </p>
+                  <aside className="readerNote warning">
+                    <TriangleAlert />
+                    <div>
+                      <strong>Watch out</strong>
+                      <p>
+                        <Highlight text={notes![2]} />
+                      </p>
+                    </div>
+                  </aside>
+                  <p>{text.takeaway}</p>
+                  <div className="readingActions">
+                    <button onClick={() => openLab(0)}>
+                      <FlaskConical />
+                      Try the experiment <ArrowUpRight />
+                    </button>
+                    <button onClick={() => openLab(2)}>
+                      Explore the math <ArrowRight />
+                    </button>
+                    {mod === 5 && (
+                      <button onClick={() => openLab(5)}>
+                        <CodeXml />
+                        Build in PyTorch
+                      </button>
+                    )}
+                  </div>
+                </StudyLayer>
+                <ResearchStudy slug={slug} />
+              </>,
+            )}
+          </>
+        )}
+        <ChapterLinks
+          previous={pos > 0 ? [order[pos - 1], titles[order[pos - 1]]] : undefined}
+          next={next}
+        />
       </article>
     </div>
   )

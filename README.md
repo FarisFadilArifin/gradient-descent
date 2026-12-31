@@ -1,8 +1,26 @@
 # Gradient Descent
 
-An interactive textbook for machine learning and deep learning. Explore 76 chapters, 33 model guides and 12 Python projects. Each chapter pairs a visual explanation with code you can step through, a decision about when to use the technique and a failure to diagnose. The course runs in the browser without an account or API keys.
+An interactive textbook for machine learning and deep learning. Explore 77 chapters, 33 model guides and 12 Python projects. Each chapter pairs a visual explanation with code you can step through, a decision about when to use the technique and a failure to diagnose. The course runs in the browser without an account or API keys.
 
 ## Explore the figures
+
+[Neural networks from scratch with NumPy](./#path-numpy) is a separate 35-lesson path for beginners. Start with arithmetic, build a network for two switches, then train a handwritten digit recognizer. The final project checks seven functions individually and lets you draw with the weights you trained. The browser keeps progress, code and the most recently completed model on this device.
+
+The [MNIST subset](public/digits/README.md) contains 5,000 training pictures and 1,000 held-out examples. The notebook download includes those pictures. Run its data cell before the digit exercises. The reference network uses 784 inputs, 32 ReLU units and 10 outputs. The drawing pad centers your strokes and uses the saved weights locally. The percentage next to a guess is the model’s assigned probability and can be high even when the guess is wrong.
+
+See [Teaching a chapter through one example](TEACHING.md) for the design, research and checks behind the lessons.
+
+Open [Build a neural network from scratch](./#network-from-scratch) in module 6. Follow one pair of switches through two ReLU units, work out a gradient by hand, and train all nine parameters on the four XOR examples in plain Python. The code runs locally in the browser and can be saved as a Python file.
+
+Each of the 77 chapters, 33 model guides and seven visual variants starts with an ungraded question about its example. Try an answer or go straight to the figure. In **Recap**, choose a replay link to return to that step in the walkthrough. Try the new situation in your own words before selecting **Show answer**. These steps leave quiz and case progress unchanged.
+
+In **Transformers**, switch between fire and snowstorm on the **Heads** step. Notice what changes even though the temperature head gives each clue the same share in this small model. Continue to **Result** to compare the chances of each ending. **Practice** uses the same clue you selected.
+
+Use **In this chapter** to jump between the example, practice, code and reference material. On smaller screens, swipe across the section names or use **All sections** for the full list. Choosing a section opens any folded material around it.
+
+**Continue learning** and **My study** reopen the section where you left off. Once you have passed either the quiz or the case review, these links take you to the remaining activity. The Python walkthrough keeps the selected input and line in this browser. To start at the introduction, open a chapter from the course outline or search by title or number, such as `2.5`.
+
+**Quick check** explains an answer immediately. You can keep going after a miss and retry just the questions you missed at the end. This practice does not affect chapter credit.
 
 Each chapter opens with a short idea and a worked example. The visible 3D example repeats its current operation automatically. Select a named step to compare stages, or choose Next to move forward. Use Show calculation for the arithmetic. The final step points to an experiment or a slider in the figure.
 
@@ -68,13 +86,13 @@ Open `/#autoencoders` and compare **Same** with **Far apart**. The small marks s
 
 ## Model architectures
 
-Open `/#architectures` or choose **Model architectures** in the deep learning module. Browse seven families, or search by name or by the problem a model solves. Each lesson pairs an adjustable example with a Python calculation, an architecture question and a primary paper. The library is optional and does not change the 76-chapter progress total.
+Open `/#architectures` or choose **Model architectures** in the deep learning module. Browse seven families, or search by name or by the problem a model solves. Each lesson pairs an adjustable example with a Python calculation, an architecture question and a primary paper. The library is optional and does not change the 77-chapter progress total.
 
 Open **Experiment** in `/#model-lstm`, `/#model-gru`, `/#model-resnet` or `/#model-cbam` to run a tiny working cell or block. Each uses hand-picked weights to isolate a mechanism. Read the trained-model test underneath for the controls needed to make a stronger claim.
 
 ## Chapter experiments
 
-Choose **Trace code** in any of the 76 chapters, seven visual lessons or 33 architecture lessons. Select a Python line or use the up and down arrows to see its value, diagram and explanation. Change the input to compare that same line in three scenarios. **Run** executes all six lines in the browser. The download button saves the displayed program as a Python file.
+Choose **Trace code** in any of the 77 chapters, seven visual lessons or 33 architecture lessons. Select a Python line or use the up and down arrows to see its value, diagram and explanation. Change the input to compare that same line in three scenarios. **Run** executes all six lines in the browser. The download button saves the displayed program as a Python file.
 
 Try `/#gradient-descent` and select `w = w - step`. Where will the dot land if you change the learning rate from 0.5 to 1.1? Choose **Next line** to compare the loss with the starting value of 4. For a different experiment, open `/#visual-dilation` and count the gaps between the nine sampled pixels. Compare that footprint with the densely connected region in `/#model-vgg`.
 

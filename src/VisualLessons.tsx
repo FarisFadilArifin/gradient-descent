@@ -1,7 +1,8 @@
-import { useOnScreen, useReducedMotion } from './motion'
+import { GuideNav, stepKey } from './GuideControls'
+import { keepDiagramPosition, useOnScreen, useReducedMotion } from './motion'
 import { SizedText } from './SizedText'
 import { useEffect, useMemo, useState, useRef, type CSSProperties } from 'react'
-import { ArrowRight, ArrowUpRight, ChevronRight, Lightbulb, Sigma } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronRight, Lightbulb, Sigma } from 'lucide-react'
 import { useWingScene, wingCaption } from './wingScenes'
 import ConvolutionScan from './ConvolutionScan'
 import { illustrated } from './illustrated'
@@ -24,6 +25,7 @@ import { Choices, Continue } from './Guided'
 import { predictions } from './predictions'
 import { Insights } from './Insights.tsx'
 import { reveal } from './StudyShortcuts'
+import { FirstGuess, StoryRecap } from './LessonStory'
 const seq = (n: number) => Array.from({ length: n }, (_, i) => i)
 const f = (v: number) => v.toFixed(2)
 const filmSteps = [
@@ -663,7 +665,7 @@ function Film({
   const finalStep = s === frames.length - 1
   const advance = () => {
     if (!finalStep) return jump(s + 1)
-    if (embedded && wing) return reveal('recall', stage.current?.closest('article') ?? null)
+    if (embedded && wing) return reveal('recap', stage.current?.closest('article') ?? null)
     const target = stage.current
       ?.closest('article')
       ?.querySelector<HTMLElement>(slug === 'transformers' && clip ? '#norm-practice' : '#experiment')
@@ -708,6 +710,7 @@ function Film({
   }
   const spatial = explaining && (descent || neuron || !!renderSpatial)
   const scan = slug === 'convolution' && !clip && explaining
+  const opening = embedded && explaining && slug === 'convolution'
   const labels = scan ? ['Photo', 'Patch', 'Filter', 'Edge map'] : names
   const scene = sensor ? (
     <SensorFlow value={n} adjust={adjust} step={s} active={!suspended} />
@@ -727,6 +730,7 @@ function Film({
 
   return (
     <div className="flowPage examplePage">
+      {opening && <FirstGuess route={route} />}
       {!embedded && (
         <div className="flowHeading">
           <h1 ref={heading} tabIndex={-1}>
@@ -741,11 +745,18 @@ function Film({
         ref={stage}
         className="cinema"
         data-paused={suspended}
+        id={opening ? 'walkthrough' : undefined}
         style={{ '--time': '2.8s' } as CSSProperties}
       >
         {explaining && (!scan || embedded) && (
           <div className="frameNav">
-            <div className="frameLabels" role="group" aria-label="Explore the diagram">
+            <div
+              className="frameLabels"
+              onClickCapture={keepDiagramPosition}
+              onKeyDown={stepKey}
+              role="group"
+              aria-label="Explore the diagram"
+            >
               {labels.map((label, i) => (
                 <button
                   key={i}
@@ -763,7 +774,17 @@ function Film({
           </div>
         )}
         {scan ? (
-          <ConvolutionScan blocked={blocked} step={s} />
+          <>
+            <ConvolutionScan blocked={blocked} step={s} />
+            {opening && (
+              <GuideNav
+                step={s}
+                go={jump}
+                total={labels.length}
+                next={finalStep ? undefined : 'Next · ' + labels[s + 1]}
+              />
+            )}
+          </>
         ) : (
           <>
             <div className={'animatedSheet' + (sensor || spatial ? ' spatialSheet' : '')}>
@@ -943,12 +964,23 @@ function Film({
                   </details>
                   <div className="guideMoves">
                     <button
+                      className="guideBack"
+                      aria-label="Previous step"
+                      title="Previous step"
+                      disabled={!s}
+                      onClickCapture={keepDiagramPosition}
+                      onClick={() => jump(s - 1)}
+                    >
+                      <ArrowLeft size={17} />
+                    </button>
+                    <button
                       className="stepAdvance"
+                      onClickCapture={finalStep ? undefined : keepDiagramPosition}
                       onClick={advance}
                       aria-label={finalStep ? undefined : 'Next step'}
                     >
                       <SizedText
-                        options={['Next', embedded && wing ? 'Test your memory' : 'Try it yourself']}
+                        options={['Next', embedded && wing ? 'Go to recap' : 'Try it yourself']}
                         active={Number(finalStep)}
                       />
                       <ArrowRight />
@@ -960,6 +992,7 @@ function Film({
           </>
         )}
       </div>
+      {opening && <StoryRecap route={route} tabs={labels} replay={jump} />}
       {!embedded && (
         <details className="exampleExtras">
           <summary>Tips &amp; lesson notes</summary>

@@ -23,6 +23,17 @@ import { Showcase } from './Showcase'
 import { CaseIndex } from './CaseIndex'
 import { StartSeries } from './StartSeries'
 import { SizedText } from './SizedText'
+import { numpyTitle,numpyRoute,numpyTopics } from './numpyPathInfo'
+import { recall } from './memory'
+
+export function NumpyEntry() {
+  const done = numpyTopics.filter(([id])=>recall('np-passed-'+id,false)).length
+  return <a className="researchEntry numpyEntry" href={'#'+numpyRoute}>
+    <BrainCircuit size={22}/><strong>{numpyTitle}</strong>
+    <span>{done ? done + ' of ' + numpyTopics.length + ' lessons complete' : 'Start with basic math · '+numpyTopics.length+' hands-on lessons'}</span>
+    <ArrowRight size={18}/>
+  </a>
+}
 
 export const paths = [
   {
@@ -288,6 +299,7 @@ export function Overview({
             )
           })}
         </div>
+        <NumpyEntry/>
       </section>
       <StartSeries passed={passed} />
       <PracticeLinks />

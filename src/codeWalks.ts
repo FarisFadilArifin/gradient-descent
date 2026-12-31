@@ -448,7 +448,7 @@ const illustratedWalks: Record<string, Walk> = {
           [
             'from math import exp',
             'exp(0) = 1',
-            'To predict what comes after “felt”, compare fire with snow. The exponential function turns each match score into a positive weight.',
+            'Now replace the neutral word “and” with a rival clue, snow. The exponential function turns each match score into a positive weight.',
           ],
           [
             'score = ' + score,

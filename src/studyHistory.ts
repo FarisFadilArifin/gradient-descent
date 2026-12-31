@@ -4,7 +4,7 @@ import { architectures } from './architectures'
 import { studies } from './caseCatalog'
 import { modules } from './path'
 import { startPath } from './startPath'
-import { flowChapter } from './readingOrder'
+import { flowChapter, scratchChapter } from './readingOrder'
 import { researchLessons } from './researchLessons'
 
 type Topic = { title: string; kind: string; guide?: string }
@@ -14,6 +14,7 @@ function addGuide(id: string, title: string, kind: string) {
 }
 for (const chapter of startPath) addGuide(chapter.id, chapter.title, 'Fundamentals')
 for (const lesson of lessons) addGuide(lesson.id, lesson.title, 'Chapter')
+addGuide(scratchChapter.id, scratchChapter.title, 'Chapter')
 addGuide(flowChapter.id, flowChapter.title, 'Chapter')
 for (const lesson of researchLessons) addGuide(lesson.id, lesson.title, 'Research')
 for (const visual of visuals) addGuide('visual-' + visual.id, visual.title, 'Visual lesson')

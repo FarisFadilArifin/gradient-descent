@@ -14,7 +14,7 @@
     "notebooks": "node scripts/export-notebooks.mjs",
     "studies": "node scripts/replay-studies.mjs",
     "test": "node --test tests/*.test.mjs",
-    "test:layout": "npm run build && node --test tests/layout.browser.mjs tests/practice.browser.mjs",
+    "test:layout": "npm run build && node --test tests/layout.browser.mjs tests/practice.browser.mjs tests/recall.browser.mjs tests/return.browser.mjs",
     "test:routes": "npm run build && node --test tests/routes.browser.mjs"
   },
   "dependencies": {

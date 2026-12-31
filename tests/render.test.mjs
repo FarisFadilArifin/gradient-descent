@@ -104,6 +104,26 @@ test('render every lesson opening, legacy clip, worked figure and new lab tab', 
     }
   }
   const { architectures } = await import('../src/architectures.ts')
+  const { stories } = await server.ssrLoadModule('/src/LessonStory.tsx')
+  const { readingModules, researchTrack, order, quizIds } = await import('../src/readingOrder.ts')
+  const expectedStories = [
+    ...order,
+    ...visuals.map((v) => 'visual-' + v.id),
+    ...architectures.map((m) => 'model-' + m.id),
+  ]
+  assert.deepEqual(Object.keys(stories).sort(), expectedStories.sort())
+  const prompts = new Set()
+  for (const [id, story] of Object.entries(stories)) {
+    assert.notEqual(story.answer, story.other, id)
+    assert.equal(new Set(story.path).size, 3, id)
+    assert.equal(story.transfer.length, 2, id)
+    for (const item of [story.answer, story.other, story.why, ...story.path, ...story.transfer])
+      assert.ok(item.trim(), id)
+    for (const question of [story.question, story.transfer[0]]) {
+      assert.ok(question.includes('?') && !prompts.has(question), id + ' ' + question)
+      prompts.add(question)
+    }
+  }
   const { modelScenes } = await server.ssrLoadModule('/src/modelSceneLibrary.ts')
   assert.deepEqual(Object.keys(modelScenes).sort(), architectures.map((m) => m.id).sort())
   const library = await route('architectures')
@@ -147,7 +167,6 @@ test('render every lesson opening, legacy clip, worked figure and new lab tab', 
   const { searchCourse } = await server.ssrLoadModule('/src/CourseSearch.tsx')
   const { recentTopics, reviewTopics, studyTopic } = await server.ssrLoadModule('/src/studyHistory.ts')
   assert.equal(searchCourse('GRU', false, [])[0].address, 'model-gru')
-  const { readingModules, researchTrack, order, quizIds } = await import('../src/readingOrder.ts')
   const indexPage = await route('research')
   assert.match(indexPage, /Record prediction and see results/)
   assert.ok(!indexPage.includes('seed 43'), 'Keep results hidden before the prediction')
@@ -169,7 +188,28 @@ test('render every lesson opening, legacy clip, worked figure and new lab tab', 
   assert.match(await route('research'), /For seed 43/)
   saved.delete('field-paired-study')
   assert.equal(researchTrack.length, 12)
-  assert.equal(order.length, 76)
+  assert.equal(order.length, 77)
+  const scratch = 'network-from-scratch'
+  assert.equal(order[order.indexOf('optimizers') + 1], scratch)
+  assert.equal(studyTopic(scratch).guide, scratch)
+  assert.ok(searchCourse('neural network from scratch', false, []).some((r) => r.address === scratch))
+  for (const page of ['curriculum', 'module-6', 'neural-networks', 'optimizers', 'convolution'])
+    assert.ok((await route(page)).includes('href="#' + scratch + '"'), page)
+  const buildNetwork = await route(scratch)
+  for (const section of [
+    'walkthrough',
+    'recap',
+    'recall',
+    'worked',
+    'code-walk',
+    'code',
+    'decide',
+    'progress',
+  ])
+    assert.ok(buildNetwork.includes('id="' + section + '"'), section)
+  assert.match(buildNetwork, /def batch_gradient/)
+  assert.match(buildNetwork, /href="#optimizers"/)
+  assert.match(buildNetwork, /href="#convolution"/)
   assert.equal(new Set(order).size, order.length)
   assert.deepEqual(quizIds.toSorted(), order.toSorted())
   assert.match(await route('curriculum'), /href="#research"/)
@@ -226,6 +266,32 @@ test('render every lesson opening, legacy clip, worked figure and new lab tab', 
   assert.match(await route('home'), /href="#vanishing-gradients"[^>]*>Continue learning/)
   saved.delete('field-last')
   saved.delete('quiz-backpropagation')
+  const { chapterNumbers } = await server.ssrLoadModule('/src/readingOrder.ts')
+  for (const [id, number] of Object.entries(chapterNumbers))
+    assert.deepEqual(
+      searchCourse(number, false, []).map((result) => result.address),
+      [id],
+      number,
+    )
+  for (const [query, expected] of [
+    ['2.5', 'gradient-descent'],
+    ['chapter 2.5', 'gradient-descent'],
+    ['Learn a rule', 'first-lab'],
+    ['Choose inputs', 'features-labels'],
+    ['cafe queue', 'features-labels'],
+    ['Applied AI', 'path-4'],
+  ])
+    assert.equal(searchCourse(query, false, [])[0]?.address, expected, query)
+  saved.set('field-last', JSON.stringify('gradient-descent'))
+  saved.set('reviewed-gradient-descent', 'yes')
+  assert.match(await route('path-1'), /href="#gradient-descent\/progress"[^>]*>Continue path/)
+  assert.match(await route('home'), /Case reviewed .* Take the quiz/)
+  assert.match(await route('path-2'), /href="#linear-regression"[^>]*>Start path/)
+  saved.set('quiz-gradient-descent', 'yes')
+  assert.match(await route('path-1'), /href="#first-lab"[^>]*>Start path/)
+  saved.delete('quiz-gradient-descent')
+  saved.delete('reviewed-gradient-descent')
+  saved.delete('field-last')
   assert.equal(searchCourse('gradient descent', false, [])[0].address, 'gradient-descent')
   assert.ok(searchCourse('data foundations', false, []).some((x) => x.address === 'module-1'))
   assert.ok(searchCourse('project', false, []).some((x) => x.address === 'project-1'))
@@ -253,6 +319,10 @@ test('render every lesson opening, legacy clip, worked figure and new lab tab', 
     ...Object.entries(architectureWalks).map(([model, walk]) => ['model-' + model, walk]),
   ]) {
     if (!guide.steps) continue
+    assert.ok(
+      guide.steps.slice(1, -1).some((s) => s.tab === stories[id].focus),
+      id + ' recap',
+    )
     assert.equal(reviewSteps[id]?.length, guide.recall.length, id)
     for (const tab of reviewSteps[id]) {
       assert.ok(
@@ -363,10 +433,9 @@ test('render every lesson opening, legacy clip, worked figure and new lab tab', 
       }
       return
     }
-    const tabs = markup.slice(
-      markup.indexOf('class="guideTabs"'),
-      markup.indexOf('class="guideQuestion"'),
-    )
+    // Count the step picker itself. Sentence choices can follow it before the question.
+    const start = markup.indexOf('class="guideTabs"')
+    const tabs = markup.slice(start, markup.indexOf('</div>', start))
     assert.equal(tabs.match(/<button /g)?.length, steps.length, slug)
   }
   checkWalkthrough(firstLab, 'first-lab')
@@ -616,7 +685,13 @@ test('render every lesson opening, legacy clip, worked figure and new lab tab', 
     assert.match(markup, /class="lessonOpening"/, slug)
     if (['convolution', 'visual-dilation', 'visual-depthwise'].includes(slug)) {
       assert.match(markup, /class="clipChoices"/)
-      assert.ok(markup.indexOf('class="clipChoices"') < markup.indexOf('class="cinema"'), slug)
+      const related = markup.indexOf('class="clipChoices"')
+      assert.match(markup, /id="related-examples"/, slug)
+      assert.match(markup, /class="cinema"/, slug)
+      assert.ok(
+        markup.indexOf('id="decide"') < related && related < markup.indexOf('class="chapterLinks"'),
+        slug,
+      )
       assert.doesNotMatch(markup, /class="(framePause|scanPlay)"/, slug)
       if (slug === 'visual-dilation') assert.match(markup, /nine blue squares span 5 × 5 pixels/)
     }

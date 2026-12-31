@@ -38,7 +38,12 @@ type EditorProps = {
   onReset?: () => void
 }
 
-export function usePythonRunner(source: string, onOutput?: EditorProps['onOutput']) {
+export function usePythonRunner(
+  source: string,
+  onOutput?: EditorProps['onOutput'],
+  numpy = false,
+  capture?: (weights: Float32Array) => void,
+) {
   const [result, setResult] = useState<{ output?: string; error?: string }>({})
   const [busy, setBusy] = useState(false)
   const worker = useRef<Worker | null>(null)
@@ -72,15 +77,22 @@ export function usePythonRunner(source: string, onOutput?: EditorProps['onOutput
         if (data.phase === 'running') {
           timer.current = window.setTimeout(
             () => cancel('Run timed out. Check your loops and try again.'),
-            30000,
+            numpy && source.includes('mnist-small.bin') ? 120000 : 30000,
           )
           return
         }
         setResult(data)
-        if (typeof data.output === 'string') onOutput?.(data.output, source)
+        if (typeof data.output === 'string') {
+          if (data.weights) capture?.(data.weights)
+          onOutput?.(data.output, source)
+        }
         setBusy(false)
       }
-      thread.postMessage(source)
+      thread.postMessage(
+        numpy
+          ? { source, numpy: true, digits: source.includes('mnist-small.bin'), capture: !!capture }
+          : source,
+      )
     } catch {
       cancel('Python is unavailable. Download this example to run it locally.')
     }

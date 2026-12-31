@@ -1,10 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" color="#f8f8f5">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" color="#111210">
   <title>Gradient Descent</title>
-  <rect width="40" height="40" rx="9" fill="#191a18"/>
-  <g id="curve" fill="currentColor">
-    <path d="M8 8C10 22 17 30 32 31" fill="none" stroke="currentColor" stroke-width="3.8"/>
-    <circle cx="8" cy="8" r="4.6"/>
-    <circle cx="15" cy="24" r="4.6"/>
-    <circle cx="31.5" cy="31" r="5.4" fill="var(--signal, #ff602d)"/>
+  <rect width="100" height="100" rx="20" fill="#fff"/>
+  <g transform="translate(6 6) scale(.88)">
+    <g id="field" fill="currentColor">
+      <circle cx="14" cy="14" r="10.7"/>
+      <circle cx="38" cy="14" r="10.7"/>
+      <circle cx="62" cy="14" r="10.7"/>
+      <circle cx="86" cy="14" r="9.6"/>
+      <circle cx="14" cy="38" r="10.7"/>
+      <circle cx="38" cy="38" r="10.7"/>
+      <circle cx="62" cy="38" r="9.6"/>
+      <circle cx="86" cy="38" r="7.2"/>
+      <circle cx="14" cy="62" r="10.7"/>
+      <circle cx="38" cy="62" r="9.6"/>
+      <circle cx="62" cy="62" r="7.2"/>
+      <circle cx="86" cy="62" r="4.8"/>
+      <circle cx="14" cy="86" r="9.6"/>
+      <circle cx="38" cy="86" r="7.2"/>
+      <circle cx="62" cy="86" r="4.8"/>
+      <circle cx="86" cy="86" r="2.8"/>
+    </g>
   </g>
 </svg>

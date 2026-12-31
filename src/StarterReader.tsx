@@ -1,5 +1,6 @@
+import { ChapterLinks, ChapterResources } from './ChapterEnding'
 import { useState, type ReactNode } from 'react'
-import { ArrowLeft, ArrowRight, ChevronDown, List } from 'lucide-react'
+import { Calculator, CodeXml, ChevronDown, List } from 'lucide-react'
 import { CodeWalkthrough } from './CodeWalkthrough'
 import { DecisionLesson } from './DecisionLesson'
 import { Dialog } from './Lab'
@@ -51,6 +52,7 @@ export function StarterReader({ slug, outline, pass, passed, blocked, next, prev
               />
             ))}
           </div>
+          <ChapterNavigation check="progress" />
         </div>
         {drawer && (
           <Dialog title="All chapters" close={() => setDrawer(false)}>
@@ -67,45 +69,36 @@ export function StarterReader({ slug, outline, pass, passed, blocked, next, prev
           <h1>{chapter.title}</h1>
           <p className="chapterIdea">{topic.intro}</p>
         </header>
-        <ChapterNavigation check="progress" />
         <div className="modelReader walkIntro">
           <ModelGuide guide={foundationWalks[slug]} blocked={blocked || drawer} route={slug} />
           <Recall questions={topic.recall} practice="progress" />
         </div>
-        <CodeWalkthrough slug={slug} />
-        <DecisionLesson slug={slug} />
-        <StudyLayer id="progress" label={passed ? 'Passed' : 'Check'} title="Try a new case">
+        <StudyLayer
+          id="progress"
+          passed={passed}
+          label={passed ? 'Passed' : 'Check'}
+          title="Try a new case"
+        >
           <Prediction question={topic.challenge} pass={pass} />
           <p className="applyResult">
             <strong>Use this idea elsewhere</strong>
             {topic.transfer}
           </p>
         </StudyLayer>
-        <StudyLayer id="math" label="Math" title={topic.math.title}>
-          <p>{topic.math.explanation}</p>
-          <div className="paperFormula">{topic.math.formula}</div>
-          <p>{topic.math.takeaway}</p>
-        </StudyLayer>
-        <StudyLayer id="code" label="Python" title="Run the café example">
-          <p>{topic.experiment}</p>
-          <PythonEditor slug={slug} code={topic.python} />
-        </StudyLayer>
-        <nav className="chapterLinks" aria-label="Chapter navigation">
-          <a href={'#' + previous[0]}>
-            <small>
-              <ArrowLeft />
-              Previous chapter
-            </small>
-            {previous[1]}
-          </a>
-          <a href={'#' + next[0]}>
-            <small>
-              Next chapter
-              <ArrowRight />
-            </small>
-            {next[1]}
-          </a>
-        </nav>
+        <CodeWalkthrough slug={slug} />
+        <DecisionLesson earlierCheck="progress" slug={slug} />
+        <ChapterResources>
+          <StudyLayer id="math" icon={<Calculator />} label="Math" title={topic.math.title}>
+            <p>{topic.math.explanation}</p>
+            <div className="paperFormula">{topic.math.formula}</div>
+            <p>{topic.math.takeaway}</p>
+          </StudyLayer>
+          <StudyLayer id="code" icon={<CodeXml />} label="Python" title="Run the café example">
+            <p>{topic.experiment}</p>
+            <PythonEditor slug={slug} code={topic.python} />
+          </StudyLayer>
+        </ChapterResources>
+        <ChapterLinks previous={previous} next={next} />
       </article>
     </div>
   )

@@ -1,0 +1,336 @@
+import type { Story } from './storySpec'
+
+export const appliedStories: Record<string, Story> = {
+  clustering: {
+    question: 'The $20 and $40 receipts form one group. Where would you put its average shopper?',
+    answer: '$30',
+    other: '$60',
+    why: 'Put the two purchases together and divide by two. A $30 center is equally close to both receipts.',
+    focus: 'Assign',
+    path: ['Three receipts', 'Group nearby amounts', 'Move the centers'],
+    transfer: [
+      'A delivery zone serves houses at km 1, 3 and 8 on a straight road. Where is the average location?',
+      'At km 4. The center of a group can fall at a spot where nobody actually lives.',
+    ],
+  },
+  forecast: {
+    question:
+      'Monday demand follows a weekly pattern. Which comparison tests whether last Monday helps?',
+    answer: 'Predict several later Mondays',
+    other: 'Fit last Monday exactly',
+    why: 'A forecast must work before the orders arrive. Repeat the decision on past Sundays using only the information available then.',
+    focus: 'Compare',
+    path: ['Sunday evening', 'Compare past patterns', 'Plan Monday’s dough'],
+    transfer: [
+      'How would you test whether last Friday helps predict this Friday’s train traffic?',
+      'For several Fridays, use only earlier counts to make the forecasts. Compare the misses with a simpler rule such as using Thursday’s count.',
+    ],
+  },
+  pipelines: {
+    question:
+      'Phones have a higher error rate. Can overall errors rise while both device groups stay just as accurate?',
+    answer: 'Yes, with more phones',
+    other: 'No, a group must get worse',
+    why: 'The total gives more weight to the devices people actually use. More phone traffic gives the higher error rate a bigger share.',
+    focus: 'Traffic',
+    path: ['New campaign', 'Check device traffic', 'Explain the error rate'],
+    transfer: [
+      'A call center now receives more difficult cases. Average wait time rises. How would you tell if service slowed down?',
+      'Compare waits within each difficulty group and check the group sizes. A different mix alone can raise the average.',
+    ],
+  },
+  decisions: {
+    question:
+      'A subscriber who received a call would have renewed anyway. How many extra renewals did that call earn?',
+    answer: 'Zero',
+    other: 'One',
+    why: 'The call costs money either way. Its benefit comes from changing what the customer would have done.',
+    focus: 'Extra renewals',
+    path: ['Call 100 people', 'Count extra renewals', 'Subtract call costs'],
+    transfer: [
+      'A coupon costs $80 in total and brings five extra purchases worth $12 each in margin. Did it pay off?',
+      'The added margin is $60. After the $80 cost, the offer lost $20.',
+    ],
+  },
+  'chess-engine': {
+    question: 'If the rook leaves the e-file and exposes its king, can it move sideways?',
+    answer: 'No, the king is exposed',
+    other: 'Yes, the path is clear',
+    why: 'A clear path tells us the rook can travel that way. We also have to test whether the king is safe after the move.',
+    focus: 'Try a move',
+    path: ['Rook blocks a line', 'Try moving it', 'Check the king'],
+    transfer: [
+      'Can a knight jump away if it is the only piece blocking a bishop’s attack on its king and leaves that line open?',
+      'No. The jump obeys the knight’s movement rule but would leave its own king in check.',
+    ],
+  },
+  'chess-evaluation': {
+    question:
+      'You win a five-point rook but lose a nine-point queen on the reply. What is the net change?',
+    answer: 'Lose four points',
+    other: 'Gain five points',
+    why: 'Count both captures. The tempting first gain is smaller than the loss it allows on the next move.',
+    focus: 'Reply',
+    path: ['Queen takes rook', 'Check the reply', 'Count both captures'],
+    transfer: [
+      'You trade a three-point knight for a three-point bishop. Does the material score tell you who has the better position?',
+      'The material change is zero. King safety and piece activity can still make the positions very different.',
+    ],
+  },
+  minimax: {
+    question:
+      'One move can earn 8 or lose 2. Another guarantees 1. If the opponent picks your worse outcome, which is safer?',
+    answer: 'The guaranteed 1',
+    other: 'The possible 8',
+    why: 'The opponent can force the first move down to −2. Comparing the worst replies leaves 1 ahead.',
+    focus: 'Minimize',
+    path: ['Candidate moves', 'Find the worst replies', 'Pick the best guarantee'],
+    transfer: [
+      'A game offers routes scoring either 4 or 6 on one branch and 2 or 10 on another. An opponent chooses the final score. Which route wins?',
+      'Choose the first branch. Its worst score is 4, above the second branch’s 2.',
+    ],
+  },
+  'alpha-beta': {
+    question:
+      'You can guarantee 3. A reply holds another move to at most 2. Must you check every other reply to that move?',
+    answer: 'No, it cannot win',
+    other: 'Yes, one might score 9',
+    why: 'Your opponent already has a way to keep you below 3. A better reply for you cannot force them to take it.',
+    focus: 'Beta',
+    path: ['Keep a safe score', 'Find a limiting reply', 'Skip a losing branch'],
+    transfer: [
+      'Your best guaranteed score is 3. A new branch has shown one reply worth 5. Is that enough to discard it?',
+      'No. Its worst reply could still be above 3. Keep searching until a bound rules it out or you finish the branch.',
+    ],
+  },
+  cbam: {
+    question: 'A reflection looks like the rim. Which extra clue could separate them?',
+    answer: 'Where the edge appears',
+    other: 'Its brightness alone',
+    why: 'The same bright pattern can occur on the part and on the belt. Once the model chooses useful patterns, it can also adjust how much to use at each location.',
+    focus: 'Channels',
+    path: ['Belt and part', 'Choose useful patterns', 'Focus on the part'],
+    transfer: [
+      'A camera spots text on a box and on the wall. Why could keeping all letter shapes still cause errors?',
+      'Both areas contain letters. A second decision about location can favor the label on the box.',
+    ],
+  },
+  unet: {
+    question: 'Which image would help recover a sharp rim after shrinking the picture?',
+    answer: 'A saved fine outline',
+    other: 'Another enlarged blur',
+    why: 'Shrinking can lose the exact edge. Enlarging what remains cannot reliably recover the missing detail. A saved earlier view can supply it.',
+    focus: 'Recover',
+    path: ['Small blurry shape', 'Bring back detail', 'Trace the rim'],
+    transfer: [
+      'A map app must outline narrow roads and tell them apart from rivers. What could the two paths contribute?',
+      'A broad view can help identify the road. Fine detail from an earlier layer helps place its boundaries.',
+    ],
+  },
+  'channel-attention': {
+    question: 'If one control turns down the stripe pattern, where does that pattern fade?',
+    answer: 'Across the whole map',
+    other: 'At just one pixel',
+    why: 'A channel represents one pattern across the image. Applying the same multiplier everywhere changes that pattern at every location.',
+    focus: 'Gate',
+    path: ['Stripe responses', 'Choose one multiplier', 'Scale the whole map'],
+    transfer: [
+      'One lamp is too bright in a photo. Can a single multiplier on the brightness map dim only that lamp?',
+      'No. That multiplier affects the whole map. Local control needs a separate weight for each location.',
+    ],
+  },
+  'spatial-attention': {
+    question: 'Which control could dim a reflection while leaving the same edge bright on the rim?',
+    answer: 'One per location',
+    other: 'One for all edges',
+    why: 'The rim and reflection share a pattern but sit in different places. Giving each position its own weight lets them change independently.',
+    focus: 'Neighbors',
+    path: ['Two bright edges', 'Check nearby clues', 'Dim one region'],
+    transfer: [
+      'A location passes half of every pattern there. Two readings are 6 and 2. Which values reach the next layer?',
+      'They become 3 and 1. All patterns at that spot share the same location weight.',
+    ],
+  },
+  'segmentation-training': {
+    question: 'A predicted box has the right area but sits beside the package. Does it match?',
+    answer: 'No, it misses the package',
+    other: 'Yes, the size is right',
+    why: 'Matching size cannot tell us where the robot will grip. We need to count the pixels shared by the prediction and the package.',
+    focus: 'Align',
+    path: ['Two outlines', 'Count shared pixels', 'Measure overlap'],
+    transfer: [
+      'A field covers 10 squares. A map marks 10 squares and gets 8 right. How many squares are missed and how many are extra?',
+      'Two real squares were missed and two marked squares are extra. The Dice score is twice the shared eight divided by the combined twenty, or 0.8.',
+    ],
+  },
+  recommender: {
+    question: 'Your friend rates every film one star lower than you. Could your favorites still match?',
+    answer: 'Yes, the order can match',
+    other: 'No, the stars differ',
+    why: 'Subtract each person’s usual rating. Both of you can like the same film more than usual even if you use different parts of the scale.',
+    focus: 'Center',
+    path: ['Two rating scales', 'Subtract each average', 'Compare preferences'],
+    transfer: [
+      'One reviewer gives a book 4 stars and another gives 3. Their averages are 4.5 and 2. Which was more impressed relative to usual?',
+      'The second. The first is half a star below their average while the second is one star above.',
+    ],
+  },
+  'neighbor-scores': {
+    question: 'Two friends disagree equally about Film C. Which way should the guess lean?',
+    answer: 'Toward the closer match',
+    other: 'Always toward the higher score',
+    why: 'Give more say to the friend whose past preferences resemble yours. Measure their enthusiasm relative to what they usually give.',
+    focus: 'Weight',
+    path: ['Your usual rating', 'Weigh friends’ reactions', 'Estimate Film C'],
+    transfer: [
+      'You usually give 3 stars. Two equally similar readers score a novel one above and one below their usual ratings. What is your estimate?',
+      'Their equally weighted changes cancel. Keep your starting estimate of 3.',
+    ],
+  },
+  ranking: {
+    question: 'Your favorite is second and the screen shows one film. Will you see it?',
+    answer: 'No',
+    other: 'Yes, it ranked highly',
+    why: 'The screen cuts the list off after the first item. A small difference in rank can decide whether you ever see the recommendation.',
+    focus: 'Order',
+    path: ['Hide Film C', 'Rank the films', 'Check the first screen'],
+    transfer: [
+      'A song moves from eighth to fourth on a screen with five slots. Did visibility improve even if the song still ranks below three others?',
+      'Yes. It crossed the display cutoff and now appears on the first screen.',
+    ],
+  },
+  'anomaly-detection': {
+    question: 'Heat and vibration usually rise together. Is a warm, quiet motor worth checking?',
+    answer: 'Yes, the pair is unusual',
+    other: 'No, both readings are in range',
+    why: 'Each reading may be common on its own. Their combination can still be rare among healthy motors. Check the sensors and load before drawing conclusions.',
+    focus: 'Pairs',
+    path: ['Two normal readings', 'Compare healthy pairs', 'Flag an unusual mix'],
+    transfer: [
+      'A shop has ordinary sales and ordinary staffing, but normally uses far fewer staff at this sales level. What would you inspect?',
+      'Compare the pair with past shifts. Check for training or other work that could explain the difference before declaring a problem.',
+    ],
+  },
+  mahalanobis: {
+    question: 'Heat and noise usually rise together. Which equal-sized change is more surprising?',
+    answer: 'Warmer and quieter',
+    other: 'Warmer and louder',
+    why: 'Moving across the narrow band of healthy readings takes you away from common pairs faster than moving along it. Measure each change against the usual spread in that direction.',
+    focus: 'Spread',
+    path: ['Equal distances', 'Account for spread', 'Compare rarity'],
+    transfer: [
+      'A parcel is 2 cm taller than average and another is 2 cm wider. Height usually varies by 4 cm and width by 1 cm. Which change stands out more if the measurements are independent?',
+      'Width. It moved two typical steps while height moved only half a step.',
+    ],
+  },
+  'alert-policy': {
+    question: 'One visit costs $5 and one miss costs $30. Which costs more?',
+    answer: 'One miss',
+    other: 'Four unnecessary visits',
+    why: 'Four unnecessary visits cost $20. Preventing even one miss can justify those visits if the other outcomes stay the same.',
+    focus: 'Compare',
+    path: ['Set an alarm level', 'Price both mistakes', 'Compare total cost'],
+    transfer: [
+      'A rule avoids two $30 misses but adds thirteen $5 visits. Does it save money?',
+      'It saves $60 but adds $65, so total cost rises by $5.',
+    ],
+  },
+  'vanishing-gradients': {
+    question: 'A correction loses half its strength at each of ten steps. How much reaches “never”?',
+    answer: 'Less than one percent',
+    other: 'About half',
+    why: 'Halving repeats at every step. After ten steps only one part in 1,024 remains, so the earliest clue gets very little guidance.',
+    focus: 'Shrink',
+    path: ['Wrong review score', 'Trace the signal back', 'Check the first word'],
+    transfer: [
+      'A signal doubles at each of five stages. What arrives if it starts at one, and why might training struggle?',
+      'It reaches 32. Repeated amplification can turn small errors into updates large enough to destabilize learning.',
+    ],
+  },
+  'visual-maps': {
+    question: 'What could give the same photo several different outlines?',
+    answer: 'Look for different patterns',
+    other: 'Copy one detector’s output',
+    why: 'One detector might respond to vertical edges and another to horizontal edges. Each produces a map of its own responses.',
+    focus: 'Filter',
+    path: ['One picture', 'Apply several filters', 'Stack the maps'],
+    transfer: [
+      'A camera records a fence. If one map lights up on posts and another on rails, must the input contain two photos?',
+      'No. Two detectors can extract different patterns from the same image.',
+    ],
+  },
+  'visual-squeeze': {
+    question:
+      'If vertical tape gets stronger, could the horizontal pattern also get a different weight?',
+    answer: 'Yes, the controls share clues',
+    other: 'No, each sees only itself',
+    why: 'The model summarizes each pattern and looks at both summaries when choosing how much of each pattern to keep.',
+    focus: 'Squeeze',
+    path: ['Crossed tape', 'Read both averages', 'Adjust both weights'],
+    transfer: [
+      'A camera sees more shadow but the texture map stays unchanged. Could its texture weight move?',
+      'Yes, if the rule choosing that weight also uses the shadow summary. The raw texture can stay fixed while its influence changes.',
+    ],
+  },
+  'visual-unet-path': {
+    question: 'The compressed image loses a tiny notch. Which path can still show it to the gripper?',
+    answer: 'The saved detailed view',
+    other: 'The compressed view alone',
+    why: 'A saved view can carry fine structure around the shrinking step. The model can combine it with a larger view of the object.',
+    focus: 'Decode',
+    path: ['Save a fine view', 'Join both paths', 'Decide each pixel'],
+    transfer: [
+      'If a decoder joins six enlarged maps and two matching detailed maps, how many clues can it read at each pixel?',
+      'Eight. Stacking the channels preserves the grid and adds the clues available at each location.',
+    ],
+  },
+  'visual-attention-maps': {
+    question: 'Which control could reduce one bright patch across several pattern maps?',
+    answer: 'A location weight',
+    other: 'A whole-map weight',
+    why: 'A location weight acts on the same spot in each map. A whole-map weight changes one pattern across all spots.',
+    focus: 'Channel',
+    path: ['Noisy belt', 'Weight the pattern', 'Weight the location'],
+    transfer: [
+      'A peak of 8 passes a pattern weight of one half and a location weight of one quarter. How high is it now?',
+      'It becomes 4, then 1. Both multipliers act on that same peak.',
+    ],
+  },
+  'visual-normalization': {
+    question:
+      'Each word uses only its own four numbers to find its average. If “green” changes, what happens to the average for “tea”?',
+    answer: 'It stays fixed',
+    other: 'It changes too',
+    why: 'The calculation for “tea” never reads the numbers for “green”. This is the separation that layer normalization preserves here.',
+    focus: 'Scale',
+    path: ['Two words', 'Scale each separately', 'Check “tea”'],
+    transfer: [
+      'If one sensor row doubles, can the next row change when each row is centered independently?',
+      'No. Each row subtracts its own average. A shared average across rows would let one row influence another.',
+    ],
+  },
+  'visual-dilation': {
+    question: 'Leave a gap between neighboring samples. What increases if you still take nine readings?',
+    answer: 'The area they span',
+    other: 'The number of readings',
+    why: 'Spacing the same nine points farther apart gives a wider view. The gaps can also hide a narrow stripe.',
+    focus: 'Spacing',
+    path: ['Nine sample points', 'Space them apart', 'See a wider patch'],
+    transfer: [
+      'A row samples pixels 1, 4 and 7. How many are read and how wide is the span?',
+      'Three pixels are read across a span of seven. The four pixels between samples are skipped.',
+    ],
+  },
+  'visual-depthwise': {
+    question: 'Several outputs need the same red edge. Which work can they share?',
+    answer: 'Find the edge once',
+    other: 'Redo it for every output',
+    why: 'First search each color separately. Then each output can mix the same filtered color maps in its own proportions.',
+    focus: 'Filter',
+    path: ['Color maps', 'Filter each once', 'Mix into new outputs'],
+    transfer: [
+      'Three color maps each have one spatial filter. If five outputs use different mixtures, how many spatial filters run?',
+      'Three. The five mixtures reuse those three results and combine them at each location.',
+    ],
+  },
+}

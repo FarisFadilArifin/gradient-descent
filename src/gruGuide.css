@@ -6,25 +6,6 @@
   align-items: center;
   grid-template-rows: calc(var(--scene-ratio) * 100cqi) auto;
 }
-.guideTabs {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin: 0 20px;
-  border-bottom: 1px solid var(--border);
-}
-.app .guideTabs button {
-  font: 570 15px/1.45 var(--display);
-  color: var(--muted);
-  padding: 16px 2px 11px;
-  background: transparent;
-  border-radius: 0;
-  border: none;
-  border-bottom: 2px solid transparent;
-}
-.app .guideTabs button[aria-pressed='true'] {
-  color: var(--deep);
-  border-color: var(--deep);
-}
 .guideQuestion {
   font: 625 20px/1.42 var(--display);
   text-align: center;
@@ -55,14 +36,6 @@
   color: var(--deep);
   cursor: pointer;
 }
-.guideNav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-top: 14px;
-  border-top: 1px solid var(--border);
-}
-.app .guideNav button,
 .app .gruRecall > button {
   display: inline-flex;
   gap: 9px;
@@ -75,24 +48,12 @@
   font: 560 15px/1.45 var(--display);
   padding: 9px;
 }
-.app .guideNav button:last-child {
-  background: var(--deep);
-  color: var(--bg);
-  border-color: transparent;
-  padding-inline: 16px;
-}
 .app .gruRecall .gruButtons button,
 .app .guideDetail .gruButtons button {
   min-height: 38px;
   font-weight: 530;
 }
 @media (max-width: 540px) {
-  .guideTabs {
-    margin: 0 6px;
-  }
-  .app .guideTabs button {
-    font-size: 13px;
-  }
   .guideQuestion {
     font-size: 17px;
   }

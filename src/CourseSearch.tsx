@@ -8,14 +8,18 @@ import { visuals } from './visuals'
 import { studies } from './caseCatalog'
 import { modules } from './path'
 import { startPath } from './startPath'
-import { flowChapter } from './readingOrder'
+import { scratchChapter, flowChapter, chapterNumbers } from './readingOrder'
 import { researchLessons } from './researchLessons'
+import { paths } from './Paths'
+import { numpyRoute, numpyTitle, numpyTopics } from './numpyPathInfo'
 import { practicePages } from './PracticeLinks'
 
 type Result = { title: string; kind: string; words: string; address?: string; term?: Term }
 const normalized = (v: string) =>
   v
     .toLowerCase()
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
     .replace(/[-_./]+/g, ' ')
     .replace(/\s+/g, ' ')
     .trim()
@@ -31,7 +35,10 @@ const glossary = names
   .sort()
   .map((term) => ({ term, title: term, kind: 'Glossary', words: '' }))
 const index: Result[] = [
-  topic('first-lab', 'Train your first model neural network beginner decision boundary'),
+  topic(
+    'first-lab',
+    startPath[0].short + ' Train your first model neural network beginner decision boundary',
+  ),
   destination('curriculum', 'Curriculum', 'learning path modules lessons'),
   destination('architectures', 'Model architectures', 'deep learning model families'),
   destination(
@@ -61,9 +68,19 @@ const index: Result[] = [
         }[p.id],
     ),
   ),
+  ...paths.map((path, i) => ({
+    ...destination('path-' + (i + 1), path.title, path.intro),
+    kind: 'Learning path',
+  })),
+  {...destination(numpyRoute,numpyTitle,'beginner Python math zero XOR gradient descent build'),kind:'Learning path'},
+  ...numpyTopics.map(([id,title])=>({...destination(numpyRoute+'/'+id,title,'NumPy neural network'),kind:'NumPy lesson'})),
   ...researchLessons.map((l) => topic(l.id, [l.subtitle, ...l.terms, l.research.question].join(' '))),
-  ...startPath.slice(1).map((item) => topic(item.id, 'fundamentals ' + item.terms)),
+  ...startPath.slice(1).map((item) => topic(item.id, 'fundamentals ' + item.short + ' ' + item.terms)),
   ...lessons.map((l) => topic(l.id, [l.subtitle, ...l.terms].join(' '))),
+  topic(
+    scratchChapter.id,
+    'neural network from scratch build MLP XOR multilayer perceptron ReLU loss chain rule gradient descent backpropagation pure Python weights bias training loop',
+  ),
   topic(
     flowChapter.id,
     'vanishing gradient exploding gradient gradient clipping backpropagation deep learning saturation sigmoid dead ReLU initialization Xavier He residual shortcut Jacobian gradient flow',
@@ -88,13 +105,22 @@ export function searchCourse(query: string, termsOnly: boolean, recent: string[]
       ...index.slice(0, 6).filter((item) => !latest.some((l) => l.address === item.address)),
     ]
   }
+  // Preserve the decimal separator in a chapter reference. Word matching
+  // alone would also match the two digits in reverse order.
+  const reference = query.trim().match(/^(?:chapter\s+)?(\d+)\.(\d+)$/i)
+  if (reference && !termsOnly) {
+    const number = Number(reference[1]) + '.' + Number(reference[2])
+    return index.filter((item) => item.address && chapterNumbers[item.address] === number)
+  }
   const tokens = q.split(' ')
   const scored = (termsOnly ? glossary : index).map((entry: Result) => {
     const title = normalized(entry.title)
     const code = normalized((entry.address ?? '').replace(/^(model|visual|case)-/, ''))
-    const all = [title, code, normalized(entry.kind + ' ' + entry.words)].join(' ')
+    const number = chapterNumbers[entry.address ?? '']
+    const numbered = number ? normalized('chapter ' + number) : ''
+    const all = [title, code, numbered, normalized(entry.kind + ' ' + entry.words)].join(' ')
     const score =
-      title === q || code === q
+      title === q || code === q || (number && (q === normalized(number) || q === numbered))
         ? 0
         : title.startsWith(q)
           ? 1
@@ -180,7 +206,9 @@ export function CourseSearch({
           const contents = (
             <>
               <span>{title}</span>
-              <small>{kind}</small>
+              <small>
+                {address && chapterNumbers[address] ? kind + ' ' + chapterNumbers[address] : kind}
+              </small>
               <ArrowRight size={14} />
             </>
           )

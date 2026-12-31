@@ -310,3 +310,17 @@
     display: none;
   }
 }
+
+.studio .studyShelf .progressStarter small {
+  display: block;
+  color: var(--muted);
+  margin: 3px 0 0;
+  font: 460 13px/1.4 var(--display);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.studio .studyShelf .progressStarter svg {
+  flex: none;
+  height: 16px;
+  width: 16px;
+}

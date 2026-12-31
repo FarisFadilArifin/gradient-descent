@@ -1,0 +1,441 @@
+/* Keep the takeaway, the response and the next activity visually distinct. */
+.app.bookMode .chapterPage {
+  --lesson-inset: clamp(18px, 3vw, 30px);
+  .lessonKicker,
+  .decisionLesson .lessonKicker {
+    font: 610 14px/1.45 var(--display);
+    color: var(--accent);
+    letter-spacing: -0.01em;
+  }
+  .storyRecap#recap {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(24px, 4vw, 52px);
+    max-width: none;
+    margin: 44px 0 28px;
+    .recapIdea > p {
+      font: 450 17px/1.6 var(--display);
+      color: var(--readingInk);
+      margin: 0;
+      text-wrap: pretty;
+    }
+    .storyPath {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 12px;
+      margin-top: 12px;
+      font-size: 14px;
+      > span {
+        padding: 0;
+        margin: 0;
+        color: var(--muted);
+      }
+      > div {
+        gap: 6px;
+      }
+      > div > svg {
+        display: none;
+      }
+      button {
+        min-height: 40px;
+        font-weight: 520;
+        color: var(--readingInk);
+        text-decoration: underline;
+        text-underline-offset: 4px;
+        &:hover {
+          color: var(--accent);
+        }
+      }
+    }
+    .storyTransfer {
+      margin: 0;
+      border: 0;
+      padding: 20px 22px 12px;
+      background: var(--side);
+      border-radius: 14px;
+      h3 {
+        font: 610 16px/1.4 var(--display);
+        letter-spacing: -0.012em;
+      }
+      p {
+        font: 440 15px/1.56 var(--display);
+        color: var(--readingInk);
+        margin: 6px 0 0;
+      }
+      details p {
+        padding: 10px 0;
+        border-top: 1px solid var(--border);
+      }
+    }
+  }
+  .gruRecall#recall {
+    max-width: none;
+    margin: 26px 0 20px;
+    padding: var(--lesson-inset);
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    .recallHeading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 0 0 10px;
+      h2,
+      span {
+        font: 590 14px/1.4 var(--display);
+        letter-spacing: 0;
+        margin: 0;
+      }
+      h2 {
+        color: var(--accent);
+      }
+      span {
+        color: var(--muted);
+        font-weight: 480;
+      }
+    }
+    #recall-question {
+      color: var(--ink);
+      font: 570 clamp(19px, 1.65vw, 22px)/1.38 var(--display);
+      letter-spacing: -0.028em;
+      margin: 0 0 20px;
+      text-wrap: pretty;
+    }
+    .gruButtons button {
+      font: 490 16px/1.4 var(--display);
+      border-radius: 10px;
+    }
+    [role='status']:not(:empty) {
+      margin: 16px 0 12px;
+      color: var(--readingInk);
+      font: 440 16px/1.55 var(--display);
+    }
+    .recallActions {
+      align-items: center;
+    }
+  }
+  button.lessonContinue {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font: 570 15px/1.4 var(--display);
+    min-height: 44px;
+    padding: 10px 18px;
+    background: var(--deep);
+    border: 0;
+    border-radius: 9px;
+    color: var(--primary-text);
+    cursor: pointer;
+    &:hover {
+      background: var(--accent);
+    }
+  }
+  .walkDone {
+    text-align: right;
+    margin-top: 12px;
+  }
+  details.studyLayer#worked:not([data-check]) {
+    margin: 0;
+    border: 0;
+    padding: 0;
+    > summary {
+      margin: 0;
+      padding: 20px var(--lesson-inset);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 6px 18px;
+      border-radius: 14px;
+      background: var(--side);
+      &:hover {
+        background: var(--soft);
+      }
+      strong {
+        grid-column: 1;
+        font: 560 18px/1.4 var(--display);
+        letter-spacing: -0.02em;
+      }
+      .practiceHeading,
+      .practiceAction {
+        display: inline-flex;
+        gap: 8px;
+        align-items: center;
+        color: var(--readingInk);
+        font: 550 14px/1.4 var(--display);
+        > svg:last-child {
+          color: inherit;
+          margin: 0;
+          transform: none;
+        }
+      }
+      .practiceAction {
+        grid-area: 1/2/3/3;
+        justify-content: center;
+        color: var(--ink);
+        background: var(--paper);
+        box-shadow: 0 0 0 1px var(--border);
+        border-radius: 9px;
+        min-width: 100px;
+        min-height: 44px;
+        > span {
+          color: inherit;
+          font: inherit;
+        }
+      }
+    }
+    &:not([open]) .practiceAction span:nth-child(2),
+    &[open] .practiceAction span:first-child {
+      display: none;
+    }
+    &[open] > summary {
+      margin-bottom: 24px;
+    }
+    &[open] > summary .practiceAction svg:last-child {
+      transform: rotate(180deg);
+    }
+    > .lessonContinue {
+      margin: 22px 0 0;
+    }
+  }
+  section.codeWalk#code-walk {
+    border: 0;
+    margin-top: 46px;
+    padding-top: 0;
+    .cwKicker {
+      color: var(--accent);
+      font: 600 14px/1.4 var(--display);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    h2 {
+      margin: 0 0 9px;
+    }
+    .cwIntro {
+      font: 440 16px/1.55 var(--display);
+      margin: 0 0 22px;
+      color: var(--readingInk);
+      strong {
+        font-weight: 590;
+        color: var(--ink);
+      }
+    }
+    .cwFooter {
+      padding: 18px 20px;
+      background: var(--side);
+      margin-top: 12px;
+      border-radius: 12px;
+      align-items: center;
+    }
+    .cwNote {
+      font: 440 16px/1.5 var(--display);
+    }
+    .cwControls .cwNext:has(.lucide-rotate-ccw) {
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+  }
+  .decisionLesson#decide {
+    max-width: none;
+    margin-block: 46px 28px;
+    padding: 0;
+    border: 0;
+    > h2 {
+      margin-top: 0;
+    }
+    > p {
+      font-size: 17px;
+    }
+    .dlCompare {
+      max-width: none;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin: 22px 0 34px;
+      padding: 0;
+      gap: 24px;
+      > div {
+        display: block;
+        border: 0;
+        border-left: 2px solid var(--border);
+        padding: 0 0 0 16px;
+      }
+      > div:first-child {
+        border-color: var(--signal);
+      }
+      dt {
+        font: 610 16px/1.45 var(--display);
+        margin: 0 0 6px;
+      }
+      dd {
+        font: 430 15px/1.55 var(--display);
+        margin: 0;
+      }
+    }
+    .caseReview {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--paper);
+      max-width: none;
+      padding: 0 var(--lesson-inset);
+    }
+    :is(.dlCase, .dlTransfer) {
+      margin: 0;
+      padding: var(--lesson-inset) 0;
+      & > p {
+        max-width: 74ch;
+      }
+      h3 {
+        margin: 6px 0 10px;
+        font: 590 clamp(20px, 2.5cqi, 23px)/1.35 var(--display);
+        letter-spacing: -0.025em;
+      }
+    }
+    .dlCase p.dlPrompt {
+      margin: 16px 0 0;
+    }
+    .dlChoices {
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .dlChoices button {
+      border-radius: 10px;
+      font-weight: 490;
+    }
+    .dlFeedback:not(:empty) {
+      background: var(--side);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-top: 18px;
+      p:first-child {
+        margin: 0;
+      }
+      .dlJump {
+        color: var(--accent);
+        margin-top: 10px;
+      }
+    }
+    .dlTransfer {
+      border-top: 1px solid var(--border);
+      .dlDraft {
+        margin: 20px 0 14px;
+      }
+      textarea {
+        border-color: var(--reader-rule);
+        border-radius: 10px;
+        background: var(--bg);
+        min-height: 86px;
+      }
+      > small {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 15px;
+        justify-content: space-between;
+        margin: 0 0 12px;
+      }
+      #decision-hint,
+      .savedDraft {
+        font: 450 14px/1.45 var(--display);
+        color: var(--muted);
+      }
+      .dlAnswer {
+        background: var(--side);
+      }
+    }
+    .dlProgress:not(:has(strong)) .dlJump {
+      margin-left: 0;
+    }
+    @container (max-width:730px) {
+      .dlCompare {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+      }
+      .dlCompare > div {
+        padding-left: 12px;
+      }
+      .dlCompare dt {
+        margin-bottom: 3px;
+      }
+      .dlChoices,
+      .dlDraft {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .dlDraft {
+        gap: 14px;
+      }
+      .dlTransfer > .dlAction {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  }
+  @media (max-width: 760px) {
+    .storyRecap#recap {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+      margin-top: 30px;
+      .storyPath {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        > div {
+          grid-column: auto;
+          align-items: stretch;
+        }
+        button {
+          width: 100%;
+          min-height: 44px;
+          font-size: 13px;
+          text-align: center;
+          text-decoration: none;
+          line-height: 1.35;
+          background: var(--paper);
+          box-shadow: inset 0 0 0 1px var(--border);
+          border-radius: 9px;
+          padding: 6px;
+          overflow-wrap: anywhere;
+        }
+      }
+      .storyPath > span {
+        grid-column: 1/-1;
+      }
+      .storyTransfer {
+        padding: 16px 18px 8px;
+      }
+    }
+    section.codeWalk#code-walk .cwFooter {
+      padding: 14px;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .gruRecall#recall .gruButtons {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+    }
+    .decisionLesson#decide,
+    section.codeWalk#code-walk {
+      margin-top: 34px;
+    }
+  }
+  @media (max-width: 540px) {
+    details.studyLayer#worked:not([data-check]) > summary {
+      grid-template-columns: minmax(0, 1fr);
+      .practiceAction {
+        grid-area: auto;
+        margin-top: 8px;
+      }
+    }
+    section.codeWalk#code-walk .cwFooter {
+      padding: 14px 10px;
+    }
+    .cwControls {
+      gap: 6px;
+    }
+    .cwControls strong {
+      font-size: 14px;
+      padding-right: 0;
+    }
+    .cwControls .cwNext {
+      width: 106px;
+    }
+  }
+}

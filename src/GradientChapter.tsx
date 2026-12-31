@@ -1,5 +1,6 @@
+import { ChapterLinks, ChapterResources } from './ChapterEnding'
 import { useState, type ReactNode } from 'react'
-import { ArrowLeft, ArrowRight, List, ChevronDown } from 'lucide-react'
+import { Calculator, CodeXml, Microscope, Bug, List, ChevronDown } from 'lucide-react'
 import { Dialog } from './Lab'
 import { ModelGuide, Recall } from './ModelGuide'
 import { Prediction } from './ChallengeLab'
@@ -189,6 +190,7 @@ export function GradientChapter({ number, outline, pass, passed, blocked }: Prop
           <span className="trailChapter">
             {number} <span>Deep learning</span>
           </span>
+          <ChapterNavigation check="challenge" />
         </div>
         {drawer && (
           <Dialog title="All chapters" close={() => show(false)}>
@@ -205,18 +207,18 @@ export function GradientChapter({ number, outline, pass, passed, blocked }: Prop
           <h1>{flowChapter.title}</h1>
           <p className="chapterIdea">{gradientWalk.intro}</p>
         </header>
-        <ChapterNavigation check="challenge" />
         <div className="modelReader walkIntro">
           <ModelGuide guide={gradientWalk} route={flowChapter.id} blocked={blocked || drawer} />
           <Recall questions={gradientWalk.recall} practice />
         </div>
-        <CodeWalkthrough slug={flowChapter.id} />
-        <DecisionLesson slug={flowChapter.id} />
         <StudyLayer id="worked" label="Live lab" title="Train a network and trace the gradients">
           <TrainingProbe />
         </StudyLayer>
+        <CodeWalkthrough slug={flowChapter.id} />
+        <DecisionLesson slug={flowChapter.id} />
         <StudyLayer
           id="challenge"
+          passed={passed}
           label={passed ? 'Passed' : 'Challenge'}
           title="Can clipping make a tiny gradient smaller?"
         >
@@ -232,135 +234,136 @@ export function GradientChapter({ number, outline, pass, passed, blocked }: Prop
           <p>Run it once. Then set the first two gradients to zero. Does the small one change now?</p>
           <PythonEditor slug="clip-gradients" code={clipCheck} />
         </StudyLayer>
-        <StudyLayer id="math" label="Math" title="From one slope to a whole network">
-          <h3>One path multiplies</h3>
-          <p>
-            Call the hidden state h and the loss L. A gradient g tells us how quickly L would change if
-            we nudged h. For one layer, multiply the incoming gradient by the slope of this layer.
-          </p>
-          <div className="paperFormula">
-            h = tanh(w × x + b)
-            <br />
-            ∂L/∂x = g × (1 − h²) × w<br />
-            ∂L/∂w = g × (1 − h²) × x
-          </div>
-          <p>
-            The gradient going to the previous layer picks up w. The gradient for the weight picks up x.
-            They can have very different sizes. In the review, the same recurrent weight is used at many
-            words. Its gradient adds contributions from all of those uses.
-          </p>
-          <h3>One large weight can still shrink a signal</h3>
-          <p>
-            Take w = 2. At h = 0 the multiplier is 2. At h = 0.99 it is only 0.0398. This is why the same
-            network can amplify one example and lose another.
-          </p>
-          <h3>Many paths add</h3>
-          <p>
-            For several inputs and outputs, collect the slopes in a table called the Jacobian, J. One row
-            describes how one output changes with each input. The backward step is Jᵀg. A residual block
-            y = x + F(x) sends back g + Jᵀ<sub>F</sub>g.
-          </p>
-          <p>
-            Imagine a layer that doubles changes along one axis and halves them along another. After
-            eight identical layers the factors are 256 and 1/256. A healthy total gradient can hide a
-            lost direction. Singular values measure these stretches. If layers rotate the axes, their
-            strongest stretches may point in different directions.
-          </p>
-        </StudyLayer>
-        <StudyLayer id="code" label="Python" title="Check the chain rule with a tiny nudge">
-          <p>
-            Use one reading from the lab. Change the input slightly in each direction while keeping its
-            target fixed. Compare the measured slope with the product of the eight local slopes. Then
-            switch skip to True.
-          </p>
-          <PythonEditor slug={flowChapter.id} code={gradientCheck} />
-        </StudyLayer>
-        <StudyLayer id="diagnosis" label="Debug" title="What should you change first?">
-          <h3>Loss is high and only early layers look quiet</h3>
-          <p>
-            Check several batches before the optimizer step. Plot hidden-state gradients and activation
-            values by depth. Flat ends of tanh or sigmoid suggest saturation. Check input scaling and
-            starting weights. For a hidden sigmoid the slope p(1 − p) never exceeds ¼. Four such factors
-            with unit weights pass at most 1/256.
-          </p>
-          <h3>One unit is always silent</h3>
-          <p>
-            A ReLU below zero has slope zero. Check whether it is inactive across many different
-            examples. Try a less negative bias or a small negative-side slope. A missing gradient can
-            also mean you detached the computation. No path and a path with zero slope need different
-            fixes.
-          </p>
-          <h3>Weights start too large or too small</h3>
-          <p>
-            With independent, centered weights, adding n inputs multiplies their second moment by roughly
-            n times the weight variance. ReLU keeps about half of that second moment for symmetric
-            inputs. He initialization starts with variance 2/n to compensate. Xavier uses 2/(inputs +
-            outputs) to balance both directions in nearly linear layers. Both are starting assumptions.
-            Measure what happens after training begins.
-          </p>
-          <h3>Occasional spikes derail training</h3>
-          <p>
-            Log the raw norm and how often you clip. If it exceeds a limit c, multiply the whole gradient
-            by c divided by its norm. Check for bad batches and unstable arithmetic too. A lower learning
-            rate can reduce the update, but it leaves the current backward pass unchanged. With Adam,
-            clipping the raw gradient does not directly cap the final update.
-          </p>
-          <h3>The early word still gets no credit</h3>
-          <p>
-            In an <a href="#lstm">LSTM</a> the direct memory path multiplies forget gates. Ten gates of
-            0.9 retain about 35% on that path. Other paths also contribute. If you deliberately detach
-            memory every ten words, a later loss cannot train through the cut, even when the memory value
-            survives. Compare a <a href="#model-gru">GRU</a> and a{' '}
-            <a href="#model-resnet">residual block</a>.
-          </p>
-        </StudyLayer>
-        <StudyLayer
-          id="study"
-          label="Research"
-          title="Can a shortcut improve learning and raise the loss?"
-        >
-          <p>
-            Compare Fading and Shortcut in the lab. Record the input gradient and training loss at steps
-            0, 1 and 60. Adding the input changes both the forward prediction and the backward path.
-            Which difference could explain the result?
-          </p>
-          <p>
-            For a stronger test, repeat on several seeds and match the starting prediction scale. Compare
-            distributions of per-layer gradients and held-out scores. The eight readings demonstrate a
-            mechanism. They cannot tell us which architecture generalizes best.
-          </p>
-          <p>
-            <a href="https://proceedings.mlr.press/v28/pascanu13.html">
-              Pascanu, Mikolov &amp; Bengio · 2013
-            </a>{' '}
-            — Why do long recurrent paths become unstable, and when does clipping help?
-          </p>
-          <p>
-            <a href="https://proceedings.mlr.press/v9/glorot10a.html">Glorot &amp; Bengio · 2010</a> and{' '}
-            <a href="https://arxiv.org/abs/1502.01852">He et al. · 2015</a> — What changes when a layer
-            discards negative inputs?
-          </p>
-          <p>
-            <a href="https://arxiv.org/abs/1603.05027">He et al. · 2016</a> — Which path stays open when
-            a residual branch goes quiet?
-          </p>
-        </StudyLayer>
-        <nav className="chapterLinks" aria-label="Chapter navigation">
-          <a href="#backpropagation">
-            <small>
-              <ArrowLeft />
-              Previous chapter
-            </small>
-            Backpropagation
-          </a>
-          <a href="#optimizers">
-            <small>
-              Next chapter
-              <ArrowRight />
-            </small>
-            Optimizers
-          </a>
-        </nav>
+        <ChapterResources>
+          <StudyLayer
+            id="math"
+            icon={<Calculator />}
+            label="Math"
+            title="From one slope to a whole network"
+          >
+            <h3>One path multiplies</h3>
+            <p>
+              Call the hidden state h and the loss L. A gradient g tells us how quickly L would change if
+              we nudged h. For one layer, multiply the incoming gradient by the slope of this layer.
+            </p>
+            <div className="paperFormula">
+              h = tanh(w × x + b)
+              <br />
+              ∂L/∂x = g × (1 − h²) × w<br />
+              ∂L/∂w = g × (1 − h²) × x
+            </div>
+            <p>
+              The gradient going to the previous layer picks up w. The gradient for the weight picks up
+              x. They can have very different sizes. In the review, the same recurrent weight is used at
+              many words. Its gradient adds contributions from all of those uses.
+            </p>
+            <h3>One large weight can still shrink a signal</h3>
+            <p>
+              Take w = 2. At h = 0 the multiplier is 2. At h = 0.99 it is only 0.0398. This is why the
+              same network can amplify one example and lose another.
+            </p>
+            <h3>Many paths add</h3>
+            <p>
+              For several inputs and outputs, collect the slopes in a table called the Jacobian, J. One
+              row describes how one output changes with each input. The backward step is Jᵀg. A residual
+              block y = x + F(x) sends back g + Jᵀ<sub>F</sub>g.
+            </p>
+            <p>
+              Imagine a layer that doubles changes along one axis and halves them along another. After
+              eight identical layers the factors are 256 and 1/256. A healthy total gradient can hide a
+              lost direction. Singular values measure these stretches. If layers rotate the axes, their
+              strongest stretches may point in different directions.
+            </p>
+          </StudyLayer>
+          <StudyLayer
+            id="code"
+            icon={<CodeXml />}
+            label="Python"
+            title="Check the chain rule with a tiny nudge"
+          >
+            <p>
+              Use one reading from the lab. Change the input slightly in each direction while keeping its
+              target fixed. Compare the measured slope with the product of the eight local slopes. Then
+              switch skip to True.
+            </p>
+            <PythonEditor slug={flowChapter.id} code={gradientCheck} />
+          </StudyLayer>
+          <StudyLayer id="diagnosis" icon={<Bug />} label="Debug" title="What should you change first?">
+            <h3>Loss is high and only early layers look quiet</h3>
+            <p>
+              Check several batches before the optimizer step. Plot hidden-state gradients and activation
+              values by depth. Flat ends of tanh or sigmoid suggest saturation. Check input scaling and
+              starting weights. For a hidden sigmoid the slope p(1 − p) never exceeds ¼. Four such
+              factors with unit weights pass at most 1/256.
+            </p>
+            <h3>One unit is always silent</h3>
+            <p>
+              A ReLU below zero has slope zero. Check whether it is inactive across many different
+              examples. Try a less negative bias or a small negative-side slope. A missing gradient can
+              also mean you detached the computation. No path and a path with zero slope need different
+              fixes.
+            </p>
+            <h3>Weights start too large or too small</h3>
+            <p>
+              With independent, centered weights, adding n inputs multiplies their second moment by
+              roughly n times the weight variance. ReLU keeps about half of that second moment for
+              symmetric inputs. He initialization starts with variance 2/n to compensate. Xavier uses
+              2/(inputs + outputs) to balance both directions in nearly linear layers. Both are starting
+              assumptions. Measure what happens after training begins.
+            </p>
+            <h3>Occasional spikes derail training</h3>
+            <p>
+              Log the raw norm and how often you clip. If it exceeds a limit c, multiply the whole
+              gradient by c divided by its norm. Check for bad batches and unstable arithmetic too. A
+              lower learning rate can reduce the update, but it leaves the current backward pass
+              unchanged. With Adam, clipping the raw gradient does not directly cap the final update.
+            </p>
+            <h3>The early word still gets no credit</h3>
+            <p>
+              In an <a href="#lstm">LSTM</a> the direct memory path multiplies forget gates. Ten gates of
+              0.9 retain about 35% on that path. Other paths also contribute. If you deliberately detach
+              memory every ten words, a later loss cannot train through the cut, even when the memory
+              value survives. Compare a <a href="#model-gru">GRU</a> and a{' '}
+              <a href="#model-resnet">residual block</a>.
+            </p>
+          </StudyLayer>
+          <StudyLayer
+            id="study"
+            icon={<Microscope />}
+            label="Research"
+            title="Can a shortcut improve learning and raise the loss?"
+          >
+            <p>
+              Compare Fading and Shortcut in the lab. Record the input gradient and training loss at
+              steps 0, 1 and 60. Adding the input changes both the forward prediction and the backward
+              path. Which difference could explain the result?
+            </p>
+            <p>
+              For a stronger test, repeat on several seeds and match the starting prediction scale.
+              Compare distributions of per-layer gradients and held-out scores. The eight readings
+              demonstrate a mechanism. They cannot tell us which architecture generalizes best.
+            </p>
+            <p>
+              <a href="https://proceedings.mlr.press/v28/pascanu13.html">
+                Pascanu, Mikolov &amp; Bengio · 2013
+              </a>{' '}
+              — Why do long recurrent paths become unstable, and when does clipping help?
+            </p>
+            <p>
+              <a href="https://proceedings.mlr.press/v9/glorot10a.html">Glorot &amp; Bengio · 2010</a>{' '}
+              and <a href="https://arxiv.org/abs/1502.01852">He et al. · 2015</a> — What changes when a
+              layer discards negative inputs?
+            </p>
+            <p>
+              <a href="https://arxiv.org/abs/1603.05027">He et al. · 2016</a> — Which path stays open
+              when a residual branch goes quiet?
+            </p>
+          </StudyLayer>
+        </ChapterResources>
+        <ChapterLinks
+          previous={['backpropagation', 'Backpropagation']}
+          next={['optimizers', 'Optimizers']}
+        />
       </article>
     </div>
   )

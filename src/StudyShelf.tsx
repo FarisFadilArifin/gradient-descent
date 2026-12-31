@@ -2,6 +2,8 @@ import { lazy, useState, type ReactNode } from 'react'
 import { LoadPanel } from './Loading'
 import { ArrowRight, Bookmark, BookmarkCheck, Brain, Clock3, CircleCheck } from 'lucide-react'
 import { studyTopic, reviewTopics } from './studyHistory'
+import { readingPlace } from './readingPlace'
+import { reveal } from './StudyShortcuts'
 import { recall } from './memory'
 const Review = lazy(() => import('./StudyReview'))
 
@@ -20,7 +22,20 @@ export function StudyShelf({ recent, saved, toggle, count, total, children, clos
   const ids = tab === 1 ? saved : recent
   const queue = reviewTopics([...saved, ...recent])
   return (
-    <section className="studyShelf">
+    <section
+      className="studyShelf"
+      onClick={(event) => {
+        // Selecting the current link does not generate a hashchange. The reader
+        // may have moved on since following that link, or closed the activity.
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+        const link = (event.target as Element).closest<HTMLAnchorElement>('a[href]')
+        if (!link || link.hash !== location.hash) return
+        const section = link.hash.split('/')[1]
+        if (!section) return
+        event.preventDefault()
+        requestAnimationFrame(() => reveal(section, document.querySelector('article.chapterPage')))
+      }}
+    >
       <div className="shelfTabs" role="group" aria-label="Study tools">
         {['Recent', 'Saved', 'Progress', 'Review'].map((title, i) => {
           const Icon = [Clock3, Bookmark, CircleCheck, Brain][i]
@@ -38,15 +53,16 @@ export function StudyShelf({ recent, saved, toggle, count, total, children, clos
             <div className="shelfRows">
               {ids.map((id) => {
                 const topic = studyTopic(id)!
+                const { href, caption } = readingPlace(id)
                 const pinned = saved.includes(id)
                 const step = topic.guide === id ? recall('step-' + id, 0) : 0
                 return (
                   <div className="shelfRow" key={id}>
-                    <a href={'#' + id} onClick={close}>
+                    <a href={href} onClick={close}>
                       <span>
                         <small>
                           {topic.kind}
-                          {step > 0 ? ' · Step ' + (step + 1) : ''}
+                          {caption ? ' · ' + caption : step > 0 ? ' · Step ' + (step + 1) : ''}
                         </small>
                         {topic.title}
                       </span>

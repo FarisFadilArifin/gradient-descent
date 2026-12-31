@@ -1,0 +1,273 @@
+/* The six steps share one diagram. Switches are real controls at the wire endpoints. */
+.app.bookMode .chapterPage #walkthrough.snLab {
+  --forward: #2061a9;
+  --board: color-mix(in srgb, var(--paper) 50%, var(--bg));
+  --wire: color-mix(in srgb, var(--ink) 14%, var(--border));
+  & .guideFrame {
+    container-type: inline-size;
+    padding: 16px 0 0;
+    grid-template-rows: 1fr auto;
+    align-items: center;
+    background: var(--board);
+    font: 500 15px/1.4 var(--display);
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+  & .snDiagram {
+    width: min(100%, 535px);
+    margin: auto;
+  }
+  & .snLabels {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: clamp(13px, 3.4cqw, 15px);
+    color: var(--muted);
+    padding-bottom: 6px;
+  }
+  & .snLabels span {
+    width: 26.67%;
+    text-align: center;
+  }
+  & .snBoard {
+    position: relative;
+    height: clamp(188px, 54cqw, 265px);
+    background: radial-gradient(
+        color-mix(in srgb, var(--wire) 45%, transparent) 0.65px,
+        transparent 0.85px
+      )
+      center/15px 15px;
+  }
+  & .snWires,
+  & .snValues {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  & .snWires path {
+    fill: none;
+    stroke: var(--wire);
+    stroke-width: 1.6px;
+    vector-effect: non-scaling-stroke;
+    stroke-linecap: round;
+  }
+  & .snWires path[data-active='true'] {
+    stroke: var(--forward);
+    stroke-width: 3px;
+  }
+  & .snWires path[data-focus='true'] {
+    stroke: var(--accent);
+    stroke-dasharray: 4 6;
+  }
+  & .snWires path[data-focus='true'][data-active='true'] {
+    stroke-dasharray: none;
+  }
+  & :is(.snSwitch, .snNeuron, .snScore, .snTarget, .snWireNum) {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+  }
+  & .snSwitch,
+  & .snNeuron,
+  & .snScore {
+    flex-direction: column;
+    line-height: 1.15;
+    width: clamp(60px, 19cqw, 85px);
+    aspect-ratio: 1;
+    background: var(--paper);
+    color: var(--muted);
+    border: 1.5px solid var(--wire);
+    border-radius: 50%;
+    font: 570 clamp(14px, 3.7cqw, 17px)/1.15 var(--display);
+    font-variant-numeric: tabular-nums;
+    gap: 3px;
+  }
+  & .snSwitch:first-of-type,
+  & .snNeuron:first-of-type {
+    top: 22.115%;
+  }
+  & .snSwitch:nth-of-type(2),
+  & .snNeuron:nth-of-type(2) {
+    top: 77.885%;
+  }
+  & .snSwitch {
+    left: 13.333%;
+    cursor: pointer;
+    padding: 0;
+    border-radius: 14px;
+    gap: 7px;
+    color: var(--readingInk);
+    touch-action: manipulation;
+  }
+  & .snSwitch i {
+    display: block;
+    width: 38px;
+    height: 22px;
+    padding: 3px;
+    border-radius: 22px;
+    background: var(--muted);
+  }
+  & .snSwitch i::after {
+    content: '';
+    display: block;
+    width: 16px;
+    height: 16px;
+    border-radius: 100%;
+    background: var(--paper);
+  }
+  & .snSwitch[aria-checked='true'],
+  & .snNeuron[data-on='true'] {
+    color: var(--forward);
+    border-color: var(--forward);
+    background: color-mix(in srgb, var(--forward) 8%, var(--paper));
+  }
+  & .snSwitch[aria-checked='true'] i {
+    background: var(--forward);
+  }
+  & .snSwitch[aria-checked='true'] i::after {
+    transform: translateX(16px);
+  }
+  & .snSwitch:hover {
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--forward) 12%, transparent);
+  }
+  & :is(.snSwitch, .snResults button):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  & .snNeuron {
+    left: 50%;
+  }
+  & .snNeuron b,
+  & .snScore b {
+    font-size: clamp(17px, 4.4cqw, 22px);
+    font-weight: 640;
+    color: inherit;
+    letter-spacing: -0.035em;
+  }
+  & .snScore {
+    left: 86.667%;
+    top: 50%;
+    border-width: 2px;
+  }
+  & .snScore[data-on='true'] {
+    background: var(--deep);
+    color: var(--primary-text);
+    border-color: var(--deep);
+  }
+  & .snTarget {
+    left: 86.667%;
+    top: 80%;
+    gap: 3px;
+    color: var(--muted);
+    font-size: clamp(12px, 3.5cqw, 15px);
+    font-weight: 570;
+  }
+  & .snTarget[data-on='true'] {
+    color: var(--accent);
+  }
+  & .snTarget[data-on='true'] svg {
+    fill: color-mix(in srgb, var(--signal) 28%, transparent);
+  }
+  & .snWireNum {
+    left: 31.667%;
+    background: var(--board);
+    padding: 2px 4px;
+    border-radius: 5px;
+    font-size: clamp(13px, 3.5cqw, 16px);
+  }
+  & .snUpper {
+    top: 22.115%;
+  }
+  & .snLower {
+    top: 77.885%;
+  }
+  & .snCross {
+    top: 50%;
+  }
+  & .snOut1,
+  & .snOut2 {
+    left: 68.333%;
+  }
+  & .snOut1 {
+    top: 36%;
+  }
+  & .snOut2 {
+    top: 64%;
+  }
+
+  & .snCalculation {
+    min-height: 110px;
+    margin: 0 4%;
+    padding: 10px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border-top: 1px solid var(--border);
+    font-size: clamp(13px, 3.9cqw, 17px);
+    color: var(--readingInk);
+    text-align: center;
+  }
+  & .snCalculation b {
+    color: var(--ink);
+    font-weight: 620;
+  }
+  & .snResults {
+    width: 100%;
+    font-size: 15px;
+  }
+  & .snResults [role='group'] {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+    margin-top: 6px;
+  }
+  & .snResults button {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 3px;
+    min-height: 54px;
+    padding: 3px;
+    font: 500 clamp(12px, 3.2cqw, 14px)/1.2 var(--display);
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    border-radius: 9px;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    cursor: pointer;
+  }
+  & .snResults button b {
+    font-size: 15px;
+  }
+  & .snResults button:is([aria-pressed='true'], :hover) {
+    color: var(--forward);
+    border-color: var(--forward);
+    background: color-mix(in srgb, var(--forward) 7%, var(--paper));
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    & .snSwitch i::after {
+      transition: transform 0.18s;
+    }
+    & :is(.snSwitch, .snSwitch i, .snNeuron, .snScore) {
+      transition:
+        background-color 0.25s,
+        border-color 0.25s,
+        color 0.25s;
+    }
+    & .snWires path {
+      transition:
+        stroke 0.25s,
+        stroke-width 0.25s;
+    }
+  }
+}
+.app.bookMode.dark .chapterPage #walkthrough.snLab {
+  --forward: #8cc1ff;
+}

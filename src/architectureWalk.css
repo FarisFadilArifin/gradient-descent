@@ -45,42 +45,6 @@
     0 1px 4px #13346b04;
   margin: 0 0 36px;
 }
-.app .modelReader .guideTabs {
-  margin: 0;
-  display: flex;
-  background: var(--side);
-  padding-inline: 12px;
-}
-.app .modelReader .guideTabs button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  flex: 1 1 auto;
-  padding: 14px 5px;
-  font-size: 14px;
-  margin-bottom: -1px;
-  min-height: 54px;
-}
-.guideTabs b {
-  font-weight: inherit;
-}
-.guideTabs button span {
-  border-radius: 50%;
-  font: 590 12px/22px var(--display);
-  flex: 0 0 22px;
-  background: var(--bg);
-  box-shadow: inset 0 0 0 1px var(--border);
-}
-.app .modelReader .guideTabs button[aria-pressed='true'] span {
-  color: white;
-  background: #1858f6;
-  box-shadow: none;
-}
-.app .modelReader .guideTabs button:hover {
-  background: var(--soft);
-  color: var(--deep);
-}
 .app .modelReader .guideQuestion {
   font-size: clamp(18px, 1.6vw, 22px);
   margin: 20px 18px 2px;
@@ -89,24 +53,16 @@
 .app .modelReader .guideDetail {
   padding: 0 clamp(16px, 3vw, 28px) 17px;
 }
-/* Size the rows from all the text, but draw only the current 3D scene. */
-.guideQuestion,
-.guideNotes {
-  display: grid;
-}
+/* Reserve the tallest question so the diagram and step buttons stay in place. */
 .guideQuestion {
+  display: grid;
   align-items: center;
 }
-.guideNotes {
-  align-items: start;
-}
-.guideQuestion > span,
-.guideNote {
+.guideQuestion > span {
   grid-area: 1 / 1;
   min-width: 0;
 }
-.guideQuestion > span[aria-hidden='true'],
-.guideNote[inert] {
+.guideQuestion > span[aria-hidden='true'] {
   visibility: hidden;
 }
 .app .modelReader :is(.guideDetail, .guideNote) > label {
@@ -126,24 +82,6 @@
   margin: 15px 0 18px;
   color: var(--readingInk, var(--ink));
   text-wrap: pretty;
-}
-.app .modelReader .guideNav button:first-child:not(:only-child) {
-  flex-shrink: 0;
-  background: none;
-  border-color: transparent;
-  padding-left: 0;
-  color: var(--muted);
-}
-.app .modelReader .guideNav button:first-child:not(:only-child):hover {
-  color: var(--deep);
-}
-.app .modelReader .guideNav button:last-child {
-  margin-left: auto;
-  min-width: 0;
-  width: min(66%, 230px);
-}
-.app .modelReader .guideNav button:last-child:hover {
-  filter: brightness(0.9);
 }
 .app .modelReader .gruMath {
   margin-bottom: 20px;
@@ -266,16 +204,6 @@
     border-color: transparent;
     border-top-color: var(--border);
   }
-  .app .modelReader .guideTabs {
-    padding: 0 6px;
-  }
-  .app .modelReader .guideTabs button {
-    flex: 1 1 0;
-    flex-direction: column;
-    gap: 5px;
-    font-size: 13px;
-    padding: 10px 2px;
-  }
 }
 @media (max-width: 620px) {
   .modelUtility .back span {
@@ -291,22 +219,6 @@
   .app .modelReader .chapterHead {
     margin: 16px 0;
   }
-  .app .modelReader .guideTabs button {
-    flex-direction: row;
-    flex: 1 1 0;
-    min-height: 48px;
-  }
-  .app .modelReader .guideTabs button[aria-pressed='true'] {
-    flex: 1 1 auto;
-  }
-  .app .modelReader .guideTabs button[aria-pressed='false'] b {
-    display: none;
-  }
-  .app .modelReader .guideTabs button span {
-    font-size: 13px;
-    line-height: 25px;
-    flex-basis: 25px;
-  }
   .app .modelReader .gruRecall .gruButtons {
     grid-template-columns: 1fr;
     gap: 8px;
@@ -314,13 +226,6 @@
   .app .modelReader :is(.guideDetail, .guideNote) > p,
   .app .modelReader .gruRecall > p {
     font-size: 16px;
-  }
-  .app .modelReader .guideNav button {
-    font-size: 14px;
-  }
-  .app .modelReader .guideNav button:last-child {
-    padding-inline: 12px;
-    min-height: calc(2lh + 20px);
   }
   .app .modelReader .guideQuestion {
     margin: 15px 12px 6px;
@@ -332,9 +237,5 @@
 @media (max-width: 380px) {
   .app .modelUtility .studyShortcuts svg {
     display: none;
-  }
-  .app .modelReader .guideTabs button {
-    font-size: 12px;
-    gap: 4px;
   }
 }

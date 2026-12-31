@@ -96,4 +96,8 @@
     height: 35px;
     width: 38px;
   }
+  .app .chapterPage .cameraStrip button {
+    height: 44px;
+    width: 44px;
+  }
 }

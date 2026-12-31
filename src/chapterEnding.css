@@ -1,0 +1,281 @@
+/* The question stays in view when its answer choices unfold. */
+.app.bookMode
+  .chapterPage
+  details.studyLayer[data-check]:is(#progress, #visual-check, #worked, #challenge) {
+  --inset: clamp(20px, 3vw, 32px);
+  margin: 36px 0 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  background: var(--paper);
+  border-radius: 16px;
+  box-shadow: 0 2px 4px #18191405;
+
+  > summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px 32px;
+    margin: 0;
+    padding: var(--inset);
+    background: transparent;
+    border: none;
+    border-radius: 16px;
+  }
+  > summary strong {
+    grid-column: 1;
+    color: var(--ink);
+    font: 570 clamp(19px, 1.75vw, 23px)/1.38 var(--display);
+    letter-spacing: -0.028em;
+    text-wrap: pretty;
+  }
+  > summary :is(.checkLabel, .checkAction) {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    font: 610 14px/1.4 var(--display);
+    color: var(--accent);
+  }
+  > summary .checkAction {
+    grid-area: 1/2/3/3;
+    justify-content: center;
+    min-width: 118px;
+    min-height: 46px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    color: var(--primary-text);
+    background: var(--deep);
+  }
+  > summary .checkAction span {
+    color: inherit;
+    font: inherit;
+  }
+  > summary span svg:last-child {
+    margin: 0;
+    width: 19px;
+    height: 19px;
+    transform: none;
+    color: inherit;
+  }
+  &:not([open]) .checkAction span:nth-child(2),
+  &[open] .checkAction span:first-child {
+    display: none;
+  }
+  &[open] .checkAction svg:last-child {
+    transform: rotate(180deg);
+  }
+  &[open] > summary .checkAction {
+    background: var(--side);
+    color: var(--ink);
+  }
+  > summary:is(:hover, :focus-visible) .checkAction {
+    color: var(--primary-text);
+    background: var(--accent);
+  }
+  > .checkContent {
+    margin: 0;
+    max-width: none;
+    padding: 0 var(--inset) var(--inset);
+    display: flow-root;
+  }
+  > .checkContent > .readQuiz {
+    margin: 0;
+    max-width: none;
+  }
+  @media (max-width: 640px) {
+    > summary {
+      grid-template-columns: 1fr;
+    }
+    > summary .checkAction {
+      grid-area: auto;
+      margin-top: 8px;
+    }
+  }
+}
+
+.app.bookMode .chapterPage[data-lesson] .chapterResources {
+  --column-gap: clamp(44px, 6vw, 88px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px var(--column-gap);
+  margin: 42px 0 36px;
+  align-items: start;
+  > div > h2 {
+    font: 630 20px/1.4 var(--display);
+    color: var(--ink);
+    letter-spacing: -0.035em;
+    margin: 0 0 12px;
+    padding: 0;
+    border: 0;
+    width: fit-content;
+    &:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+      border-radius: 3px;
+    }
+  }
+  .studyOptions > details {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+  .studyOptions > details > summary,
+  .studyLinks nav > a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 -10px;
+    padding: 10px;
+    min-height: 44px;
+    border-radius: 9px;
+    border: 0;
+    text-decoration: none;
+    font: 490 15px/1.45 var(--display);
+    letter-spacing: -0.012em;
+    color: var(--readingInk);
+    background: transparent;
+    text-wrap: pretty;
+    &:is(:hover, :focus-visible) {
+      color: var(--ink);
+      background: var(--side);
+    }
+    > svg:last-child {
+      width: 16px;
+      height: 16px;
+      flex: none;
+      margin-left: auto;
+      color: var(--muted);
+    }
+  }
+  .studyOptions > details > summary {
+    min-height: 58px;
+    color: var(--ink);
+    font-weight: 570;
+    > svg:first-child {
+      display: block;
+      flex: none;
+      width: 21px;
+      height: 21px;
+      color: var(--muted);
+      margin: 0;
+      transform: none;
+      stroke-width: 1.7;
+    }
+    > span {
+      display: block;
+      color: inherit;
+      font: inherit;
+    }
+    small,
+    > strong {
+      display: block;
+      font: inherit;
+      color: inherit;
+    }
+    span strong {
+      display: block;
+      font: 430 14px/1.4 var(--display);
+      margin-top: 3px;
+      color: var(--muted);
+    }
+  }
+  .studyLinks nav {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding: 0;
+    margin: 0;
+  }
+  .studyOptions > details[open] {
+    padding-bottom: 24px;
+    > summary {
+      background: var(--side);
+      margin-bottom: 20px;
+      > svg:first-child {
+        color: var(--accent);
+      }
+    }
+  }
+  /* Give experiments the full page width while keeping the toggle in place. */
+  @media (min-width: 761px) {
+    &:has(.studyOptions > details[open]) {
+      > div {
+        grid-column: 1/-1;
+      }
+      .studyOptions > details > summary {
+        width: calc((100% - var(--column-gap)) / 2 + 20px);
+      }
+      .studyLinks nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 48px;
+      }
+    }
+  }
+  @media (max-width: 760px) {
+    grid-template-columns: minmax(0, 1fr);
+    margin-block: 32px;
+    .studyOptions > details > summary {
+      min-height: 50px;
+    }
+  }
+}
+
+.app.bookMode .chapterPage[data-lesson] .chapterLinks {
+  align-items: center;
+  margin: 0;
+  padding: 30px 0 14px;
+  gap: 24px;
+  flex-wrap: nowrap;
+  > a {
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    gap: 14px;
+    color: var(--readingInk);
+    font: 520 16px/1.45 var(--display);
+    letter-spacing: -0.022em;
+    &:hover {
+      color: var(--accent);
+    }
+    small {
+      display: block;
+      margin: 0 0 4px;
+      text-transform: none;
+      font: 480 14px/1.4 var(--display);
+      color: var(--muted);
+      letter-spacing: 0;
+    }
+    > svg {
+      flex: none;
+      width: 20px;
+      height: 20px;
+    }
+  }
+  > a:last-child {
+    color: var(--ink);
+    font-weight: 610;
+    font-size: 18px;
+    > svg {
+      width: 46px;
+      height: 46px;
+      padding: 12px;
+      border-radius: 50%;
+      background: var(--deep);
+      color: var(--primary-text);
+    }
+    &:is(:hover, :focus-visible) > svg {
+      background: var(--accent);
+    }
+  }
+  @media (max-width: 640px) {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    > a {
+      max-width: none;
+    }
+    > a:last-child {
+      justify-content: space-between;
+      text-align: left;
+      margin: 0;
+    }
+  }
+}

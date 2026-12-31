@@ -1,6 +1,7 @@
 /* The chapter and the workshop share one reading column. The illustrations
    retain their own palette and the geometry reserved for each step. */
 .app.bookMode .chapterPage {
+  --reader-accent: var(--accent);
   --reader-shadow: 0 2px 4px #18191405;
   --reader-rule: color-mix(in srgb, var(--ink) 20%, var(--border));
 }
@@ -74,39 +75,36 @@
 .app.bookMode .chapterPage .modelViewer {
   background: var(--paper);
 }
-.app.bookMode .chapterPage .modelViewer .guideTabs {
-  background: color-mix(in srgb, var(--side) 75%, var(--paper));
-}
-.app.bookMode .chapterPage .guideTabs button[aria-pressed='true'] {
-  color: var(--ink);
-  border-color: var(--signal);
-  background: var(--paper);
-}
-.app.bookMode .chapterPage .guideTabs button[aria-pressed='true'] span {
-  background: var(--accent);
-  color: var(--primary-text);
-}
 .app.bookMode .chapterPage .modelViewer .guideQuestion {
   font-weight: 600;
   color: var(--ink);
   letter-spacing: -0.03em;
 }
-.app.bookMode .chapterPage .guideNav button:last-child {
-  background: var(--deep);
-  color: var(--primary-text);
-}
 .app.bookMode .chapterPage .guideDetail .guideNote > p {
   line-height: 1.6;
 }
-.app.bookMode .chapterPage details.chapterTerms summary {
-  min-height: 44px;
+
+.app.bookMode .chapterPage .gruRecall#recall {
+  margin-block: 44px 32px;
+  max-width: 760px;
+}
+.app.bookMode .chapterPage .recallHeading {
+  justify-content: flex-start;
+  align-items: baseline;
+  gap: 14px;
 }
 .app.bookMode .chapterPage .recallHeading span {
-  padding: 4px 10px;
-  border-radius: 8px;
-  color: var(--deep);
-  background: var(--soft);
+  color: var(--muted);
   white-space: nowrap;
+}
+.app.bookMode .chapterPage .recallHeading h2,
+.app.bookMode .chapterPage #recap h2 {
+  font: 630 clamp(23px, 2.1vw, 27px)/1.22 var(--display);
+  letter-spacing: -0.035em;
+  margin: 0 0 12px;
+}
+.app.bookMode .chapterPage .gruRecall > p:first-of-type {
+  margin-top: 0;
 }
 .app.bookMode
   .chapterPage
@@ -116,25 +114,58 @@
   color: var(--readingInk);
 }
 .app.bookMode .chapterPage .gruRecall .gruButtons button {
-  border-radius: 12px;
+  border-radius: 8px;
 }
 
+/* The worked examples also use blue for the data in the diagrams. */
+.app.bookMode .chapterPage .cinema[data-guided='true'] .frameLabels button[aria-current='step'] span,
+.app.bookMode .chapterPage .cinema[data-guided='true'] .frameLabels button[aria-pressed='true'] span {
+  background: var(--reader-accent);
+  color: var(--primary-text);
+}
+.app.bookMode .chapterPage .txProgress button {
+  min-height: 44px;
+}
+.app.bookMode .chapterPage .txRoom .txProgress .txAdvance {
+  background: var(--deep);
+  color: var(--primary-text);
+}
+.app.bookMode .chapterPage .txRoom .txProgress .txAdvance:hover {
+  background: var(--reader-accent);
+}
+.app.bookMode .chapterPage :is(#progress, #visual-check) .readQuiz {
+  max-width: 760px;
+}
+.app.bookMode .chapterPage :is(#progress, #visual-check) .readQuiz button {
+  border-radius: 8px;
+  min-height: 50px;
+}
+.app.bookMode .chapterPage .walkLinks#related-examples {
+  margin: 0;
+  border-top: 1px solid var(--border);
+  padding-block: 14px;
+}
+.app.bookMode .chapterPage .walkLinks#related-examples .clipChoices {
+  font-weight: 500;
+  color: var(--readingInk);
+}
 /* Walkthrough and case study share an editorial section heading. */
 .app.bookMode .chapterPage :is(.codeWalk, .decisionLesson) {
   border-top: 1px solid var(--border);
-  margin-top: 36px;
-  padding-top: 28px;
+  margin-top: 52px;
+  padding-top: 42px;
 }
-.app.bookMode .chapterPage :is(.codeWalk .cwKicker, .decisionLesson > .dlLabel) {
+.app.bookMode .chapterPage .codeWalk .cwKicker {
   display: flex;
   text-transform: uppercase;
   letter-spacing: 0.105em;
   font-size: 12px;
-  font-weight: 650;
+  color: var(--muted);
+  font-weight: 600;
   margin-bottom: 8px;
 }
 .app.bookMode .chapterPage :is(.codeWalk, .decisionLesson) > h2 {
-  font: 640 clamp(23px, 3.75cqi, 31px)/1.18 var(--display);
+  font: 630 clamp(23px, 3.4cqi, 27px)/1.18 var(--display);
   letter-spacing: -0.035em;
 }
 .app.bookMode
@@ -179,52 +210,93 @@
 .app.bookMode .chapterPage .codeWalk .cwRun:enabled:hover {
   background: #ff916b;
 }
-.app.bookMode .chapterPage .cwNote {
-  padding-left: 15px;
-  border-left: 3px solid var(--reader-rule);
-}
 
+.app.bookMode .chapterPage .decisionLesson {
+  margin-bottom: 24px;
+  padding-bottom: 0;
+}
+.app.bookMode .chapterPage .decisionLesson > * {
+  max-width: 760px;
+}
 .app.bookMode .chapterPage .decisionLesson .dlCompare {
-  background: var(--paper);
-  border: 1px solid var(--border);
-  border-radius: 14px;
   gap: 0;
-  padding-inline: clamp(14px, 3cqi, 24px);
+  margin-top: 24px;
 }
 .app.bookMode .chapterPage .decisionLesson .dlCompare > div {
-  padding-block: 15px;
-}
-.app.bookMode .chapterPage .decisionLesson .dlCompare > div:first-child {
-  border-top: none;
+  padding-block: 14px;
 }
 .app.bookMode .chapterPage .dlCompare dt {
   font-size: 15px;
 }
-.app.bookMode .chapterPage .decisionLesson .dlCase {
-  background: color-mix(in srgb, var(--soft) 65%, var(--paper));
-  box-shadow: inset 0 0 0 1px var(--reader-rule);
-}
 .app.bookMode .chapterPage .decisionLesson .dlTransfer {
-  margin-top: 32px;
+  margin-top: 48px;
 }
 .app.bookMode .chapterPage .decisionLesson .dlAnswer {
   padding: 16px 18px;
   border-radius: 0 12px 12px 0;
   background: var(--paper);
 }
-.app.bookMode .chapterPage .studyLayer:not([open]) {
-  background: var(--paper);
-  border-radius: 12px;
+
+/* Practice and reference rows use the same disclosure affordance. */
+.app.bookMode
+  .chapterPage:has(.chapterNavigator)
+  details:is(.studyLayer, .chapterTerms, .chapterExtensions, .advancedPath, .challengeLab) {
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+  margin: 0;
+  box-shadow: none;
 }
-.app.bookMode .chapterPage .studyLayer > summary strong {
-  font-weight: 570;
+.app.bookMode
+  .chapterPage:has(.chapterNavigator)
+  details:is(.chapterTerms, .studyLayer, .chapterExtensions, .advancedPath, .challengeLab)
+  > summary {
+  min-height: 64px;
+  padding: 16px 0;
+  font: 590 16px/1.45 var(--display);
+  letter-spacing: -0.01em;
+  background: transparent;
   color: var(--ink);
 }
-.app.bookMode .chapterPage .studyLayer > summary:is(:hover, :focus-visible) {
-  background: var(--soft);
-}
-.app.bookMode .chapterPage .studyLayer[open] > summary {
+.app.bookMode
+  .chapterPage:has(.chapterNavigator)
+  details:is(.chapterTerms, .studyLayer, .chapterExtensions, .advancedPath, .challengeLab)
+  > summary:is(:hover, :focus-visible) {
   background: var(--side);
+}
+.app.bookMode
+  .chapterPage:has(.chapterNavigator)
+  details:is(.chapterTerms, .studyLayer, .chapterExtensions, .advancedPath, .challengeLab)
+  > summary
+  svg:last-child {
+  width: 18px;
+  height: 18px;
+  margin-left: auto;
+  color: var(--muted);
+}
+.app.bookMode .chapterPage .studyLayer > summary strong,
+.app.bookMode .chapterPage .challengeLab > summary strong {
+  font: 570 16px/1.45 var(--display);
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.app.bookMode .chapterPage .challengeLab > summary > svg:first-child {
+  display: none;
+}
+.app.bookMode .chapterPage .challengeLab > summary small,
+.app.bookMode .chapterPage .studyLayer > summary span {
+  font: 520 14px/1.5 var(--display);
+  color: var(--muted);
+  margin: 0;
+}
+@media (min-width: 601px) {
+  .app.bookMode .chapterPage .challengeLab > summary > span {
+    display: grid;
+    grid-template-columns: 112px 1fr;
+    gap: 12px;
+    align-items: center;
+  }
 }
 .app.bookMode .chapterPage .chapterLinks a {
   letter-spacing: -0.015em;

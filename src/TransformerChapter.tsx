@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import { ChevronDown } from 'lucide-react'
-import { AttentionTerrain, DecoderStack, ShortcutScene } from './AttentionTerrain'
+import { AttentionTerrain, DecoderStack, ShortcutScene, type Prefix } from './AttentionTerrain'
 import { DecoderMath } from './DecoderMath'
 import { DecoderBuild } from './DecoderBuild'
 import { DecoderResearch } from './DecoderResearch'
@@ -10,7 +10,6 @@ import { LiveExperiment } from './LiveExperiment'
 import { VisualLesson } from './VisualLessons'
 import { language } from './math'
 import { normalization } from './visuals'
-import { useSaved } from './memory'
 import { StudyLayer } from './StudyLayer'
 import './transformerChapter.css'
 
@@ -126,17 +125,20 @@ function FullBlock({ cold, blocked }: { cold: boolean; blocked: boolean }) {
 }
 
 export function TransformerChapter({
+  resources,
+  cold,
+  setCold,
   blocked,
   open,
   clip,
   children,
-}: {
+}: Prefix & {
   blocked: boolean
   open: () => void
   clip: number
+  resources: (advanced: ReactNode) => ReactNode
   children: ReactNode
 }) {
-  const [cold, setCold] = useSaved('transformers-cold', false)
   const [query, setQuery] = useState(5)
   const [head, setHead] = useState(1)
   const selection = { cold, setCold, query, setQuery, head, setHead }
@@ -225,101 +227,100 @@ export function TransformerChapter({
         />
       </StudyLayer>
       {clip < 0 && children}
-      <details className="advancedPath">
-        <summary className="moreStudy">
-          Go deeper <span>Math, code & research</span>
-          <ChevronDown size={18} />
-        </summary>
-        <StudyLayer id="math" label="Math" title="Follow one message from a word to a prediction">
-          <p>
-            One ingredient is still missing. The same word gets the same embedding wherever it appears.
-            Our trainable decoder adds a learned vector for each position. The hand-built version leaves
-            that out so we can test the consequence.
-          </p>
-          <PositionProbe cold={cold} />
-          <DecoderMath {...selection} />
-          <FullBlock cold={cold} blocked={blocked} />
-          <TrainingStep cold={cold} setCold={setCold} />
-        </StudyLayer>
-        <StudyLayer id="cache" label="Cache" title="What can we reuse when we add a word?">
-          <p>
-            At generation time, run the prompt once, choose a word from the last distribution and append
-            it. In the trainable model “warm” has its own input ID. In our three-choice demo it is only
-            an output label, so that demo stops after one prediction.
-          </p>
-          <p>
-            Imagine a longer context window. After appending “warm”, could “felt” change its mind about
-            “fire”? In causal attention it cannot see the new word. The earlier rows stay the same all
-            the way up the stack, so each layer can keep its old keys and values in a{' '}
-            <strong>KV cache</strong>. Only the new query needs an answer.
-          </p>
-          <LiveExperiment slug="transformers" blocked={blocked} />
-          <details className="answerFold">
-            <summary>
-              Why can generation still get slower with a cache? <ChevronDown />
-            </summary>
+      {resources(
+        <>
+          <StudyLayer id="math" label="Math" title="Follow one message from a word to a prediction">
             <p>
-              Count query–key comparisons separately from fresh projections. For five one-token steps,
-              the cache computes only five new key–value pairs per head, but the queries still see 1 + 2
-              + 3 + 4 + 5 = 15 keys in total. With no reuse, fully recomputing the five prefixes visits 1
-              + 3 + 6 + 10 + 15 = 35 allowed query–key pairs.
+              One ingredient is still missing. The same word gets the same embedding wherever it appears.
+              Our trainable decoder adds a learned vector for each position. The hand-built version
+              leaves that out so we can test the consequence.
+            </p>
+            <PositionProbe cold={cold} />
+            <DecoderMath {...selection} />
+            <FullBlock cold={cold} blocked={blocked} />
+            <TrainingStep cold={cold} setCold={setCold} />
+          </StudyLayer>
+          <StudyLayer id="cache" label="Cache" title="What can we reuse when we add a word?">
+            <p>
+              At generation time, run the prompt once, choose a word from the last distribution and
+              append it. In the trainable model “warm” has its own input ID. In our three-choice demo it
+              is only an output label, so that demo stops after one prediction.
             </p>
             <p>
-              For n steps, the cached comparison count is n(n + 1) / 2. Write the sequence in reverse
-              underneath itself. Each column sums to n + 1 and there are n columns. Divide by two because
-              you counted twice. Even with caching, doubling a long sequence roughly quadruples that
-              total work.
+              Imagine a longer context window. After appending “warm”, could “felt” change its mind about
+              “fire”? In causal attention it cannot see the new word. The earlier rows stay the same all
+              the way up the stack, so each layer can keep its old keys and values in a{' '}
+              <strong>KV cache</strong>. Only the new query needs an answer.
             </p>
-          </details>
-          <details className="answerFold">
-            <summary>
-              How much memory does that save or cost? <ChevronDown />
-            </summary>
-            <p>
-              Each layer stores a key and a value per position per key–value head. Multiply by the
-              features per head, bytes per number and number of sequences. For one sequence with 4,096
-              tokens, 32 layers, 8 KV heads, 128 features and two bytes per number, that’s exactly 512
-              MiB.
-            </p>
-            <div className="paperFormula">2 × 4,096 × 32 × 8 × 128 × 2 bytes</div>
-            <p>
-              That count excludes weights and scratch memory. Dense attention still reads a growing
-              history. Keeping the other dimensions fixed, doubling the number of cached tokens doubles
-              storage. See the{' '}
-              <a
-                className="trLink"
-                href="https://huggingface.co/docs/transformers/en/cache_explanation"
-                target="_blank"
-                rel="noreferrer"
-              >
-                illustrated cache walkthrough
-              </a>
-              .
-            </p>
-            <p>
-              Can we keep 32 ways of asking a question but store fewer answers? In{' '}
-              <a
-                className="trLink"
-                href="https://arxiv.org/abs/1911.02150"
-                target="_blank"
-                rel="noreferrer"
-              >
-                multi-query attention
-              </a>
-              , all query heads share one set of keys and values. In this example changing eight
-              key–value heads to one reduces the cache from 512 MiB to 64 MiB. The queries still compare
-              against all 4,096 positions, and the shared keys and values must be trained for that role.
-            </p>
-          </details>
-        </StudyLayer>
-        <StudyLayer id="code" label="Python" title="Build the decoder, then train it in PyTorch">
-          <DecoderBuild />
-        </StudyLayer>
-        <StudyLayer id="study" label="Research" title="What changes when we remove a head?">
-          <DecoderResearch cold={cold} setCold={setCold} />
-          <Transfer />
-        </StudyLayer>
-      </details>
+            <LiveExperiment slug="transformers" blocked={blocked} />
+            <details className="answerFold">
+              <summary>
+                Why can generation still get slower with a cache? <ChevronDown />
+              </summary>
+              <p>
+                Count query–key comparisons separately from fresh projections. For five one-token steps,
+                the cache computes only five new key–value pairs per head, but the queries still see 1 +
+                2 + 3 + 4 + 5 = 15 keys in total. With no reuse, fully recomputing the five prefixes
+                visits 1 + 3 + 6 + 10 + 15 = 35 allowed query–key pairs.
+              </p>
+              <p>
+                For n steps, the cached comparison count is n(n + 1) / 2. Write the sequence in reverse
+                underneath itself. Each column sums to n + 1 and there are n columns. Divide by two
+                because you counted twice. Even with caching, doubling a long sequence roughly quadruples
+                that total work.
+              </p>
+            </details>
+            <details className="answerFold">
+              <summary>
+                How much memory does that save or cost? <ChevronDown />
+              </summary>
+              <p>
+                Each layer stores a key and a value per position per key–value head. Multiply by the
+                features per head, bytes per number and number of sequences. For one sequence with 4,096
+                tokens, 32 layers, 8 KV heads, 128 features and two bytes per number, that’s exactly 512
+                MiB.
+              </p>
+              <div className="paperFormula">2 × 4,096 × 32 × 8 × 128 × 2 bytes</div>
+              <p>
+                That count excludes weights and scratch memory. Dense attention still reads a growing
+                history. Keeping the other dimensions fixed, doubling the number of cached tokens doubles
+                storage. See the{' '}
+                <a
+                  className="trLink"
+                  href="https://huggingface.co/docs/transformers/en/cache_explanation"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  illustrated cache walkthrough
+                </a>
+                .
+              </p>
+              <p>
+                Can we keep 32 ways of asking a question but store fewer answers? In{' '}
+                <a
+                  className="trLink"
+                  href="https://arxiv.org/abs/1911.02150"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  multi-query attention
+                </a>
+                , all query heads share one set of keys and values. In this example changing eight
+                key–value heads to one reduces the cache from 512 MiB to 64 MiB. The queries still
+                compare against all 4,096 positions, and the shared keys and values must be trained for
+                that role.
+              </p>
+            </details>
+          </StudyLayer>
+          <StudyLayer id="code" label="Python" title="Build the decoder, then train it in PyTorch">
+            <DecoderBuild />
+          </StudyLayer>
+          <StudyLayer id="study" label="Research" title="What changes when we remove a head?">
+            <DecoderResearch cold={cold} setCold={setCold} />
+            <Transfer />
+          </StudyLayer>
+        </>,
+      )}
     </>
   )
 }

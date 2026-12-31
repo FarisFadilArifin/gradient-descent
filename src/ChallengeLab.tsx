@@ -10,7 +10,15 @@ import { useSaved } from './memory'
 
 export const challenges = { ...depthBasics, ...depthApplied, ...depthChallenges }
 
-export function Prediction({ question, pass }: { question: Question; pass?: () => void }) {
+export function Prediction({
+  question,
+  pass,
+  practiceOnly = false,
+}: {
+  question: Question
+  pass?: () => void
+  practiceOnly?: boolean
+}) {
   const [prompt, answer, alternative, reason] = question
   const [choice, select] = useState('')
   const answers = prompt.length % 2 ? [answer, alternative] : [alternative, answer]
@@ -39,7 +47,7 @@ export function Prediction({ question, pass }: { question: Question; pass?: () =
           {reason}
         </p>
       )}
-      {pass && <ReviewReminder />}
+      {pass && !practiceOnly && <ReviewReminder />}
     </div>
   )
 }
@@ -63,7 +71,7 @@ export function ChallengeLab({ route }: { route: string }) {
       </summary>
       <div className="challengeBody">
         <p>{challenge.setup}</p>
-        <Prediction question={challenge.question} pass={() => mark(true)} />
+        <Prediction question={challenge.question} pass={() => mark(true)} practiceOnly />
         {!show ? (
           <button
             className="verifyExample"

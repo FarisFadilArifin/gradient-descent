@@ -17,7 +17,7 @@ export function reveal(id: string, root: HTMLElement | null) {
 export function ReviewReminder() {
   const { checked, completed } = useContext(DecisionProgress)
   return checked && !completed ? (
-    <button className="dlJump" onClick={(e) => reveal('decide', e.currentTarget.closest('article'))}>
+    <button className="dlJump" onClick={(e) => reveal('diagnose', e.currentTarget.closest('article'))}>
       Check passed · Review the case to finish <ArrowRight size={16} />
     </button>
   ) : null

@@ -1,5 +1,6 @@
 import { useState, type CSSProperties, type ReactNode } from 'react'
-import { ArrowRight, RotateCcw } from 'lucide-react'
+import { createPortal } from 'react-dom'
+import { ArrowDown, ArrowRight, RotateCcw } from 'lucide-react'
 import { reveal, ReviewReminder } from './StudyShortcuts'
 import { StudyLayer } from './StudyLayer'
 import { useSaved } from './memory'
@@ -144,11 +145,33 @@ export function Checkpoint({
   const variant = visuals[clip]
   const [question, answers, correct, why] = variant ? visualChecks[variant.id] : plan[slug].quiz
   const [choice, select] = useSaved('guided-check-' + (variant?.id ?? slug), -1)
+  const [practice, setPractice] = useState<HTMLDetailsElement | null>(null)
+  const experimentId = variant?.id === 'normalization' ? 'norm-practice' : 'experiment'
+  const checkId = variant ? 'visual-check' : 'progress'
   const right = choice === correct
   return (
     <>
+      {practice &&
+        createPortal(
+          <div className="returnToCheck">
+            <span>{question}</span>
+            <button
+              className="dlJump"
+              onClick={(e) => {
+                const article = e.currentTarget.closest('article')
+                setPractice(null)
+                // Scroll after removing this row, which sits above the question.
+                requestAnimationFrame(() => reveal(checkId, article))
+              }}
+            >
+              Back to question <ArrowDown size={16} aria-hidden="true" />
+            </button>
+          </div>,
+          practice,
+        )}
       <StudyLayer
-        id={variant ? 'visual-check' : 'progress'}
+        id={checkId}
+        passed={previouslyPassed || right}
         label={
           previouslyPassed
             ? 'Passed'
@@ -167,6 +190,7 @@ export function Checkpoint({
               aria-pressed={choice === i}
               className={choice === i && right ? 'good' : ''}
               onClick={() => {
+                setPractice(null)
                 select(i)
                 if (i === correct && !variant) pass?.()
               }}
@@ -182,13 +206,12 @@ export function Checkpoint({
               {!right && (
                 <a
                   className="revisitModel"
-                  href={variant?.id === 'normalization' ? '#norm-practice' : '#experiment'}
+                  href={'#' + experimentId}
                   onClick={(e) => {
                     e.preventDefault()
-                    reveal(
-                      variant?.id === 'normalization' ? 'norm-practice' : 'experiment',
-                      e.currentTarget.closest('article'),
-                    )
+                    const article = e.currentTarget.closest('article')
+                    setPractice(article?.querySelector('#' + experimentId)?.closest('details') ?? null)
+                    reveal(experimentId, article)
                   }}
                 >
                   Try it again in the model ↑

@@ -15,7 +15,7 @@ import { guides } from './guideRegistry'
 import './architectureWalk.css'
 import { StudyLayer } from './StudyLayer'
 import { CodeWalkthrough } from './CodeWalkthrough'
-import { DecisionLesson } from './DecisionLesson'
+import { DecisionLesson, FurtherPractice } from './DecisionLesson'
 import { ArchitectureDive } from './ArchitectureDive'
 import { ModelResearch } from './ModelResearch'
 import { ChapterNavigation } from './ChapterNavigation'
@@ -167,20 +167,18 @@ export default function ArchitectureReader({
             <span>Architectures / </span>
             {item.family}
           </a>
+          <ChapterNavigation />
         </div>
         <header className="chapterHead" id="top">
           <h1>{item.title}</h1>
           <p className="chapterIdea">{guide?.intro ?? item.problem}</p>
         </header>
-        <ChapterNavigation />
         {item.id === 'gru' ? (
           <GruCell blocked={blocked} />
         ) : (
           <ModelGuide guide={guide} blocked={blocked} route={'model-' + item.id} />
         )}
         <Recall questions={guide?.recall ?? gruRecall} practice={item.id === 'gru' ? 'trace' : true} />
-        <CodeWalkthrough slug={'model-' + item.id} />
-        <DecisionLesson slug={'model-' + item.id} />
         {item.id !== 'gru' && (
           <StudyLayer id="worked" label="Practice" title="Work through the numbers">
             <p>{item.mechanism}</p>
@@ -226,6 +224,8 @@ export default function ArchitectureReader({
             </details>
           </StudyLayer>
         )}
+        <CodeWalkthrough slug={'model-' + item.id} />
+        <DecisionLesson slug={'model-' + item.id} />
         <StudyLayer id="trace" label="Python" title="Reproduce the calculation">
           <p>{item.formula}</p>
           {item.id === 'gru' ? (
@@ -252,6 +252,7 @@ export default function ArchitectureReader({
         <a className="modelPaper" href={item.source} target="_blank" rel="noreferrer">
           {item.paper} <ArrowUpRight size={16} />
         </a>
+        <FurtherPractice />
         <a className="modelNext" href={next ? '#model-' + next.id : familyRoute}>
           {next ? 'Next in ' + item.family + ' · ' + next.title : 'Explore model families'}{' '}
           <ArrowRight size={17} />

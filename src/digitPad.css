@@ -1,0 +1,253 @@
+.npPath .digitPad {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  padding: 22px 24px 18px;
+  border-radius: 16px;
+  min-width: 0;
+  container-type: inline-size;
+}
+.npPath .digitPad.compact {
+  margin: 0;
+  border-radius: 10px 10px 15px 15px;
+}
+.digitPad .padHeading,
+.padBody,
+.padTools,
+.padRank > div,
+.padPath {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.digitPad .padHeading {
+  margin-bottom: 17px;
+}
+.npPath .digitPad h3 {
+  font: 590 19px/1.2 var(--display);
+  letter-spacing: -0.035em;
+  margin: 0;
+}
+.digitPad .padHeading span,
+.padOutput > span,
+.padPath > div {
+  color: var(--muted);
+  font-size: 13px;
+}
+.digitPad .padHeading span.trained {
+  color: var(--accent);
+}
+.padBody {
+  justify-content: center;
+  gap: 7%;
+}
+.padInput {
+  width: 48%;
+  max-width: 228px;
+}
+.padBoard {
+  aspect-ratio: 1;
+  background: #1e201f;
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+.padBoard > canvas:last-child {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+}
+.padBoard > canvas:first-child:not(:last-child) {
+  width: 100% !important;
+  height: 100% !important;
+  mix-blend-mode: screen;
+}
+.padBoard > span {
+  font-size: 14px;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  color: #dededb;
+  pointer-events: none;
+}
+.padOutput {
+  flex: 1;
+  max-width: 230px;
+  font-variant-numeric: tabular-nums;
+}
+.padOutput > strong {
+  display: block;
+  font: 540 clamp(50px, 16cqw, 86px)/1.05 var(--display);
+  letter-spacing: -0.055em;
+  margin: 2px 0 12px;
+}
+.padRank > div {
+  font-size: 13px;
+  line-height: 1.7;
+  gap: 8px;
+}
+.padRank > div > b {
+  width: 1ch;
+}
+.padRank > div > div {
+  flex: 1;
+  height: 6px;
+  border-radius: 5px;
+  background: var(--side);
+  overflow: hidden;
+}
+.padRank i {
+  display: block;
+  height: 100%;
+  background: var(--muted);
+}
+.padRank > div:first-child i {
+  background: var(--accent);
+}
+.padRank span {
+  width: 6.3ch;
+  text-align: right;
+}
+.padTools {
+  margin-top: 12px;
+  justify-content: center;
+  gap: 20px;
+}
+.npPath .npFigure .padTools button {
+  padding: 6px 8px;
+  background: transparent;
+  gap: 6px;
+  color: var(--deep);
+  font-size: 14px;
+}
+.npPath .digitPad figcaption {
+  font: 430 14px/1.5 var(--display);
+  margin: 12px 0 0;
+  padding-top: 13px;
+  border-top: 1px solid var(--border);
+  color: var(--readingInk);
+}
+.padPath {
+  margin: 16px 0;
+  justify-content: space-around;
+}
+.padPath > div {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  text-align: center;
+}
+.padHidden {
+  display: grid;
+  grid-template-columns: repeat(8, 10px);
+  gap: 4px;
+  align-content: center;
+  height: 54px;
+}
+.padHidden i {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+.padChoices {
+  display: grid;
+  grid-template-columns: repeat(5, 32px);
+  gap: 3px;
+}
+.npPath .npFigure .padChoices button {
+  min-height: 26px;
+  font-size: 13px;
+  padding: 2px;
+}
+.npPath .npHero {
+  grid-template-columns: minmax(0, 1.22fr) minmax(360px, 1fr);
+}
+.npPath .padPreview {
+  min-width: 0;
+}
+.npPath .padTabs {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin: 0 0 12px;
+}
+.npPath .padTabs button {
+  min-height: 38px;
+  font-size: 14px;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+}
+.npPath .padTabs button[aria-pressed='true'] {
+  border-color: var(--accent);
+  color: var(--deep);
+  font-weight: 600;
+}
+@container (max-width:410px) {
+  .padPath {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .padPath > div:last-child {
+    grid-column: span 2;
+  }
+  .padChoices {
+    grid-template-columns: repeat(5, 42px);
+  }
+  .npPath .npFigure .padChoices button {
+    min-height: 36px;
+  }
+  .padRank > div {
+    gap: 4px;
+    font-size: 12px;
+  }
+  .padOutput > strong {
+    font-size: 46px;
+    margin: 1px 0 5px;
+  }
+  .padOutput > span,
+  .digitPad .padHeading span {
+    font-size: 12px;
+  }
+}
+@media (max-width: 760px) {
+  .npPath .npHero {
+    grid-template-columns: 1fr;
+  }
+  .npPath .digitPad {
+    padding: 18px 14px;
+  }
+  .npPath .digitPad h3 {
+    font-size: 17px;
+  }
+  .padTools {
+    gap: 8px;
+  }
+}
+.npPath .npDownload {
+  font-size: 14px;
+  font-weight: 550;
+  min-height: 42px;
+}
+.npPath .npCredit {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 24px;
+}
+.npCredit a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.npPath .npTry {
+  margin-top: 16px;
+  color: var(--accent);
+  font-weight: 570;
+  min-height: 42px;
+}

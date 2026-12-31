@@ -1074,6 +1074,38 @@
       "output": "2.0"
     }
   ],
+  "network-from-scratch": [
+    {
+      "values": [
+        0,
+        -0.5,
+        0,
+        0,
+        0
+      ],
+      "output": "0"
+    },
+    {
+      "values": [
+        1.5,
+        1,
+        1,
+        0.5,
+        -0.25
+      ],
+      "output": "-0.25"
+    },
+    {
+      "values": [
+        3,
+        2.5,
+        2.5,
+        1.25,
+        0.125
+      ],
+      "output": "0.125"
+    }
+  ],
   "integrated-gradients": [
     {
       "values": [

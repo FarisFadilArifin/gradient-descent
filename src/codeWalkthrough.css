@@ -1,19 +1,22 @@
-.app .cwPrediction,
-.app .cwPrediction label {
+.codeWalk .cwInputs {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 6px 12px;
-  font: 530 15px/1.4 var(--display);
-}
-.app .cwPrediction {
-  margin: 0 0 16px;
+  gap: 12px 20px;
+  margin-bottom: 18px;
   justify-content: space-between;
 }
-.app .cwPrediction > span {
-  color: var(--muted);
-  font-weight: 440;
-  font-size: 14px;
+.app .cwPrediction label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 530 15px/1.4 var(--display);
+}
+.app .cwPrediction label > span {
+  width: 155px;
+}
+.app .cwPrediction .sizedText {
+  align-items: center;
 }
 .app .cwPrediction input {
   background: var(--bg);
@@ -93,9 +96,9 @@
   outline-offset: 2px;
 }
 .codeWalk .cwSettings {
-  justify-content: space-between;
+  justify-content: flex-start;
+  gap: 14px;
   flex-wrap: wrap;
-  margin-bottom: 12px;
   color: var(--readingInk);
   font-size: 15px;
   font-weight: 540;
@@ -229,6 +232,16 @@
   white-space: pre;
   font: 500 14px/1.4 var(--mono);
 }
+.cwOutput .cwGuess {
+  margin-left: auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #dbdcd5;
+  font: 450 13px/1.4 var(--display);
+}
+.cwOutput > :not(.cwGuess) {
+  flex: none;
+}
 .cwScene {
   background:
     radial-gradient(var(--cw-grid) 0.8px, transparent 1px) center / 14px 14px,
@@ -259,8 +272,44 @@
   border-radius: 8px;
   letter-spacing: 0;
 }
-.cwControls {
-  margin-top: 18px;
+.cwFooter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px 32px;
+  margin-top: 20px;
+  align-items: start;
+}
+.codeWalk .cwFooter .cwNote,
+.codeWalk .cwFooter .cwControls {
+  margin: 0;
+}
+.cwControls strong {
+  padding-right: 8px;
+  white-space: nowrap;
+}
+@container (max-width:740px) {
+  .cwFooter {
+    grid-template-columns: 1fr;
+  }
+  .cwInputs {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .codeWalk .cwInputs {
+    align-items: stretch;
+  }
+  .cwPrediction label {
+    justify-content: space-between;
+  }
+  .app .cwPrediction label > span {
+    width: auto;
+    max-width: 200px;
+    font-size: 14px;
+  }
+  .app .cwPrediction input {
+    width: min(115px, 40%);
+    flex-shrink: 0;
+  }
 }
 .cwControls strong {
   font: 630 16px var(--display);
@@ -272,8 +321,8 @@
   font-weight: 470;
 }
 .cwControls button {
-  height: 40px;
-  width: 42px;
+  height: 44px;
+  width: 44px;
   border: 1px solid var(--border);
   color: var(--deep);
 }

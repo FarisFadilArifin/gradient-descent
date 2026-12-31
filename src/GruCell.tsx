@@ -8,7 +8,8 @@ import { gruStep, type Intervention } from './gruMath'
 import { useReducedMotion } from './motion'
 import './gru.css'
 import { GruGuide, chapters } from './GruGuide'
-import { GuideTabs, GuideNav } from './ModelGuide'
+import { GuideTabs, GuideNav } from './GuideControls'
+import { FirstGuess, StoryRecap } from './LessonStory'
 
 // Data edges, including both affine inputs to each gate, form a DAG for
 // one time step. The carry branch sits behind the candidate branch.
@@ -131,170 +132,177 @@ export function GruCell({ blocked }: { blocked: boolean }) {
     show(i)
   }
   return (
-    <div className="modelViewer">
-      <div className="gruViewer">
-        <GuideTabs labels={chapters} step={step} go={go} />
-        <GuideNav
-          step={step}
-          go={go}
-          reset={() => {
-            input(-0.4)
-            override('learned')
-          }}
-          next={['Make a proposal', 'Mix the two', 'See the full cell'][step]}
-        />
-        {step < 3 ? (
-          <GruGuide
-            step={step}
-            x={x}
-            h={h}
-            input={input}
-            mode={mode}
-            override={override}
-            active={!blocked && !reduced}
-          />
-        ) : (
-          <>
-            <div className="guideQuestion" aria-live="polite">
-              How do the two paths meet?
-            </div>
-            <SpatialStage
-              compactScene
-              height={470}
+    <>
+      <FirstGuess route="model-gru" />
+      <div className="modelViewer" id="walkthrough">
+        <div className="gruViewer">
+          <GuideTabs labels={chapters} step={step} go={go} />
+          {step < 3 ? (
+            <GruGuide
+              step={step}
+              x={x}
+              h={h}
+              input={input}
+              mode={mode}
+              override={override}
               active={!blocked && !reduced}
-              label={desc}
-              draw={(v) => worldScene(v, (g) => drawGru(g, x, h, mode), -0.075, 0.23)}
-            >
-              One GRU cell at one time step
-            </SpatialStage>
-            <div className="modelSettings">
-              <p>
-                One GRU step, using a single number for each state. Follow the blue route from left to
-                right. The old state splits. One copy helps make a proposal. The other can reach the sum
-                even if reset is closed.
-              </p>
-              <div className="gruInputs">
-                {(
-                  [
-                    ['Input x', x, input],
-                    ['Old state h', h, previous],
-                  ] as const
-                ).map(([name, value, set]) => (
-                  <label key={name}>
-                    {name} <strong>{n(value)}</strong>
-                    <input
-                      type="range"
-                      aria-label={name}
-                      min="-1"
-                      max="1"
-                      step=".05"
-                      value={value}
-                      style={{ '--pos': (value + 1) * 50 + '%' } as CSSProperties}
-                      onChange={(e) => set(e.target.valueAsNumber)}
-                    />
-                  </label>
-                ))}
-                <button
-                  aria-label="Reset example"
-                  title="Reset example"
-                  onClick={() => {
-                    input(-0.4)
-                    previous(0.8)
-                    override('learned')
-                  }}
-                >
-                  <RotateCcw size={17} />
-                </button>
+            />
+          ) : (
+            <>
+              <div className="guideQuestion" aria-live="polite">
+                How do the two paths meet?
               </div>
-              <div role="group" aria-label="Gate intervention" className="gruButtons">
-                {(
-                  [
-                    ['learned', 'Both active'],
-                    ['reset', 'Force r = 0'],
-                    ['carry', 'Force z = 0'],
-                    ['both', 'Close both'],
-                  ] as const
-                ).map(([value, label]) => (
-                  <button key={value} aria-pressed={mode === value} onClick={() => override(value)}>
-                    {label}
-                  </button>
-                ))}
-              </div>
-              <div className="modelNumbers">
-                {[
-                  ['Carried', carried],
-                  ['Written', written],
-                  ['New state', state],
-                ].map(([name, v]) => (
-                  <div key={name}>
-                    <span>{name}</span>
-                    <b>{n(+v)}</b>
-                  </div>
-                ))}
-              </div>
-              <p role="status">
-                {mode === 'learned'
-                  ? 'Both gates read x and h. The sigmoid σ turns each score into a fraction between 0 and 1.'
-                  : mode === 'reset'
-                    ? 'The candidate now ignores h. The shortcut still carries z × h.'
-                    : mode === 'carry'
-                      ? 'The shortcut is off. The candidate can still read h through reset.'
-                      : 'Both paths from the old state are blocked. Move h and the result stays fixed.'}
-              </p>
-              <details className="gruMath">
-                <summary>Trace all four equations</summary>
+              <SpatialStage
+                compactScene="walkthrough"
+                height={470}
+                active={!blocked && !reduced}
+                label={desc}
+                draw={(v) => worldScene(v, (g) => drawGru(g, x, h, mode), -0.075, 0.23)}
+              >
+                One GRU cell at one time step
+              </SpatialStage>
+              <div className="modelSettings">
                 <p>
-                  This example uses one number per state and fixed teaching weights. In a full cell,
-                  vectors travel along the arrows. W and U are learned matrices and ⊙ multiplies matching
-                  entries.
+                  One GRU step, using a single number for each state. Follow the blue route from left to
+                  right. The old state splits. One copy helps make a proposal. The other can reach the
+                  sum even if reset is closed.
                 </p>
-                {[
-                  'r = σ(Wᵣx + Uᵣh + bᵣ)',
-                  'z = σ(W𝓏x + U𝓏h + b𝓏)',
-                  'n = tanh(Wₙx + Uₙ(r ⊙ h) + bₙ)',
-                  'h′ = z ⊙ h + (1 − z) ⊙ n',
-                ].map((f, i) => (
-                  <div key={f}>
-                    <b>{f}</b>
-                    <div>
-                      {
-                        [
-                          mode === 'reset' || mode === 'both' ? 'Overridden to zero' : 'σ(0.5x + h)',
-                          mode === 'carry' || mode === 'both'
-                            ? 'Overridden to zero'
-                            : 'σ(ln 3 + 0.5(h − 0.8) − x)',
-                          'tanh(x + rh + atanh(−0.4))',
-                          'zh + (1 − z)n',
-                        ][i]
-                      }{' '}
-                      ≈ {n([r, z, candidate, state][i])}
-                    </div>
-                  </div>
-                ))}
-                <p>
-                  Here z is the fraction retained. If your diagram uses z for the new writing, swap z and
-                  1 − z. That naming change is different from moving reset.
-                </p>
-                <p>
-                  <a href="https://arxiv.org/pdf/1406.1078" target="_blank" rel="noreferrer">
-                    Cho et al., equations 5–8
-                  </a>{' '}
-                  gate h before the matrix.{' '}
-                  <a
-                    href="https://docs.pytorch.org/docs/2.9/generated/torch.nn.GRU.html"
-                    target="_blank"
-                    rel="noreferrer"
+                <div className="gruInputs">
+                  {(
+                    [
+                      ['Input x', x, input],
+                      ['Old state h', h, previous],
+                    ] as const
+                  ).map(([name, value, set]) => (
+                    <label key={name}>
+                      {name} <strong>{n(value)}</strong>
+                      <input
+                        type="range"
+                        aria-label={name}
+                        min="-1"
+                        max="1"
+                        step=".05"
+                        value={value}
+                        style={{ '--pos': (value + 1) * 50 + '%' } as CSSProperties}
+                        onChange={(e) => set(e.target.valueAsNumber)}
+                      />
+                    </label>
+                  ))}
+                  <button
+                    aria-label="Reset example"
+                    title="Reset example"
+                    onClick={() => {
+                      input(-0.4)
+                      previous(0.8)
+                      override('learned')
+                    }}
                   >
-                    PyTorch
-                  </a>{' '}
-                  gates the transformed state. One scalar with zero recurrent bias hides this
-                  distinction. Open Research to test it on a trained 16-unit GRU.
+                    <RotateCcw size={17} />
+                  </button>
+                </div>
+                <div role="group" aria-label="Gate intervention" className="gruButtons">
+                  {(
+                    [
+                      ['learned', 'Both active'],
+                      ['reset', 'Force r = 0'],
+                      ['carry', 'Force z = 0'],
+                      ['both', 'Close both'],
+                    ] as const
+                  ).map(([value, label]) => (
+                    <button key={value} aria-pressed={mode === value} onClick={() => override(value)}>
+                      {label}
+                    </button>
+                  ))}
+                </div>
+                <div className="modelNumbers">
+                  {[
+                    ['Carried', carried],
+                    ['Written', written],
+                    ['New state', state],
+                  ].map(([name, v]) => (
+                    <div key={name}>
+                      <span>{name}</span>
+                      <b>{n(+v)}</b>
+                    </div>
+                  ))}
+                </div>
+                <p role="status">
+                  {mode === 'learned'
+                    ? 'Both gates read x and h. The sigmoid σ turns each score into a fraction between 0 and 1.'
+                    : mode === 'reset'
+                      ? 'The candidate now ignores h. The shortcut still carries z × h.'
+                      : mode === 'carry'
+                        ? 'The shortcut is off. The candidate can still read h through reset.'
+                        : 'Both paths from the old state are blocked. Move h and the result stays fixed.'}
                 </p>
-              </details>
-            </div>
-          </>
-        )}
+                <details className="gruMath">
+                  <summary>Trace all four equations</summary>
+                  <p>
+                    This example uses one number per state and fixed teaching weights. In a full cell,
+                    vectors travel along the arrows. W and U are learned matrices and ⊙ multiplies
+                    matching entries.
+                  </p>
+                  {[
+                    'r = σ(Wᵣx + Uᵣh + bᵣ)',
+                    'z = σ(W𝓏x + U𝓏h + b𝓏)',
+                    'n = tanh(Wₙx + Uₙ(r ⊙ h) + bₙ)',
+                    'h′ = z ⊙ h + (1 − z) ⊙ n',
+                  ].map((f, i) => (
+                    <div key={f}>
+                      <b>{f}</b>
+                      <div>
+                        {
+                          [
+                            mode === 'reset' || mode === 'both' ? 'Overridden to zero' : 'σ(0.5x + h)',
+                            mode === 'carry' || mode === 'both'
+                              ? 'Overridden to zero'
+                              : 'σ(ln 3 + 0.5(h − 0.8) − x)',
+                            'tanh(x + rh + atanh(−0.4))',
+                            'zh + (1 − z)n',
+                          ][i]
+                        }{' '}
+                        ≈ {n([r, z, candidate, state][i])}
+                      </div>
+                    </div>
+                  ))}
+                  <p>
+                    Here z is the fraction retained. If your diagram uses z for the new writing, swap z
+                    and 1 − z. That naming change is different from moving reset.
+                  </p>
+                  <p>
+                    <a href="https://arxiv.org/pdf/1406.1078" target="_blank" rel="noreferrer">
+                      Cho et al., equations 5–8
+                    </a>{' '}
+                    gate h before the matrix.{' '}
+                    <a
+                      href="https://docs.pytorch.org/docs/2.9/generated/torch.nn.GRU.html"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      PyTorch
+                    </a>{' '}
+                    gates the transformed state. One scalar with zero recurrent bias hides this
+                    distinction. Open Research to test it on a trained 16-unit GRU.
+                  </p>
+                </details>
+              </div>
+            </>
+          )}
+          <GuideNav
+            step={step}
+            go={go}
+            total={chapters.length}
+            changed={x !== -0.4 || h !== 0.8 || mode !== 'learned'}
+            reset={() => {
+              input(-0.4)
+              previous(0.8)
+              override('learned')
+            }}
+            next={['Make a proposal', 'Mix the two', 'See the full cell'][step]}
+          />
+        </div>
       </div>
-    </div>
+      <StoryRecap route="model-gru" tabs={chapters} replay={go} />
+    </>
   )
 }

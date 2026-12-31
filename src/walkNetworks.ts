@@ -98,6 +98,34 @@ export const networkSpecs: Record<string, WalkSpec> = {
     finish:
       'The smoothed slope is {speed}. Which negative batch is strong enough to turn the update around?',
   },
+  'network-from-scratch': {
+    title: 'Which way should the first weight move?',
+    input: 'First weight',
+    options: [0, 1.5, 3],
+    diagram: ['bars', 'z', 'hidden', 'score', 'grad'],
+    caption: 'One switch on · target 1',
+    steps: [
+      ['w = @', 'Keep the switches at (1, 0). Change only the weight from switch 1 to hidden unit 1.'],
+      [
+        'z = w * 1 - 0.5',
+        'The first switch contributes {w}. The second contributes zero. Add the bias of −0.5 to get {z}.',
+      ],
+      [
+        'hidden = max(0, z)',
+        'ReLU passes positive inputs and sets negative ones to zero. This unit sends {hidden} to the output.',
+      ],
+      [
+        'score = 0.5 * hidden',
+        'The other unit is off and the output bias is zero. Half of this unit’s signal gives a score of {score}.',
+      ],
+      [
+        'grad = (score-1)*0.5 if z>0 else 0',
+        'For half the squared error, the slope at the score is score − 1. Multiply by 0.5 on the way back. A closed ReLU stops the signal.',
+      ],
+    ],
+    finish:
+      'This row gives a gradient of {grad}. Subtracting a negative gradient raises the weight. Try all three weights. Why does 0 get stuck?',
+  },
   'integrated-gradients': {
     title: 'Did the star or the stamp win?',
     input: 'Stamp size',

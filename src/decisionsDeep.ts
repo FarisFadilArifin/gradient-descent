@@ -62,6 +62,27 @@ export const deep: Record<string, Decision> = {
     answer:
       'Averaging divides the gradient by eight. Multiply the learning rate by eight for that same batch. Recompute the full update if clipping or a separate penalty also changes its size.',
   },
+  'network-from-scratch': {
+    why: 'With only four switch settings you can check every prediction, trace one weight by hand and see exactly where a training loop goes wrong.',
+    use: 'Build a tiny network by hand when you need to understand how the forward calculation and its gradients fit together.',
+    avoid:
+      'If the switches are reliable and the lamp rule is fixed, training adds failure modes to a problem you can solve directly.',
+    alternative:
+      'For binary inputs, testing whether the two bits differ gives the exact XOR answer without training.',
+    symptom:
+      'You want one update using the mean gradient of all four rows. The first weight goes from 1.5 to 1.476. Reset and reverse the rows, and it goes from 1.5 to 1.505.',
+    test: 'Check whether all four rows use the same starting weights.',
+    distractor: 'Run more updates and compare the final lamp predictions.',
+    reason:
+      'Averaging the same four gradients in reverse order should only change tiny rounding errors. More training could hide a mistake in the first update.',
+    result:
+      'The update runs inside the loop. The code applies each row’s share of the step immediately, so later rows can see a different network.',
+    fix: 'Sum the gradients, divide by four and update once after the loop. The first weight should stay at 1.5 on this step. Its two nonzero gradients, −0.25 and +0.25, cancel in either order.',
+    challenge:
+      'The lamp now lights when either switch is on, including when both are on. Do you still need a hidden layer? Give a simpler rule and a test that distinguishes it from XOR.',
+    answer:
+      'Add the two bits and light the lamp when the sum is at least 1. One weighted sum and a cutoff suffice. Try (1, 1) first. Its sum is 2, so the new rule lights the lamp and XOR leaves it dark. Check the other three settings too.',
+  },
   'vanishing-gradients': {
     why: 'Each layer multiplies the training signal by a local slope. Following those products helps locate where learning fades or becomes unstable.',
     use: 'Compare gradient sizes by depth when the last layer learns quickly but the first layers barely change.',

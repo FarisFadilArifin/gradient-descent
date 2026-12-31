@@ -154,21 +154,18 @@ export const modelSpecs: Record<string, WalkSpec> = {
     title: 'Which source word guides a translation?',
     input: 'First share',
     options: [0.1, 0.5, 0.9],
-    diagram: ['mix', 'river', 'bank', 'message'],
-    caption: 'Cross-attention at the decoder',
+    diagram: ['mix', 'te', 'verde', 'message'],
+    caption: 'From “té verde” to “green ___”',
     steps: [
       [
         'share = @',
-        'The decoder queries two encoder positions, “river” and “bank”. Choose the normalized weight for river.',
+        'After “green”, the decoder looks back at “té” and “verde”. Choose the share for “té”, written te in the code.',
       ],
       ['other = 1 - share', 'The second source position receives the remaining attention budget.'],
+      ['te = share * 2', 'The example value for “té” is two. Multiply it by the first share.'],
+      ['verde = other * 6', 'The value for “verde” is six. Scale it by the remaining share.'],
       [
-        'river = share * 2',
-        'Use two as one coordinate of the river value vector. Weight it by the query’s first share.',
-      ],
-      ['bank = other * 6', 'The same coordinate for bank carries six. Scale it by the other share.'],
-      [
-        'message = round(river + bank, 2)',
+        'message = round(te + verde, 2)',
         'Add the two weighted values to obtain one coordinate of the cross-attention output.',
       ],
     ],

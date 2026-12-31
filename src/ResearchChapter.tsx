@@ -1,5 +1,16 @@
+import { ChapterLinks, ChapterResources } from './ChapterEnding'
 import { useState, type ReactNode } from 'react'
-import { ArrowLeft, ArrowRight, ArrowUpRight, List, ChevronDown, BookOpen, Download } from 'lucide-react'
+import {
+  Calculator,
+  CodeXml,
+  ArrowRight,
+  Microscope,
+  ArrowUpRight,
+  List,
+  ChevronDown,
+  BookOpen,
+  Download,
+} from 'lucide-react'
 import { Dialog } from './Lab'
 import { ModelGuide, Recall } from './ModelGuide'
 import { reveal } from './StudyShortcuts'
@@ -140,6 +151,7 @@ export function ResearchChapter({
           <a className="researchBack" href="#research">
             Research track
           </a>
+          <ChapterNavigation check="worked" />
         </div>
         {drawer && (
           <Dialog title="All chapters" close={() => show(false)}>
@@ -156,14 +168,16 @@ export function ResearchChapter({
           <h1>{l.title}</h1>
           <p className="chapterIdea">{l.guide.intro}</p>
         </header>
-        <ChapterNavigation check="worked" />
         <div className="modelReader walkIntro">
           <ModelGuide guide={l.guide} route={l.id} blocked={blocked || drawer} />
           <Recall questions={l.guide.recall} practice />
         </div>
-        <CodeWalkthrough slug={l.id} />
-        <DecisionLesson slug={l.id} />
-        <StudyLayer id="worked" label="Practice" title="Test your explanation on a new case">
+        <StudyLayer
+          id="worked"
+          passed={passed}
+          label={passed ? 'Passed' : 'Chapter check'}
+          title="Test your explanation on a new case"
+        >
           <div id="challenge">
             <Prediction question={l.check} pass={pass} />
             {passed && (
@@ -176,49 +190,43 @@ export function ResearchChapter({
             )}
           </div>
         </StudyLayer>
-        <StudyLayer id="math" label="Math" title={l.math.title}>
-          <p>{l.math.explanation}</p>
-          <div className="paperFormula">{l.math.formula}</div>
-          <p>{l.math.takeaway}</p>
-        </StudyLayer>
-        <StudyLayer id="code" label="Python" title="Run the experiment and compare results">
-          <LabNotebook lesson={l} />
-        </StudyLayer>
-        <StudyLayer id="study" label="Research" title={l.research.question}>
-          <h3>Design the test</h3>
-          <p>{l.research.method}</p>
-          <h3>What could change your conclusion?</h3>
-          <p>{l.research.limitation}</p>
-          <h3>Read the source</h3>
-          {l.research.papers.map(([title, url]) => (
-            <p key={url}>
-              <a href={url} target="_blank" rel="noreferrer">
-                {title} <ArrowUpRight size={15} />
+        <CodeWalkthrough slug={l.id} />
+        <DecisionLesson earlierCheck="worked" slug={l.id} />
+        <ChapterResources>
+          <StudyLayer id="math" icon={<Calculator />} label="Math" title={l.math.title}>
+            <p>{l.math.explanation}</p>
+            <div className="paperFormula">{l.math.formula}</div>
+            <p>{l.math.takeaway}</p>
+          </StudyLayer>
+          <StudyLayer
+            id="code"
+            icon={<CodeXml />}
+            label="Python"
+            title="Run the experiment and compare results"
+          >
+            <LabNotebook lesson={l} />
+          </StudyLayer>
+          <StudyLayer id="study" icon={<Microscope />} label="Research" title={l.research.question}>
+            <h3>Design the test</h3>
+            <p>{l.research.method}</p>
+            <h3>What could change your conclusion?</h3>
+            <p>{l.research.limitation}</p>
+            <h3>Read the source</h3>
+            {l.research.papers.map(([title, url]) => (
+              <p key={url}>
+                <a href={url} target="_blank" rel="noreferrer">
+                  {title} <ArrowUpRight size={15} />
+                </a>
+              </p>
+            ))}
+            {nextStudy && (
+              <a href={'#' + nextStudy.id} className="flowLink">
+                Next in research · {nextStudy.title} <ArrowRight size={15} />
               </a>
-            </p>
-          ))}
-          {nextStudy && (
-            <a href={'#' + nextStudy.id} className="flowLink">
-              Next in research · {nextStudy.title} <ArrowRight size={15} />
-            </a>
-          )}
-        </StudyLayer>
-        <nav className="chapterLinks" aria-label="Chapter navigation">
-          <a href={'#' + previous[0]}>
-            <small>
-              <ArrowLeft />
-              Previous chapter
-            </small>
-            {previous[1]}
-          </a>
-          <a href={'#' + next[0]}>
-            <small>
-              Next chapter
-              <ArrowRight />
-            </small>
-            {next[1]}
-          </a>
-        </nav>
+            )}
+          </StudyLayer>
+        </ChapterResources>
+        <ChapterLinks previous={previous} next={next} />
       </article>
     </div>
   )

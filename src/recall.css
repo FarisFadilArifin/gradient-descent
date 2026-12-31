@@ -1,0 +1,46 @@
+.app.bookMode .chapterPage #recall [role='status']:empty {
+  margin: 0;
+}
+.app.bookMode .chapterPage #recall .gruButtons button[aria-disabled='true'] {
+  cursor: default;
+}
+.app.bookMode .chapterPage #recall .gruButtons button[data-answer='true'] {
+  border-color: var(--success);
+  background: color-mix(in srgb, var(--success) 7%, var(--paper));
+  color: var(--ink);
+}
+.chapterPage #recall button[data-answer='true'] .answerMark {
+  background: var(--success);
+  color: var(--paper);
+  border-color: transparent;
+}
+.recallActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+.app .recallActions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  font: 560 14px/1.4 var(--display);
+  color: var(--muted);
+  border: none;
+  background: transparent;
+  padding: 8px 4px;
+  border-radius: 8px;
+}
+.app .recallActions button:first-child {
+  padding-inline: 15px;
+  background: var(--deep);
+  color: var(--primary-text);
+}
+.app .recallActions button:first-child:hover {
+  background: color-mix(in srgb, var(--deep) 82%, var(--accent));
+}
+.app .recallActions button + button:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}

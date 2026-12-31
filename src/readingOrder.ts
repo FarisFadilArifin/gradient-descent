@@ -10,9 +10,17 @@ export const flowChapter = {
   subtitle: 'Why can the last layer learn while the first layer barely changes?',
 }
 
+export const scratchChapter = {
+  id: 'network-from-scratch',
+  after: 'optimizers',
+  title: 'Build a neural network from scratch',
+  subtitle:
+    'Teach two switches to control a lamp using nine numbers, a little calculus and plain Python.',
+}
+
 // The diagnostic has its own live training lab. Keep the numbered workshop
 // and exported PyTorch notebook manifests tied to their original lessons.
-export const supplements = [flowChapter, ...researchLessons]
+export const supplements = [flowChapter, ...researchLessons, scratchChapter]
 export const supplementById = new Map(supplements.map((s) => [s.id, s]))
 export const readingModules = modules.map((m) => ({
   ...m,
@@ -22,3 +30,10 @@ export const order = [...startIds, ...readingModules.flatMap((m) => m.ids)]
 export const researchTrack = order.flatMap((id) => byResearchId.get(id) ?? [])
 // The standard lab's progress lookup uses the original lesson index.
 export const quizIds = [...lessons.map((l) => l.id), ...startIds, ...supplements.map((s) => s.id)]
+
+export const chapterNumbers: Record<string, string> = {
+  ...Object.fromEntries(startIds.map((id, i) => [id, '0.' + (i + 1)])),
+  ...Object.fromEntries(
+    readingModules.flatMap((m, i) => m.ids.map((slug, j) => [slug, i + 1 + '.' + (j + 1)])),
+  ),
+}

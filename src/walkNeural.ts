@@ -204,7 +204,7 @@ const attention: Guide = {
     {
       tab: 'Match',
       title: 'Ask a question at “felt”',
-      note: 'The query is a list of numbers from “felt”. Compare it with the key from each earlier word. Here the scaled matches are 2 for “fire” and 0 for “and”.',
+      note: '“Felt” asks which word hints at temperature. Its question is a list of numbers called a query. Each word offers another list called a key. Here the query scores “fire” at 2 and “and” at 0.',
       draw: (g) => warmHead(g, 2, 0),
     },
     {
@@ -223,9 +223,9 @@ const attention: Guide = {
       tab: 'Result',
       title: 'Each word sends a value back',
       note: (_, v) =>
-        'Here the example values are +1 and −1. Multiply each value by its share, then add. The result ' +
+        'The information a word sends is its value. We use +1 and −1 to show how opposite signals mix. The minus sign is just a test value for “and”. Multiply each value by its share and add to get ' +
         n(2 * share(v[2]) - 1) +
-        ' becomes one clue for predicting the next word.',
+        ' at “felt”.',
       draw: (g, _, v) => warmHead(g, v[2], 2),
     },
   ],
@@ -261,7 +261,8 @@ function objects(g: World, verb: string) {
       move(q, 54 + 34 * Math.sin((t * Math.PI) / 20), 59 + 34 * Math.cos((t * Math.PI) / 20))
     g.line(at(j), at(j + 1), orange, 10)
   }
-  tile(g, [0, 0, 0], 'It ' + verb, teal, 163)
+  tile(g, [0, 0, 0], 'It ' + verb, teal, verb === 'shattered' ? 190 : 163)
+  const suggested = verb === 'melted' ? -1 : verb === 'shattered' ? 1 : 0
   for (const x of [-1, 1])
     arc(
       g,
@@ -269,11 +270,16 @@ function objects(g: World, verb: string) {
       [192 * x, 0, 0],
       73,
       -35,
-      verb === 'melted' && x === 1 ? ice : blue,
-      verb === 'melted' && x === -1 ? 11 : 4,
+      suggested && x !== suggested ? ice : blue,
+      x === suggested ? 11 : 4,
     )
   tag(g, -266, -116, 'ice')
   tag(g, 266, -116, 'cup')
+}
+// A hypothetical change in scores, not a measurement from a trained model.
+function nounScores(values: number[]) {
+  const [iceMatch, cupMatch] = values[1] ? [1, values[2]] : [values[2], 1]
+  return { iceMatch, cupMatch, p: share(iceMatch - cupMatch) }
 }
 const context: Guide = {
   intro:
@@ -288,26 +294,31 @@ const context: Guide = {
     {
       tab: 'Context',
       title: 'Now let the model read the entire text',
-      note: 'A model that can read both ways can bring “melted” into its representation of “it”. A later attention layer can use that cue when comparing nouns.',
-      draw: (g) => objects(g, 'melted'),
+      control: ['Final verb', 0, 1, 1, 0],
+      note: (x) =>
+        (x ? '“Shattered” makes the cup plausible.' : '“Melted” points to the ice.') +
+        ' Swap the verb above. A model reading both ways can use this clue to update “it” before comparing the nouns in a later layer.',
+      draw: (g, x) => objects(g, x ? 'shattered' : 'melted'),
     },
     {
       tab: 'Compete',
       title: 'Which noun matches the cue?',
-      control: ['Ice match', -1, 5, 0.5, 3],
-      note: (x) =>
-        'Keep the cup match at 1. Softmax gives ice ' +
-        pct(share(x - 1)) +
-        ' of the attention between these nouns. A weaker ice match shifts weight to the cup.',
-      draw(g, x) {
-        const p = share(x - 1)
+      control: ['Match for the suggested noun', -1, 5, 0.5, 3],
+      note: (_, v) =>
+        'Adjust the match for ' +
+        (v[1] ? 'cup' : 'ice') +
+        '. The other match stays at 1. Turning those scores into shares gives ice ' +
+        pct(nounScores(v).p) +
+        ' of the attention between these nouns. This conversion is called softmax.',
+      draw(g, _, v) {
+        const { p, iceMatch, cupMatch } = nounScores(v)
         tile(g, [0, -83, 65], 'it', violet)
         for (let j = 0; j < 2; j++) {
           const k = j ? 1 : -1,
             c = j ? orange : blue
           tile(g, [235 * k, 47, -54], j ? 'cup' : 'ice', c)
           send(g, [235 * k, 18, -44], [72 * k, -67, 57], c, 4 + 21 * (j ? 1 - p : p))
-          tag(g, 235 * k, 135, 'Match ' + (j ? 1 : x))
+          tag(g, 235 * k, 135, 'Match ' + (j ? cupMatch : iceMatch))
           tag(g, 208 * k, -108, pct(j ? 1 - p : p))
         }
       },
@@ -316,15 +327,17 @@ const context: Guide = {
       tab: 'Result',
       title: 'Compare two possible endings',
       note: (_, v) =>
-        'Your example gives ice ' +
-        pct(share(v[2] - 1)) +
-        '. Swap the scores and the shares reverse. A verb like “shattered” could change the scores this way. Attention alone cannot prove a model’s reasoning.',
+        'With “' +
+        (v[1] ? 'shattered' : 'melted') +
+        '”, ice gets ' +
+        pct(nounScores(v).p) +
+        '. Changing the verb swaps our example scores. A tie stays a tie. These numbers illustrate a possibility. Attention alone cannot prove a model’s reasoning.',
       draw(g, _, v) {
-        const left = share(v[2] - 1)
+        const left = nounScores(v).p
         for (let j = 0; j < 2; j++) {
           const x = j ? 204 : -204,
             p = j ? 1 - left : left
-          tile(g, [x, 91, -23], j ? 'swapped' : 'your scores', j ? orange : blue, 197)
+          tile(g, [x, 91, -23], j === v[1] ? 'melted' : 'shattered', j ? orange : blue, 197)
           tankBar(g, x, p)
           tag(g, x, -111, 'Ice ' + pct(p) + ' · Cup ' + pct(1 - p), 288)
         }
@@ -362,14 +375,14 @@ const transformers: Guide = {
   steps: [
     {
       tab: 'Situation',
-      title: 'Change one clue in the prompt',
-      control: ['Clue · 0 fire, 1 snowstorm', 0, 1, 1, 0],
+      title: 'Which word breaks the tie?',
+      control: ['Temperature clue', 0, 1, 1, 0],
       note: (x) =>
-        'This miniature decoder has three possible endings. With “' +
+        'Each word here is one token. Our hand-built model gives each token four numbers. “Felt” starts with equal heat and cold signals. How does “' +
         (x ? 'snowstorm' : 'fire') +
-        '”, the leading choice is “' +
+        '” make “' +
         (x ? 'cold' : 'warm') +
-        '”. Where does that preference come from?',
+        '” the favorite?',
       view: [0.09, 0.47],
       draw: (g, x) => transformerScene(g, decoder(x), 0, !!x, 5),
     },
@@ -378,33 +391,50 @@ const transformers: Guide = {
       title: 'Look back from one word at a time',
       control: ['Reading position', 1, 6, 1, 6],
       note: (x, v) =>
-        'The position “' +
+        'At “' +
         decoder(v[0]).words[x - 1] +
-        '” can read itself and earlier words. ' +
-        (x < 4 ? 'The key clue is still hidden.' : 'The key clue can now send a message.') +
-        ' The lines show shares for one attention head.',
+        '” the model can read this word and earlier words. A causal mask hides later words. ' +
+        (x < 4 ? 'The clue is hidden. Try position 6.' : 'The clue is visible. Try position 3.'),
       view: [0.09, 0.43],
       draw: (g, x, v) => transformerScene(g, decoder(v[0], x - 1), 1, !!v[0], x - 1),
     },
     {
       tab: 'Heads',
-      title: 'Collect temperature clues at “felt”',
+      title: 'Same share, different message',
       note: (_, v) =>
-        'One head tracks setting. Here we follow another head that mixes heat and cold information. “' +
+        'One part of the model, an attention head, mixes temperature clues. At “felt” it gives ' +
+        (100 * decoder(v[0]).rows[5].weights[3]).toFixed(1) +
+        '% of its attention to “' +
         decoder(v[0]).words[3] +
-        '” and “felt” are the only words with nonzero temperature values in this example.',
+        '”. Swap the clue. The share stays the same. Which bar grows taller?',
       view: [0.12, 0.52],
       draw: (g, _, v) => transformerScene(g, decoder(v[0]), 2, !!v[0], 5),
     },
     {
-      tab: 'Result',
-      title: 'Mix across words, then edit each word',
-      note: (_, v) =>
-        'Attention shares clues across words. A small network then edits each row separately. Both steps add back their inputs through shortcuts. The final “felt” row gives “' +
-        (v[0] ? 'cold' : 'warm') +
-        '” ' +
-        pct(decoder(v[0]).predictions[v[0]]) +
-        ' after softmax in this hand-built example.',
+      tab: 'Add',
+      title: 'What does “felt” keep?',
+      note: (_, v) => {
+        const m = decoder(v[0])
+        const feature = v[0] ? 3 : 2
+        return (
+          'Follow the ' +
+          (v[0] ? 'cold' : 'heat') +
+          ' number at “felt”. The blue shortcut keeps the original ' +
+          m.vectors[5][feature] +
+          '. Add the mixed message of ' +
+          m.joined[feature].toFixed(3) +
+          ' to get ' +
+          m.residual[feature].toFixed(3) +
+          '. This shortcut is called a residual connection.'
+        )
+      },
+      view: [0.15, 0.3],
+      draw: (g, _, v) => transformerScene(g, decoder(v[0]), 3, !!v[0], 5),
+    },
+    {
+      tab: 'Block',
+      title: 'Gather clues, then refine each word',
+      note: 'Follow “felt” from left to right. Attention mixes clues across words along the blue paths. A feed-forward network then edits each word separately. Add the two orange shortcuts and you have one transformer block.',
       view: [0.11, 0.69],
       draw: (g, _, v) =>
         decoderBlock(
@@ -413,19 +443,37 @@ const transformers: Guide = {
           Array.from({ length: 6 }, (_, i) => decoder(v[0], i)),
         ),
     },
+    {
+      tab: 'Result',
+      title: 'Back to the missing word',
+      note: (_, v) => {
+        const chances = decoder(v[0]).predictions
+        return (
+          'The model scores three endings using the updated numbers at “felt”. Softmax turns scores into chances. Warm gets ' +
+          (100 * chances[0]).toFixed(1) +
+          '%, cold ' +
+          (100 * chances[1]).toFixed(1) +
+          '% and tired ' +
+          (100 * chances[2]).toFixed(1) +
+          '%. To keep writing, append a chosen token and predict again.'
+        )
+      },
+      view: [0.09, 0.47],
+      draw: (g, _, v) => transformerScene(g, decoder(v[0]), 0, !!v[0], 5),
+    },
   ],
   recall: [
     [
-      'Can “a” change because fire became snowstorm?',
+      'Can swapping “fire” for “snowstorm” change the numbers at “a”?',
       'No, the clue comes later',
       'Yes, all words see it',
-      'The causal mask protects earlier positions.',
+      'At “a”, the causal mask only lets the model see “We saw a”. Both sentences start the same way.',
     ],
     [
-      'Which operation mixes clues across positions?',
-      'Attention',
-      'The per-word network',
-      'The feed-forward network acts on one row at a time.',
+      'What does 31.7% measure in the temperature head?',
+      'Attention paid to the clue',
+      'Chance of the next word',
+      'That share controls how much of the clue reaches “felt”. The model scores possible endings after combining the messages.',
     ],
   ],
 }

@@ -8,8 +8,7 @@
   overflow-wrap: anywhere;
   container-type: inline-size;
 }
-.app .decisionLesson .dlLabel,
-.app .decisionLesson nav,
+.app .chapterPage .furtherPractice,
 .app .dlProgress {
   display: flex;
   align-items: center;
@@ -19,8 +18,10 @@
   font-weight: 580;
   color: var(--deep);
 }
-.app .decisionLesson .dlLabel {
-  gap: 7px;
+.app .chapterPage .decisionLesson p.dlPrompt {
+  font-weight: 600;
+  margin-top: 16px;
+  color: var(--ink);
 }
 .app .chapterPage .decisionLesson :is(h2, h3) {
   margin: 6px 0 10px;
@@ -57,9 +58,7 @@
 }
 .app .decisionLesson .dlCase {
   scroll-margin-top: 92px;
-  padding: clamp(15px, 3.5cqi, 26px);
-  background: var(--side);
-  border-radius: 16px;
+  margin-top: 42px;
 }
 .app .dlChoices,
 .app .dlDraft {
@@ -76,28 +75,47 @@
   gap: 9px;
   cursor: pointer;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 8px;
   font: 550 15px/1.45 var(--display);
   margin: 0;
   padding: 12px 14px;
   color: var(--ink);
-  background: var(--bg);
+  background: var(--paper);
   min-height: 44px;
   text-align: left;
-  transition: none;
   transform: none;
 }
 .app .dlChoices button {
-  align-items: baseline;
+  align-items: flex-start;
+  border-color: var(--reader-rule, var(--border));
+}
+.app .dlChoices button span {
+  min-width: 0;
+  padding-top: 2px;
 }
 .app .dlChoices button b {
+  display: grid;
+  place-items: center;
+  flex: 0 0 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--soft);
   color: var(--deep);
+  font-size: 13px;
   font-weight: 650;
 }
-.app .dlChoices button[aria-pressed='true'],
-.app .dlChoices button:hover {
-  border-color: var(--deep);
-  background: var(--soft);
+.app .dlChoices button[data-state] {
+  --choice-color: var(--accent);
+  border-color: var(--choice-color);
+  background: color-mix(in srgb, var(--choice-color) 6%, var(--paper));
+  box-shadow: inset 0 0 0 1px var(--choice-color);
+}
+.app .dlChoices button[data-state='correct'] {
+  --choice-color: var(--deep);
+}
+.app .dlChoices button[data-state] b {
+  color: var(--primary-text);
+  background: var(--choice-color);
 }
 .app .chapterPage .dlFeedback p {
   margin-top: 13px;
@@ -105,6 +123,9 @@
 .app .chapterPage .dlFeedback p strong {
   display: block;
   font-size: 15px;
+}
+.app .decisionLesson :is(.dlTransfer, .dlAnswer) {
+  scroll-margin-top: 106px;
 }
 .app .decisionLesson .dlTransfer {
   margin-top: 26px;
@@ -119,10 +140,10 @@
   min-width: 0;
 }
 .app .dlDraft textarea {
-  background: var(--bg);
+  background: var(--paper);
   color: var(--ink);
   border: 1px solid color-mix(in srgb, var(--muted) 50%, var(--bg));
-  border-radius: 10px;
+  border-radius: 8px;
   font: 440 16px/1.5 var(--display);
   padding: 12px;
   width: 100%;
@@ -135,14 +156,29 @@
   margin: 10px 0;
   font-size: 14px;
 }
+.app .decisionLesson #decision-hint {
+  color: var(--ink);
+  font-weight: 550;
+}
 .app .decisionLesson .dlAction {
   background: var(--deep);
   color: var(--primary-text);
-  border: none;
+  border-color: transparent;
 }
-.app .decisionLesson .dlAction:disabled {
+.app .decisionLesson .dlAction[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+.app .decisionLesson .dlTransfer > .dlAction:disabled {
   background: var(--side);
+  border-color: var(--border);
   color: var(--muted);
+  cursor: not-allowed;
+  opacity: 1;
+}
+.app .decisionLesson .dlAnswer .dlAction:disabled {
+  color: var(--deep);
+  background: var(--soft);
+  opacity: 1;
   cursor: default;
 }
 .app .chapterPage .dlJump {
@@ -152,7 +188,7 @@
   background: transparent;
 }
 .app .decisionLesson .dlAnswer {
-  border-left: 3px solid var(--deep);
+  border-left: 3px solid var(--signal);
   padding-left: 16px;
   margin-top: 20px;
 }
@@ -161,27 +197,56 @@
 }
 .app .dlProgress {
   margin-top: 22px;
-  border-block: 1px solid var(--border);
-  padding: 10px 0;
+  padding: 0;
+}
+.app .dlProgress .dlJump {
+  color: var(--accent);
+}
+.app .chapterPage .furtherPractice {
+  gap: 2px 24px;
+  margin: 18px 0;
+}
+.app .chapterPage .furtherPractice a {
   color: var(--muted);
-}
-.app .decisionLesson nav {
-  gap: 2px 20px;
-  margin: 8px 0 0;
-}
-.app .decisionLesson nav a {
-  color: var(--deep);
+  min-height: 44px;
   padding: 9px 0;
   font-weight: 550;
 }
-.app .decisionLesson nav a:hover,
+.app .chapterPage .furtherPractice a:hover,
 .app .chapterPage .dlJump:hover {
   text-decoration: underline;
 }
 .app .decisionLesson :is(button, a, textarea):focus-visible,
 .app .chapterPage .dlJump:focus-visible {
-  outline: 2px solid var(--deep);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
+}
+@media (hover: hover) {
+  .app .dlChoices button[aria-pressed='false']:hover,
+  .app .dlDraft textarea:hover {
+    border-color: var(--accent);
+  }
+  .app .dlChoices button[aria-pressed='false']:hover b {
+    background: var(--soft);
+    color: var(--accent);
+  }
+  .app .decisionLesson .dlAction:enabled:hover {
+    background: var(--accent);
+  }
+}
+.app .decisionLesson :is(.dlChoices button, .dlAction):enabled:active {
+  box-shadow: inset 0 0 0 2px var(--signal);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .app .decisionLesson :is(button, textarea) {
+    transition:
+      background-color 150ms,
+      border-color 150ms,
+      box-shadow 150ms;
+  }
+  .app .decisionLesson .dlAction svg {
+    transition: transform 150ms;
+  }
 }
 @container (max-width:580px) {
   .app .decisionLesson .dlCompare > div,
@@ -192,10 +257,11 @@
   .app .decisionLesson .dlCompare > div {
     gap: 3px;
   }
-  .app .dlProgress strong {
-    flex-basis: 100%;
-  }
   .app .dlChoices button {
     padding: 12px;
+  }
+  .app .decisionLesson .dlAction {
+    justify-content: center;
+    width: 100%;
   }
 }

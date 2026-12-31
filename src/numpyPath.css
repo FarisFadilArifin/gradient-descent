@@ -1,0 +1,553 @@
+.studio .npPath {
+  max-width: 1080px;
+  margin: 26px auto 84px;
+  color: var(--deep);
+  font: 450 15px/1.55 var(--display);
+}
+.npPath :is(h1, h2, p, pre, figure) {
+  margin: 0;
+}
+.npPath :is(button, a) {
+  color: inherit;
+  text-decoration: none;
+  font: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.npPath button {
+  cursor: pointer;
+  background: none;
+  padding: 0;
+  border: 0;
+}
+.npPath button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.npPath svg {
+  flex-shrink: 0;
+}
+.npTop,
+.npProgress,
+.npTools,
+.npLinks,
+.npSuccess strong,
+.npCode > div {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.npTop,
+.npLinks {
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 550;
+}
+.npTop a,
+.npLinks a {
+  min-height: 42px;
+}
+.npTop a:hover,
+.npLinks a:not(.npPrimary):hover,
+.npHelp summary:hover {
+  color: var(--accent);
+}
+.npHero,
+.npGrid {
+  display: grid;
+  align-items: center;
+  gap: clamp(32px, 6vw, 100px);
+}
+.npHero {
+  grid-template-columns: 1.3fr 1fr;
+  padding: 56px 0 64px;
+}
+.npEyebrow {
+  color: var(--accent);
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.09em;
+  font-weight: 650;
+}
+.npPath h1 {
+  font: 580 clamp(38px, 4.4vw, 62px)/1.05 var(--display);
+  margin: 14px 0 22px;
+  letter-spacing: -0.052em;
+  text-wrap: balance;
+}
+.npPath p {
+  font-size: 17px;
+  line-height: 1.68;
+  color: var(--readingInk, var(--deep));
+  font-weight: 410;
+}
+.npPath .npPrimary {
+  border-radius: 8px;
+  background: var(--deep);
+  color: var(--bg);
+  gap: 14px;
+  min-height: 44px;
+  padding: 11px 18px;
+  font-size: 15px;
+  line-height: 1.38;
+  font-weight: 560;
+}
+.npPath .npPrimary:hover {
+  background: var(--accent);
+  color: var(--bg);
+}
+.npHero .npPrimary {
+  margin: 28px 0 17px;
+}
+.npProgress,
+.npTools span,
+.npLamp figcaption {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 460;
+}
+.npProgress progress {
+  appearance: none;
+  height: 5px;
+  width: 128px;
+  color: var(--accent);
+  background: var(--border);
+  border: 0;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.npProgress progress::-webkit-progress-bar {
+  background: var(--border);
+}
+.npProgress progress::-webkit-progress-value {
+  background: var(--accent);
+}
+.npProgress progress::-moz-progress-bar {
+  background: var(--accent);
+}
+.npPath .npLamp {
+  padding: 34px 18px 28px;
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 1px 1px, var(--border) 0.7px, transparent 1px) center/16px 16px,
+    var(--side);
+  text-align: center;
+}
+.npDrawing {
+  margin: auto;
+  position: relative;
+  max-width: 355px;
+}
+.npDrawing > svg {
+  width: 100%;
+  display: block;
+}
+.npDrawing :is(path, circle) {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.4;
+}
+.npDrawing circle {
+  fill: var(--bg);
+}
+.npDrawing text {
+  font: 550 14px var(--display);
+  fill: var(--deep);
+  text-anchor: middle;
+}
+.npDrawing .lit {
+  stroke: var(--accent);
+  stroke-width: 2.7;
+}
+.npDrawing button,
+.npDrawing span {
+  display: grid;
+  position: absolute;
+  place-items: center;
+  left: 11%;
+  top: 26%;
+  transform: translate(-50%, -50%);
+  height: 44px;
+  width: 44px;
+  background: var(--paper);
+  border: 1px solid var(--muted);
+  border-radius: 12px;
+  font-weight: 600;
+}
+.npDrawing button:nth-of-type(2) {
+  top: 74%;
+}
+.npDrawing button[aria-pressed='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+.npDrawing button:hover {
+  outline: 3px solid var(--border);
+  outline-offset: 2px;
+}
+.npDrawing span {
+  top: 50%;
+  left: 88%;
+  border-radius: 50%;
+  height: 56px;
+  width: 56px;
+  color: var(--muted);
+}
+.npDrawing span.lit {
+  color: #702b01;
+  background: #ffcc67;
+  border-color: #ea9526;
+  box-shadow: 0 0 32px #ffa32770;
+}
+.npLamp figcaption {
+  margin: 18px auto 0;
+  max-width: 280px;
+  font-size: 14px;
+  color: var(--deep);
+  text-wrap: balance;
+}
+.npHome .npOutline section {
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  padding: 28px 0;
+}
+.npHome .npOutline h2 {
+  font-size: 23px;
+  letter-spacing: -0.035em;
+  font-weight: 560;
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  padding: 7px 22px 0 0;
+}
+.npOutline span {
+  font: 500 13px var(--display);
+  font-variant-numeric: tabular-nums;
+  display: flex;
+  align-items: center;
+  color: var(--muted);
+}
+.npOutline span svg,
+.npOutline h2 span {
+  color: var(--accent);
+}
+.npOutline a {
+  display: flex;
+  min-height: 46px;
+  gap: 18px;
+  padding: 9px 12px;
+  font-size: 16px;
+  border-radius: 7px;
+}
+.npOutline a > svg {
+  margin-left: auto;
+  color: var(--muted);
+}
+.npOutline a:hover,
+.npOutline a[aria-current] {
+  background: var(--side);
+  color: var(--accent);
+}
+.npGrid {
+  grid-template-columns: 265px minmax(0, 690px);
+  align-items: start;
+  margin-top: 34px;
+  justify-content: space-between;
+}
+.npGrid .npSide {
+  position: sticky;
+  top: 86px;
+  max-height: calc(100dvh - 105px);
+  overflow: auto;
+  scrollbar-width: thin;
+  padding-right: 8px;
+}
+.npGrid .npOutline section {
+  margin-bottom: 24px;
+}
+.npGrid .npOutline h2 {
+  font-size: 14px;
+  font-weight: 620;
+  margin: 0 0 6px 8px;
+}
+.npGrid .npOutline h2 span,
+.npGrid .npOutline a > svg {
+  display: none;
+}
+.npGrid .npOutline a {
+  font-size: 13px;
+  gap: 10px;
+  min-height: 36px;
+  padding: 6px 8px;
+}
+.npGrid .npOutline span {
+  min-width: 16px;
+  font-size: 12px;
+}
+.npArticle {
+  min-width: 0;
+}
+.npArticle h1 {
+  font-size: clamp(34px, 3.4vw, 49px);
+}
+.npArticle pre,
+.npCode textarea,
+.npCode code {
+  font:
+    14px/22px Consolas,
+    monospace;
+  tab-size: 4;
+  text-align: left;
+}
+.npArticle pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.npArticle .npExample,
+.npArticle .npResult,
+.npHelp pre {
+  border-radius: 10px;
+  background: var(--side);
+  padding: 19px 22px;
+  margin: 22px 0;
+  font-size: 15px;
+}
+.npDrawing span svg {
+  width: 28px;
+  height: 28px;
+  stroke-width: 1.7;
+}
+.studio.journal .npCode textarea {
+  font-family: Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+.npArticle p + p {
+  margin-top: 12px;
+}
+.npArticle .npTip {
+  font-size: 15px;
+  color: var(--muted);
+}
+.npArticle button.npContinue {
+  color: var(--accent);
+  font-weight: 550;
+  min-height: 40px;
+}
+.npArticle h2 {
+  scroll-margin-top: 96px;
+  margin: 34px 0 8px;
+  font-size: 24px;
+  letter-spacing: -0.03em;
+  font-weight: 580;
+}
+.npCode {
+  margin: 18px 0 14px;
+  background: #222421;
+  color: #f9f8ef;
+  border-radius: 11px;
+  overflow: hidden;
+}
+.npCode > div {
+  padding: 0 16px;
+  min-height: 45px;
+  font-size: 13px;
+  color: #dddeda;
+  border-bottom: 1px solid #434542;
+}
+.npCode > div span {
+  margin-right: auto;
+}
+.npCode :is(button, a) {
+  gap: 5px;
+  min-height: 38px;
+}
+.npCode :is(button, a):hover {
+  color: #ffb184;
+}
+.npCode textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 14px 18px 18px;
+  resize: vertical;
+  background: none;
+  border: none;
+  outline-offset: -3px;
+  color: inherit;
+  min-height: 92px;
+}
+.npCode textarea:focus {
+  outline: 2px solid #ea9d69;
+}
+.npTools .npPrimary {
+  flex-shrink: 0;
+}
+.npHelp {
+  margin: 22px 0;
+}
+.npHelp summary {
+  cursor: pointer;
+  font-weight: 580;
+  padding: 9px 0;
+  width: fit-content;
+}
+.npHelp details {
+  margin: 10px 0;
+}
+.npArticle .npExample,
+.npHelp pre {
+  white-space: pre;
+  overflow-x: auto;
+}
+.npArticle .npBrief {
+  margin-top: 16px;
+  overflow-wrap: anywhere;
+}
+.npBrief summary {
+  cursor: pointer;
+  font-weight: 580;
+  margin-bottom: 8px;
+}
+.npBrief ol {
+  padding-left: 22px;
+  font-size: 14px;
+  line-height: 1.85;
+}
+.npHelp select {
+  margin: 6px 0 12px;
+  background: var(--paper);
+  color: var(--deep);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font: inherit;
+  padding: 7px 12px;
+}
+.npPath .npHelp a {
+  font-size: 14px;
+  color: var(--accent);
+  padding: 8px 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.npError pre {
+  margin-top: 8px;
+}
+.npSuccess .npTip {
+  margin-top: 18px;
+}
+.npSuccess .npTip .npTry {
+  margin-top: 0;
+}
+.npSuccess,
+.npError {
+  margin-top: 20px;
+}
+.npSuccess strong {
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.npError strong {
+  color: var(--accent);
+}
+.npLinks {
+  border-top: 1px solid var(--border);
+  padding-top: 18px;
+  margin-top: 32px;
+}
+.npLinks a:last-child {
+  text-align: right;
+  max-width: 70%;
+}
+@media (max-width: 900px) {
+  .npGrid {
+    grid-template-columns: minmax(0, 690px);
+    justify-content: center;
+  }
+  .npGrid .npSide {
+    display: none;
+  }
+  .npHero {
+    gap: 24px;
+  }
+  .npHome .npOutline h2 {
+    font-size: 20px;
+  }
+}
+@media (max-width: 720px) {
+  .studio .npPath {
+    margin: 12px auto 54px;
+  }
+  .npHero,
+  .npHome .npOutline section {
+    grid-template-columns: 1fr;
+  }
+  .npHero {
+    padding: 32px 0;
+  }
+  .npPath h1 {
+    font-size: 36px;
+  }
+  .npHome .npOutline section {
+    gap: 10px;
+    padding: 20px 0;
+  }
+  .npHome .npOutline h2 {
+    padding: 0;
+    gap: 12px;
+  }
+  .npHome .npOutline a {
+    padding: 10px 0;
+    font-size: 15px;
+    gap: 12px;
+  }
+  .npGrid {
+    margin-top: 22px;
+  }
+  .npArticle h1 {
+    font-size: 32px;
+  }
+  .npEyebrow {
+    font-size: 11px;
+    letter-spacing: 0.05em;
+  }
+  .npPath p {
+    font-size: 16px;
+  }
+  .npTop progress {
+    display: none;
+  }
+  .npTop,
+  .npLinks,
+  .npTools span {
+    font-size: 13px;
+  }
+  .npArticle .npExample,
+  .npArticle .npResult,
+  .npHelp pre {
+    font-size: 13px;
+    padding: 16px 12px;
+  }
+  .npCode > div {
+    gap: 12px;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+  .npCode > div span {
+    font-size: 0;
+  }
+  .npCode textarea {
+    padding: 14px 12px;
+    font-size: 16px;
+  }
+  .npLinks .npPrimary {
+    font-size: 14px;
+    gap: 6px;
+    padding: 10px;
+  }
+  .npPath .npLamp {
+    padding: 20px 12px;
+  }
+}

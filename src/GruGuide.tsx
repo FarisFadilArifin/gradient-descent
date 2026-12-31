@@ -188,7 +188,7 @@ export function GruGuide({
       <SpatialStage
         key={step}
         height={step === 0 ? 373 : 420}
-        compactScene
+        compactScene="walkthrough"
         active={active}
         label={
           heading +

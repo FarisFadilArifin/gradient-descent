@@ -1,0 +1,52 @@
+export const numpyRoute = 'path-numpy'
+export const numpyTitle = 'Neural networks from scratch with NumPy'
+export const numpyStages = [
+  { title: 'Start with numbers', first: 0 },
+  { title: 'Turn numbers into neurons', first: 4 },
+  { title: 'Measure a mistake', first: 8 },
+  { title: 'Trace the error backward', first: 12 },
+  { title: 'Build a two-switch network', first: 16 },
+  { title: 'Read handwritten digits', first: 18 },
+  { title: 'Choose among ten answers', first: 23 },
+  { title: 'Train your digit recognizer', first: 29 },
+]
+export const numpyTopics = [
+  ['numbers', 'Positive and negative numbers'],
+  ['averages', 'Fractions, squares and averages'],
+  ['variables', 'Read your first Python program'],
+  ['functions', 'Write a reusable function'],
+  ['arrays', 'Lists, arrays and shapes'],
+  ['weights', 'Weighted sums and bias'],
+  ['matrices', 'Multiply rows by columns'],
+  ['relu', 'Make a neuron switch on'],
+  ['forward', 'Connect a hidden layer'],
+  ['loss', 'Measure prediction error'],
+  ['slope', 'Find a slope with tiny steps'],
+  ['descent', 'Improve a weight'],
+  ['chain', 'Multiply slopes along a path'],
+  ['output', 'Learn the output weights'],
+  ['backprop', 'Send the error to the hidden layer'],
+  ['verify', 'Check your gradients'],
+  ['train', 'Train the network on XOR'],
+  ['project', 'Build a new network yourself'],
+  ['pixels', 'See a picture as numbers'],
+  ['flatten', 'Turn a picture into 784 inputs'],
+  ['mnist', 'Pair each digit with its label'],
+  ['split', 'Keep a fair test set'],
+  ['normalize', 'Scale pixels from 0 to 1'],
+  ['initialize', 'Choose starting weights'],
+  ['scores', 'Give each digit a score'],
+  ['softmax', 'Turn scores into probabilities'],
+  ['one-hot', 'Encode the correct digit'],
+  ['cross-entropy', 'Measure how wrong a guess is'],
+  ['digit-gradients', 'Send ten errors backward'],
+  ['batch', 'Learn from a small batch'],
+  ['epochs', 'Train across shuffled passes'],
+  ['predict', 'Pick the most likely digit'],
+  ['accuracy', 'Measure accuracy on unseen digits'],
+  ['mistakes', 'Investigate wrong predictions'],
+  ['recognizer', 'Build your own digit recognizer'],
+] as const
+export const numpyLink = (i: number) =>
+  '#' + numpyRoute + (numpyTopics[i] ? '/' + numpyTopics[i][0] : '')
+export const numpyStage = (i: number) => numpyStages.findLastIndex((stage) => stage.first <= i)

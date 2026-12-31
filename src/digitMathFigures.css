@@ -1,0 +1,146 @@
+.dmLesson .dmMatrix b {
+  background: color-mix(in srgb, var(--accent) var(--dm-fill), var(--paper));
+  color: var(--deep);
+  font-weight: 500;
+}
+.dmLesson .dmMatrix b[data-sign='-1'] {
+  background: color-mix(in srgb, var(--muted) var(--dm-fill), var(--paper));
+}
+.npFigure.dmLesson > .dmNetwork .dmSignal,
+.npFigure.dmLesson > .dmNetwork rect {
+  fill: var(--side);
+}
+.npFigure.dmLesson > .dmNetwork text {
+  font-size: 14px;
+}
+.npFigure.dmLesson > .dmNetwork .dmEnd {
+  fill: var(--warm);
+  stroke: var(--accent);
+  stroke-width: 1.5px;
+}
+.dmTable {
+  display: grid;
+  gap: 6px;
+  margin-top: 20px;
+}
+.dmTable > div {
+  display: grid;
+  grid-template-columns: 0.7fr 1fr 1fr 2fr;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  min-width: 0;
+}
+.dmTable > div:first-child {
+  font-size: 13px;
+  color: var(--muted);
+}
+.dmTable > div:not(:first-child) > span:last-child {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 32px;
+  overflow: hidden;
+  background: var(--side);
+  border-radius: 6px;
+}
+.dmTable i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: color-mix(in srgb, var(--accent) 28%, transparent);
+}
+.dmTable b {
+  position: relative;
+}
+.dmShares > div {
+  grid-template-columns: 0.7fr 0.85fr 1fr 1fr 1.6fr;
+}
+.dmContributions {
+  margin-top: 16px;
+  text-align: center;
+  background: var(--side);
+  border-radius: 8px;
+  padding: 9px 6px 4px;
+  font-size: 14px;
+}
+.dmContributions .nfFlow {
+  gap: 4px;
+}
+.dmSlopes > div {
+  grid-template-columns: 0.75fr 1fr 0.55fr 2fr;
+}
+.dmSlopes i {
+  left: 50%;
+  background: color-mix(in srgb, var(--muted) 32%, transparent);
+}
+.dmSlopes i[data-left='true'] {
+  left: auto;
+  right: 50%;
+  background: color-mix(in srgb, var(--accent) 34%, transparent);
+}
+.dmSlopes > div:not(:first-child) > span:last-child::before {
+  content: '';
+  position: absolute;
+  width: 1px;
+  height: 100%;
+  left: 50%;
+  background: var(--border);
+}
+.dmBits {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 15px;
+}
+.dmBits > div {
+  display: grid;
+  text-align: center;
+  gap: 6px;
+}
+.dmBits span {
+  color: var(--muted);
+  font-size: 13px;
+}
+.dmBits b {
+  padding: 10px 0;
+  background: var(--side);
+  border-radius: 5px;
+}
+.dmBits > div[data-chosen='true'] b {
+  background: var(--accent);
+  color: var(--bg);
+}
+.dmBits > div[data-chosen='true'] span {
+  color: var(--accent);
+  font-weight: 620;
+}
+@media (max-width: 480px) {
+  .dmTable > div {
+    gap: 4px;
+  }
+  .dmTable > div:first-child {
+    font-size: 12px;
+  }
+  .dmShares {
+    font-size: 13px;
+  }
+  .dmLesson .nfRange span {
+    max-width: 42%;
+  }
+  .dmLesson .nfChoice button {
+    min-width: 0;
+    white-space: normal;
+  }
+  .dmLesson .nfRange {
+    gap: 8px;
+  }
+  .dmLesson .nfRange input[type='range'] {
+    min-width: 0;
+    width: 40%;
+  }
+  .dmBits {
+    gap: 2px;
+  }
+}

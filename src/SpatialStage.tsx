@@ -183,7 +183,7 @@ type Props = {
   restart?: number
   guidance?: ReactNode
   sceneControls?: ReactNode
-  compactScene?: boolean
+  compactScene?: boolean | 'walkthrough'
   hint?: string
 }
 // Canvas uses a fixed logical width, with camera and animation time independent
@@ -331,7 +331,16 @@ export function SpatialStage({
           data-pick={!!pick}
         />
         {sceneControls}
-        {controls}
+        {compactScene === 'walkthrough' ? (
+          <details className="sceneCamera">
+            <summary>
+              <Orbit size={15} aria-hidden="true" /> View controls
+            </summary>
+            {controls}
+          </details>
+        ) : (
+          controls
+        )}
       </div>
       {!compactScene && (
         <>

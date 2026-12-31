@@ -1,3 +1,4 @@
+import { scratchReview } from './scratchReview'
 import type { Guide } from './guideSpec'
 import { basicWalks } from './walkBasics'
 import { appliedWalks } from './walkApplied'
@@ -11,6 +12,7 @@ import { researchLessons } from './researchLessons'
 
 export const chapterWalks: Record<string, Guide | FilterWalk> = {
   ...foundationWalks,
+  'network-from-scratch': scratchReview,
   'vanishing-gradients': gradientWalk,
   ...Object.fromEntries(researchLessons.map((l) => [l.id, l.guide])),
   ...basicWalks,
